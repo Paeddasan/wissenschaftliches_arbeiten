@@ -1,0 +1,1836 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="de" xml:lang="de"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Peter Raidl">
+
+<title>Fall 1: KI und Lernen – wissenschaftliches_Arbeiten</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-172ba59bd5e0b52282274ba0c0cc16fc.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Keine Treffer",
+    "search-matching-documents-text": "Treffer",
+    "search-copy-link-title": "Link in die Suche kopieren",
+    "search-hide-matches-text": "Zusätzliche Treffer verbergen",
+    "search-more-match-text": "weitere Treffer in diesem Dokument",
+    "search-more-matches-text": "weitere Treffer in diesem Dokument",
+    "search-clear-button-title": "Zurücksetzen",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Abbrechen",
+    "search-submit-button-title": "Abschicken",
+    "search-label": "Suchen"
+  }
+}</script>
+<style>
+
+/* Zeilenumbrüche (\n) in Fragen, Antworten und Feedback anzeigen */
+
+.learnr2-question-text, .learnr2-answer span, .learnr2-feedback, .learnr2-model-answer p { white-space: pre-line; }
+
+/* Mehrzeilige Antworten klar voneinander trennen */
+
+.learnr2-question .learnr2-answers { gap: 0.9rem; }
+
+.learnr2-question .learnr2-answer { align-items: flex-start; }
+
+.learnr2-question .learnr2-answer input { margin-top: 0.4rem; flex-shrink: 0; }
+
+/* Fragebogen: Skala waagrecht, Rückmeldung neutral statt grün/rot */
+
+.fragebogen .learnr2-question .learnr2-answers:has(input[type="radio"]) { flex-direction: row; flex-wrap: wrap; gap: 1.75rem; }
+
+.fragebogen .learnr2-question .learnr2-answer { align-items: center; }
+
+.fragebogen .learnr2-question .learnr2-answer input { margin-top: 0; }
+
+.fragebogen .learnr2-feedback { background: #f1f3f5; color: #343a40; border-color: #ced4da; }
+
+.versuchsprotokoll { display: none; }
+
+</style>
+
+<script>
+
+/* Schreibt jeden Versuch bei Multiple-Choice-Fragen mit, auch die falschen.
+
+   Das Protokoll liegt als unsichtbare Antwort "versuchsprotokoll" im Browser
+
+   und landet dadurch automatisch in der Datei, die Studierende herunterladen. */
+
+(function () {
+
+  var key = "learnr2-" + window.location.href.split("#")[0] + "#versuchsprotokoll";
+
+  function lesen() {
+
+    try { return JSON.parse(JSON.parse(localStorage.getItem(key)).value) || []; } catch (e) { return []; }
+
+  }
+
+  function schreiben(liste) {
+
+    try { localStorage.setItem(key, JSON.stringify({ value: JSON.stringify(liste), submitted: true })); } catch (e) {}
+
+  }
+
+  schreiben(lesen());
+
+  function daten(knoten) {
+
+    var roh = atob(knoten.getAttribute("data-learnr2-question"));
+
+    return JSON.parse(new TextDecoder().decode(Uint8Array.from(roh, function (c) { return c.charCodeAt(0); })));
+
+  }
+
+  document.addEventListener("click", function (ereignis) {
+
+    var knopf = ereignis.target.closest && ereignis.target.closest(".learnr2-submit");
+
+    var frage = knopf && knopf.closest("[data-learnr2-question]");
+
+    if (!frage || frage.closest(".fragebogen")) return;
+
+    var gewaehlt = Array.prototype.map.call(frage.querySelectorAll("input:checked"), function (i) {
+
+      return i.closest("label").textContent;
+
+    });
+
+    if (!gewaehlt.length) return;
+
+    try {
+
+      var d = daten(frage);
+
+      var richtige = d.answers.filter(function (a) { return a.correct; }).map(function (a) { return a.text; });
+
+      var liste = lesen();
+
+      liste.push({
+
+        frage: d.id,
+
+        antwort: gewaehlt,
+
+        richtig: gewaehlt.length === richtige.length &&
+
+          gewaehlt.every(function (t) { return richtige.indexOf(t) >= 0; })
+
+      });
+
+      schreiben(liste);
+
+    } catch (e) {}
+
+  }, true);
+
+})();
+
+</script>
+
+<link href="../../site_libs/learnr2-quiz-0.2.0/quiz.css" rel="stylesheet">
+
+<script src="../../site_libs/learnr2-quiz-0.2.0/quiz.js"></script>
+
+<script>window.learnr2Strings = {"continue":"Continue","continue_to":"Continue: {title}","continue_note_one":"Submit your answer above to continue.","continue_note_other":"Submit the {n} answers above to continue.","start_over":"Start Over","start_over_confirm":"Start over this entire tutorial? Every saved answer, pasted image, and exercise on this device will be permanently cleared. This cannot be undone.","cancel":"Cancel","submit_answer":"Submit Answer","try_again":"Try Again","edit_answer":"Edit Answer","correct":"Correct!","incorrect":"Incorrect.","select_answer":"Please select an answer.","integer_required":"Please enter a whole number (e.g. 42).","model_answer":"Model answer:","quiz":"Quiz","paste_area_label":"Screenshot paste area","paste_hint":"Paste a screenshot with Ctrl+V (or Cmd+V) into the text box above, or click here and paste it directly.","paste_hint_image_only":"Click here, then paste a screenshot with Ctrl+V (or Cmd+V).","pasted_image_alt":"Your pasted screenshot","remove_image":"Remove image","paste_not_image":"Please paste an image (copy a screenshot, then press Ctrl+V here).","image_unreadable":"Could not read the pasted image. Please try again.","image_too_large":"That image is too large (max 20MB). Try a smaller screenshot.","image_required":"Paste an image before submitting.","editing_note":"Editing. Submit to save your changes.","replacing_note":"Click the image box and paste a new screenshot (Ctrl+V or Cmd+V), then Submit.","not_saved":"This could not be saved. See the warning at the top of the page.","storage_full":"Your last answer was NOT saved: this browser's storage for this site is full. Pasted screenshots and voice recordings take the most room. Remove one with \"Remove image\", or use Start Over on a tutorial you have already downloaded and turned in, then submit again.","storage_blocked":"This browser is blocking storage for this page, so your answers will not be kept if you leave or reload it. Download your answers before you close the page.","submit":"Submit","edit":"Edit","field_name":"Name:","field_email":"Email:","field_id":"ID (if requested by your instructor):","field_required":"This field is required.","email_invalid":"Please include an \"@\" in the email address.","info_ok":"Looks good.","info_fix":"Please fix the highlighted field(s) above.","download_answers":"Download My Answers","download_blocked":"Before downloading, please submit your student information above.","download_unanswered_one":"You haven't submitted an answer for 1 question ({list}).","download_unanswered_other":"You haven't submitted an answer for {n} questions ({list}).","download_anyway":"Download Anyway","widget_broken":"This part of the tutorial could not be displayed. Reload the page; if that doesn't help, tell your instructor.","noscript_question":"This quiz question requires JavaScript.","noscript_info":"This form requires JavaScript.","noscript_download":"This button requires JavaScript.","run_code":"Run Code","show_hint":"Show Hint","next_hint":"Next Hint","show_solution":"Show Solution","caption_exercise":"Exercise","caption_r":"R Code","caption_python":"Python Code","load_answers":"Load Answers","load_answers_confirm":"Load the {n} answer(s) in {file}? Everything saved on this device for this tutorial will be replaced by what the file holds.","load_answers_other_tutorial":"{file} was downloaded from the tutorial \"{tutorial}\", not this one. Load its answers here anyway?","load_answers_dropped":"{n} answer(s) in the file match nothing on this page and will be left out: {list}.","load_answers_invalid":"{file} is not a learnr2 answers file.","load_answers_drop_hint":"Or drop a downloaded answers file anywhere on the page.","download_unreached_one":"1 more question is in a section you haven't reached yet.","download_unreached_other":"{n} more questions are in sections you haven't reached yet.","download_anyway_question":"Download anyway?","download_answers_short":"Download Answers","record":"Record","stop_recording":"Stop","record_again":"Record again","recording_label":"Voice recording","audio_hint":"Click Record, speak for up to {max}, then click Stop. You can listen back and record again before you submit.","audio_recording":"Recording… {elapsed} of {max}","audio_length":"Recorded: {length}","audio_required":"Record an answer before submitting.","audio_unsupported":"Voice recording works in Chrome or Edge. Open this tutorial in one of them to answer this question.","audio_denied":"The microphone is blocked. Click the microphone icon in the address bar to allow it, then click Record again.","audio_failed":"Recording failed. Check that a microphone is connected, then try again.","rerecording_note":"Click Record again to replace your recording, then Submit.","audio_page_notice":"This tutorial has voice questions, which record only in Chrome or Edge. Open it in one of those browsers before you start. (Your answers can be carried over with Load Answers.)"};</script>
+
+
+
+<link rel="stylesheet" href="../../styles.css">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">wissenschaftliches_Arbeiten</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Suchen"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Navigation umschalten" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Auf dieser Seite</h2>
+   
+  <ul>
+  <li><a href="#dein-username" id="toc-dein-username" class="nav-link active" data-scroll-target="#dein-username">Dein Username</a></li>
+  <li><a href="#zur-forschungsfrage" id="toc-zur-forschungsfrage" class="nav-link" data-scroll-target="#zur-forschungsfrage">Zur Forschungsfrage</a></li>
+  <li><a href="#hypothese-aus-dem-nichts" id="toc-hypothese-aus-dem-nichts" class="nav-link" data-scroll-target="#hypothese-aus-dem-nichts">Hypothese aus dem Nichts?</a></li>
+  <li><a href="#theorie-zu-hypothese" id="toc-theorie-zu-hypothese" class="nav-link" data-scroll-target="#theorie-zu-hypothese">Theorie zu Hypothese</a></li>
+  <li><a href="#lernherausforderungen-und-ki" id="toc-lernherausforderungen-und-ki" class="nav-link" data-scroll-target="#lernherausforderungen-und-ki">Lernherausforderungen und KI</a></li>
+  <li><a href="#unterschiedliche-hypothesen" id="toc-unterschiedliche-hypothesen" class="nav-link" data-scroll-target="#unterschiedliche-hypothesen">Unterschiedliche Hypothesen</a></li>
+  <li><a href="#hypothesen-und-design" id="toc-hypothesen-und-design" class="nav-link" data-scroll-target="#hypothesen-und-design">Hypothesen und Design</a></li>
+  <li><a href="#erläuterung-hypothese-und-design" id="toc-erläuterung-hypothese-und-design" class="nav-link" data-scroll-target="#erläuterung-hypothese-und-design">Erläuterung Hypothese und Design</a></li>
+  <li><a href="#studie-1-beobachtungsstudie" id="toc-studie-1-beobachtungsstudie" class="nav-link" data-scroll-target="#studie-1-beobachtungsstudie">Studie 1 – Beobachtungsstudie</a></li>
+  <li><a href="#studie-1-deskriptive-statistik" id="toc-studie-1-deskriptive-statistik" class="nav-link" data-scroll-target="#studie-1-deskriptive-statistik">Studie 1 – Deskriptive Statistik</a></li>
+  <li><a href="#zusammenhang-testen" id="toc-zusammenhang-testen" class="nav-link" data-scroll-target="#zusammenhang-testen">Zusammenhang testen</a></li>
+  <li><a href="#h1-zu-h0-prüfen" id="toc-h1-zu-h0-prüfen" class="nav-link" data-scroll-target="#h1-zu-h0-prüfen">H1 zu H0 prüfen</a></li>
+  <li><a href="#alpha" id="toc-alpha" class="nav-link" data-scroll-target="#alpha">Alpha</a></li>
+  <li><a href="#signifikanzniveau" id="toc-signifikanzniveau" class="nav-link" data-scroll-target="#signifikanzniveau">Signifikanzniveau</a></li>
+  <li><a href="#voraussetzungen-korrelation" id="toc-voraussetzungen-korrelation" class="nav-link" data-scroll-target="#voraussetzungen-korrelation">Voraussetzungen Korrelation</a></li>
+  <li><a href="#voraussetzungen-im-detail" id="toc-voraussetzungen-im-detail" class="nav-link" data-scroll-target="#voraussetzungen-im-detail">Voraussetzungen im Detail</a></li>
+  <li><a href="#durchführung-korrelation" id="toc-durchführung-korrelation" class="nav-link" data-scroll-target="#durchführung-korrelation">Durchführung Korrelation</a></li>
+  <li><a href="#ergebnisse-korrelation" id="toc-ergebnisse-korrelation" class="nav-link" data-scroll-target="#ergebnisse-korrelation">Ergebnisse Korrelation</a></li>
+  <li><a href="#direktionalität-und-sample-size" id="toc-direktionalität-und-sample-size" class="nav-link" data-scroll-target="#direktionalität-und-sample-size">Direktionalität und Sample Size</a></li>
+  <li><a href="#rechnen-direktionalität" id="toc-rechnen-direktionalität" class="nav-link" data-scroll-target="#rechnen-direktionalität">Rechnen Direktionalität</a></li>
+  <li><a href="#ergebnis-direktionalität-und-p-werte" id="toc-ergebnis-direktionalität-und-p-werte" class="nav-link" data-scroll-target="#ergebnis-direktionalität-und-p-werte">Ergebnis Direktionalität und p-Werte</a></li>
+  <li><a href="#einseitig-testen" id="toc-einseitig-testen" class="nav-link" data-scroll-target="#einseitig-testen">Einseitig testen</a></li>
+  <li><a href="#interpretation" id="toc-interpretation" class="nav-link" data-scroll-target="#interpretation">Interpretation</a></li>
+  <li><a href="#deine-studie-geht-viral" id="toc-deine-studie-geht-viral" class="nav-link" data-scroll-target="#deine-studie-geht-viral">Deine Studie geht viral</a></li>
+  <li><a href="#deine-rückmeldung" id="toc-deine-rückmeldung" class="nav-link" data-scroll-target="#deine-rückmeldung">Deine Rückmeldung</a></li>
+  <li><a href="#antworten-herunterladen" id="toc-antworten-herunterladen" class="nav-link" data-scroll-target="#antworten-herunterladen">Antworten herunterladen</a></li>
+  <li><a href="#literatur" id="toc-literatur" class="nav-link" data-scroll-target="#literatur">Literatur</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Fall 1: KI und Lernen</h1>
+<p class="subtitle lead">Selbststudium Quantitative Forschung</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Autor:in</div>
+    <div class="quarto-title-meta-contents">
+             <p>Peter Raidl </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><em>Anmerkung: Idee und Text stammen vom Autor. Für sprachliche Verbesserungen wurden teilweise Grammarly und Claude eingesetzt. Die Implementierung in R und die Übertragung auf die Webseite geschah fast vollständig mittels Claude (Opus 5.6)</em></p>
+<div class="cell">
+<div class="cell-output-display">
+<div class="learnr2-options" data-learnr2-options="eyJhbGxvd1NraXAiOmZhbHNlLCJyZXF1aXJlU3VibWlzc2lvbiI6dHJ1ZSwibGFuZ3VhZ2Ui
+OnsiY29udGludWUiOiJXZWl0ZXIiLCJjb250aW51ZV90byI6IldlaXRlcjoge3RpdGxlfSIs
+ImNvbnRpbnVlX25vdGVfb25lIjoiQmVhbnR3b3J0ZSB6dWVyc3QgZGllIEZyYWdlIG9iZW4u
+IiwiY29udGludWVfbm90ZV9vdGhlciI6IkJlYW50d29ydGUgenVlcnN0IGRpZSB7bn0gRnJh
+Z2VuIG9iZW4uIiwic3VibWl0X2Fuc3dlciI6IkFudHdvcnQgYWJnZWJlbiIsInRyeV9hZ2Fp
+biI6Ik5vY2htYWwgdmVyc3VjaGVuIiwiY29ycmVjdCI6IlJpY2h0aWcuIiwiaW5jb3JyZWN0
+IjoiTm9jaCBuaWNodC4iLCJzZWxlY3RfYW5zd2VyIjoiQml0dGUgd8OkaGxlIGVpbmUgQW50
+d29ydC4iLCJtb2RlbF9hbnN3ZXIiOiJadW0gVmVyZ2xlaWNoOiIsInN1Ym1pdCI6IlNwZWlj
+aGVybiIsImVkaXQiOiLDhG5kZXJuIiwiZWRpdF9hbnN3ZXIiOiLDhG5kZXJuIiwiZWRpdGlu
+Z19ub3RlIjoiRHUgYmVhcmJlaXRlc3QgZ2VyYWRlLiBTcGVpY2hlcmUsIHVtIGRpZSDDhG5k
+ZXJ1bmcgenUgw7xiZXJuZWhtZW4uIiwiZmllbGRfcmVxdWlyZWQiOiJEaWVzZXMgRmVsZCBp
+c3QgZXJmb3JkZXJsaWNoLiIsImluZm9fb2siOiJHZXNwZWljaGVydC4iLCJpbmZvX2ZpeCI6
+IkJpdHRlIGVyZ8OkbnplIGRhcyBtYXJraWVydGUgRmVsZC4iLCJkb3dubG9hZF9hbnN3ZXJz
+IjoiTWVpbmUgQW50d29ydGVuIGhlcnVudGVybGFkZW4iLCJkb3dubG9hZF9ibG9ja2VkIjoi
+Qml0dGUgc3BlaWNoZXJlIHp1ZXJzdCBvYmVuIGRlaW5lbiBVc2VybmFtZS4iLCJkb3dubG9h
+ZF91bmFuc3dlcmVkX29uZSI6IkVpbmUgRnJhZ2UgaGFzdCBkdSBub2NoIG5pY2h0IGJlYW50
+d29ydGV0ICh7bGlzdH0pLiIsImRvd25sb2FkX3VuYW5zd2VyZWRfb3RoZXIiOiJ7bn0gRnJh
+Z2VuIGhhc3QgZHUgbm9jaCBuaWNodCBiZWFudHdvcnRldCAoe2xpc3R9KS4iLCJkb3dubG9h
+ZF91bnJlYWNoZWRfb25lIjoiRWluZSB3ZWl0ZXJlIEZyYWdlIGxpZWd0IGluIGVpbmVtIEFi
+c2Nobml0dCwgZGVuIGR1IG5vY2ggbmljaHQgZXJyZWljaHQgaGFzdC4iLCJkb3dubG9hZF91
+bnJlYWNoZWRfb3RoZXIiOiJ7bn0gd2VpdGVyZSBGcmFnZW4gbGllZ2VuIGluIEFic2Nobml0
+dGVuLCBkaWUgZHUgbm9jaCBuaWNodCBlcnJlaWNodCBoYXN0LiIsImRvd25sb2FkX2FueXdh
+eV9xdWVzdGlvbiI6IlRyb3R6ZGVtIGhlcnVudGVybGFkZW4/IiwiZG93bmxvYWRfYW55d2F5
+IjoiVHJvdHpkZW0gaGVydW50ZXJsYWRlbiIsInN0YXJ0X292ZXIiOiJOZXUgYmVnaW5uZW4i
+LCJzdGFydF9vdmVyX2NvbmZpcm0iOiJXaXJrbGljaCBuZXUgYmVnaW5uZW4/IEFsbGUgZ2Vz
+cGVpY2hlcnRlbiBBbnR3b3J0ZW4gZGllc2VyIExla3Rpb24gd2VyZGVuIGF1ZiBkaWVzZW0g
+R2Vyw6R0IGdlbMO2c2NodC4iLCJjYW5jZWwiOiJBYmJyZWNoZW4iLCJkb3dubG9hZF9hbnN3
+ZXJzX3Nob3J0IjoiQW50d29ydGVuIGhlcnVudGVybGFkZW4iLCJsb2FkX2Fuc3dlcnMiOiJB
+bnR3b3J0ZW4gbGFkZW4iLCJsb2FkX2Fuc3dlcnNfZHJvcF9oaW50IjoiT2RlciB6aWVoZSBl
+aW5lIGhlcnVudGVyZ2VsYWRlbmUgQW50d29ydGRhdGVpIGF1ZiBkaWUgU2VpdGUuIiwibG9h
+ZF9hbnN3ZXJzX2NvbmZpcm0iOiJEaWUge259IEFudHdvcnRlbiBhdXMge2ZpbGV9IGxhZGVu
+PyBBbGxlcywgd2FzIGF1ZiBkaWVzZW0gR2Vyw6R0IGbDvHIgZGllc2UgTGVrdGlvbiBnZXNw
+ZWljaGVydCBpc3QsIHdpcmQgZXJzZXR6dC4iLCJsb2FkX2Fuc3dlcnNfaW52YWxpZCI6Intm
+aWxlfSBpc3Qga2VpbmUgcGFzc2VuZGUgQW50d29ydGRhdGVpLiIsInN0b3JhZ2VfYmxvY2tl
+ZCI6IkRlaW4gQnJvd3NlciBibG9ja2llcnQgZGFzIFNwZWljaGVybiBhdWYgZGllc2VyIFNl
+aXRlLiBEZWluZSBBbnR3b3J0ZW4gZ2VoZW4gdmVybG9yZW4sIHdlbm4gZHUgc2llIHZlcmzD
+pHNzdC4iLCJ3aWRnZXRfYnJva2VuIjoiRGllc2VyIFRlaWwga29ubnRlIG5pY2h0IGFuZ2V6
+ZWlndCB3ZXJkZW4uIExhZGUgZGllIFNlaXRlIG5ldS4iLCJub3NjcmlwdF9xdWVzdGlvbiI6
+IkbDvHIgZGllc2UgRnJhZ2UgbXVzcyBKYXZhU2NyaXB0IGFrdGl2aWVydCBzZWluLiIsIm5v
+c2NyaXB0X2luZm8iOiJGw7xyIGRpZXNlcyBGb3JtdWxhciBtdXNzIEphdmFTY3JpcHQgYWt0
+aXZpZXJ0IHNlaW4uIiwibm9zY3JpcHRfZG93bmxvYWQiOiJGw7xyIGRlbiBEb3dubG9hZCBt
+dXNzIEphdmFTY3JpcHQgYWt0aXZpZXJ0IHNlaW4uIn19" hidden=""></div>
+</div>
+</div>
+<p>Diese Lektion dient dem Selbststudium. Sie bildet nicht das gesamte Wissen aus der LV ab. Bitte verwende auch alle anderen Unterlagen und prüfe auf Vollständigkeit.</p>
+<p>Die Lektion wird nicht bewertet. Arbeite sie gerne mehrmals mit etwas zeitlichem Abstand durch. Nur Lesen reicht nicht. Nutze die Zeit effektiv und versuche die Fragen ernsthaft zu beantworten. Viel Spaß!</p>
+<p>Deine Antworten und Versuche, auch die falschen, werden nur in deinem Browser gespeichert. Am Ende kannst du sie als Datei herunterladen. Mit „Neu beginnen“ löschst du alles und startest einen neuen Durchgang.</p>
+<p><strong>Nach diesem Beispiel kannst du Hypothesen aufstellen und Korrelationen in JASP durchführen und richtig interpretieren.</strong></p>
+<section id="dein-username" class="level2">
+<h2 class="anchored" data-anchor-id="dein-username">Dein Username</h2>
+<p>Wähle einen Username, unter dem deine Antworten gespeichert werden. Nimm bitte nicht deinen echten Namen.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div class="learnr2-info" data-learnr2-info="eyJpZCI6ImxlYXJucjItaW5mby1zdHVkZW50LWluZm8iLCJmaWVsZHMiOlt7ImtleSI6Im5h
+bWUiLCJsYWJlbCI6IlVzZXJuYW1lOiIsInJlcXVpcmVkIjp0cnVlfV0sInN1Ym1pdExhYmVs
+IjpudWxsLCJlZGl0TGFiZWwiOm51bGx9">
+<noscript>This form requires JavaScript.</noscript>
+</div>
+</div>
+</div>
+<div class="versuchsprotokoll">
+<div class="cell">
+<div class="cell-output-display">
+<div class="learnr2-question" data-learnr2-question="eyJpZCI6InZlcnN1Y2hzcHJvdG9rb2xsIiwidGV4dCI6IlZlcnN1Y2hzcHJvdG9rb2xsIiwi
+dHlwZSI6InJlZmxlY3Rpb24iLCJhbnN3ZXJzIjpbXSwiY29ycmVjdE1lc3NhZ2UiOm51bGws
+ImluY29ycmVjdE1lc3NhZ2UiOm51bGwsImFsbG93UmV0cnkiOmZhbHNlLCJyYW5kb21BbnN3
+ZXJPcmRlciI6ZmFsc2UsInN1Ym1pdExhYmVsIjpudWxsLCJ0cnlBZ2FpbkxhYmVsIjpudWxs
+LCJlZGl0TGFiZWwiOm51bGwsImFsbG93SW1hZ2UiOmZhbHNlLCJhbGxvd0F1ZGlvIjpmYWxz
+ZSwibWF4U2Vjb25kcyI6bnVsbCwiYWxsb3dUZXh0Ijp0cnVlLCJzaG93VGV4dCI6dHJ1ZSwi
+dmFsaWRhdGUiOiJub25lIn0=">
+<noscript>This quiz question requires JavaScript.</noscript>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="zur-forschungsfrage" class="level2">
+<h2 class="anchored" data-anchor-id="zur-forschungsfrage">Zur Forschungsfrage</h2>
+<p>Wir befinden uns im November 2022. OpenAI präsentiert ein erstes transformerbasiertes Large Language Model für die breite Öffentlichkeit. <em>ChatGPT</em> erreicht in nur 5 Tagen 1.000.000 registrierte Nutzer*innen <span class="citation" data-cites="wikipedia_chatgpt">(<a href="#ref-wikipedia_chatgpt" role="doc-biblioref"><strong>wikipedia_chatgpt?</strong></a>)</span>.</p>
+<p>Bisher hatte die Bevölkerung noch nie Zugang zu etwas Ähnlichem. Aber schon seit Jahrzehnten machen sich Forscher*innen und Künstler*innen Gedanken darüber, wie das unser Wissen und unsere Kompetenzen verändert. Was müssen wir überhaupt in Zukunft lernen? Wie können wir lernen? Kann uns KI dabei unterstützen oder hindert sie uns daran?</p>
+</section>
+<section id="hypothese-aus-dem-nichts" class="level2">
+<h2 class="anchored" data-anchor-id="hypothese-aus-dem-nichts">Hypothese aus dem Nichts?</h2>
+<p>Wir betreten zu diesem Zeitpunkt Neuland. Es gibt keine relevanten empirischen Forschungsdaten oder Studien zu LLMs dieser Art. Trotzdem haben Forscher*innen schon erste Ideen, wie sich KI auf Lernen auswirken wird.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div class="learnr2-question" data-learnr2-question="eyJpZCI6Imh5cG90aGVzZS1hdXMtZGVtLW5pY2h0cy0xIiwidGV4dCI6Ikthbm5zdCBkdSBp
+biBkaWVzZXIgU2l0dWF0aW9uIHNjaG9uIGVpbmUgd2lzc2Vuc2NoYWZ0bGljaGUgSHlwb3Ro
+ZXNlIGF1ZnN0ZWxsZW4/IiwidHlwZSI6InNpbmdsZSIsImFuc3dlcnMiOlt7InRleHQiOiJO
+ZWluLCBvaG5lIERhdGVuIGlzdCBlcyB1bm3DtmdsaWNoLCBlaW5lIEh5cG90aGVzZSB6dSBm
+b3JtdWxpZXJlbi4iLCJjb3JyZWN0IjpmYWxzZSwibWVzc2FnZSI6IkVzIGJyYXVjaHQgZXJz
+dGUgRGF0ZW4gdW5kIEJlb2JhY2h0dW5nZW4sIHVtIMOcYmVybGVndW5nZW4gdW5kIFRoZW9y
+aWVuIGF1Znp1c3RlbGxlbi4gQWJlciBkaWVzZSBleGlzdGllcmVuLiBOdXIgZWJlbiBuaWNo
+dCBkaXJla3QgaW0gWnVzYW1tZW5oYW5nIG1pdCBLSS4ifSx7InRleHQiOiJEdSBrYW5uc3Qg
+YXVzIGRlbSBCYXVjaCBlaW5lIEh5cG90aGVzZSBhdWZzdGVsbGVuLiIsImNvcnJlY3QiOmZh
+bHNlLCJtZXNzYWdlIjoiRGFzIG1hY2hlbiB2aWVsZSBGb3JzY2hlcippbm5lbiB1bmQgd2ly
+IGFsbGUuIERpZSBGcmFnZSBpc3QsIHdpZSBkaWVzZXMgQmF1Y2hnZWbDvGhsIGVudHN0ZWh0
+LiBHZXJkIEdpZ2VyZW56ZXIgYXJndW1lbnRpZXJ0LCBkYXNzIEludHVpdGlvbiBuaWNodC1l
+eHBsaXppdGVzLCBlcmxlcm50ZXMgV2lzc2VuIHVudGVyIHVuenVyZWljaGVuZGVyIEluZm9y
+bWF0aW9uIGlzdCAoR2lnZXJlbnplciAmIEdhaXNzbWFpZXIsIDIwMTEpLiBXZW5uIGVzIGR1
+cmNoIHZlcmzDpHNzbGljaGVzIEZlZWRiYWNrIGdlc3TDvHR6dCBpc3QsIGthbm4gZXMgZ2Vu
+YXVzbyBndXQgb2RlciBiZXNzZXIgc2VpbiBhbHMgZXhwbGl6aXRlcyBXaXNzZW4uXG5cbklu
+IGRlciBxdWFudGl0YXRpdmVuIEZvcnNjaHVuZyBicmF1Y2hlbiB3aXIgYWJlciB3aWVkZXJo
+b2xiYXJlcywgZXhwbGl6aXRlcyB1bmQgb2JqZWt0aXZlcyBXaXNzZW4uIFdpciBtw7xzc2Vu
+IGVzIGFsc28gaW4gZWluZSBuYWNodm9sbHppZWhiYXJlIEZvcm0gYnJpbmdlbjogZWluZSBU
+aGVvcmllLiJ9LHsidGV4dCI6IkRhZsO8ciBicmF1Y2hzdCBkdSBlaW5lIHdpc3NlbnNjaGFm
+dGxpY2hlIFRoZW9yaWUuIiwiY29ycmVjdCI6dHJ1ZSwibWVzc2FnZSI6IkRpZXNlIGthbm4g
+YXVzIGRlciBMZXJuZm9yc2NodW5nIGVudHNwcmluZ2VuLCBhdWNoIHdlbm4gZXMga2VpbmUg
+c3BlemlmaXNjaGVuIERhdGVuIHp1IG1vZGVybmVuIExMTXMgZ2lidC4ifSx7InRleHQiOiJE
+dSBrYW5uc3QgZWluZmFjaCBtYWwgRGF0ZW4gYXVmemVpY2huZW4gdW5kIHNjaGF1ZW4sIHdh
+cyByYXVza29tbXQuIEVpbmUgSHlwb3RoZXNlIGthbm4gbWFuIGltIEFuc2NobHVzcyBhdWZz
+dGVsbGVuLiIsImNvcnJlY3QiOmZhbHNlLCJtZXNzYWdlIjoiRGllc2UgSGVyYW5nZWhlbnN3
+ZWlzZSBuZW5udCBtYW4gaMOkdWZpZyBlaW5lbiBleHBsb3JhdGl2ZW4gQW5zYXR6LiBXZW5u
+IGVzIGtlaW5lIGd1dGVuIFRoZW9yaWVuIHp1ciBnZWdlYmVuZW4gU2l0dWF0aW9uIGdpYnQs
+IGlzdCBlcyBtYW5jaG1hbCBkZXIgZWluemlnZSBXZWcuIEFiZXIgZXIgaGF0IGVpbmVuIE5h
+Y2h0ZWlsOiBXZW5uIG1hbiBEYXRlbiBsYW5nZSBnZW51ZyBhbmFseXNpZXJ0LCBmaW5kZXQg
+bWFuIGltbWVyIGlyZ2VuZHdhcy4gTGVpZGVyIGxhc3NlbiBzaWNoIGRpZXNlIEVyZ2Vibmlz
+c2Ugb2Z0IG5pY2h0IHJlcHJvZHV6aWVyZW4uIFdlbm4gZXMgbcO2Z2xpY2ggaXN0LCBzb2xs
+dGVuIHdpciBpbW1lciBlaW5lIGtsYXJlIEh5cG90aGVzZSBoYWJlbi4ifV0sImNvcnJlY3RN
+ZXNzYWdlIjpudWxsLCJpbmNvcnJlY3RNZXNzYWdlIjpudWxsLCJhbGxvd1JldHJ5Ijp0cnVl
+LCJyYW5kb21BbnN3ZXJPcmRlciI6ZmFsc2UsInN1Ym1pdExhYmVsIjpudWxsLCJ0cnlBZ2Fp
+bkxhYmVsIjpudWxsLCJlZGl0TGFiZWwiOm51bGwsImFsbG93SW1hZ2UiOmZhbHNlLCJhbGxv
+d0F1ZGlvIjpmYWxzZSwibWF4U2Vjb25kcyI6bnVsbCwiYWxsb3dUZXh0Ijp0cnVlLCJzaG93
+VGV4dCI6dHJ1ZSwidmFsaWRhdGUiOiJub25lIn0=">
+<noscript>This quiz question requires JavaScript.</noscript>
+</div>
+</div>
+</div>
+</section>
+<section id="theorie-zu-hypothese" class="level2">
+<h2 class="anchored" data-anchor-id="theorie-zu-hypothese">Theorie zu Hypothese</h2>
+<p>Die Lernforschung hat bereits früh hervorgebracht, dass es neben Motivation und genügend Vorwissen ein subjektiv oft unangenehm hohes Level an Schwierigkeit braucht, um effektiv lernen zu können <span class="citation" data-cites="lodge2018">(<a href="#ref-lodge2018" role="doc-biblioref"><strong>lodge2018?</strong></a>)</span>. Außerdem fällt es Menschen schwer einzuschätzen, ob sie lernen oder lediglich verstehen was sie aufnehmen oder im Moment wiederholen können. Ein Grund dafür ist, dass aktuelle Performance und längerfristiges Lernen nicht unbedingt gemeinsam verlaufen. Studierende präferieren daher häufig klar nachvollziehbare Vorträge, obwohl sie durch aktive Aufgaben, eigenständiges Denken und schnelles Feedback meist bessere Lernerfolge erzielen <span class="citation" data-cites="carpenter2022 deslauriers2019">(<a href="#ref-carpenter2022" role="doc-biblioref"><strong>carpenter2022?</strong></a>; <a href="#ref-deslauriers2019" role="doc-biblioref"><strong>deslauriers2019?</strong></a>)</span>.</p>
+<p>Hier ein unterhaltsamer <a href="https://www.youtube.com/watch?v=RQaW2bFieo8">TED Talk dazu vom <em>Veritasium</em>-Gründer Derek Muller</a>.</p>
+</section>
+<section id="lernherausforderungen-und-ki" class="level2">
+<h2 class="anchored" data-anchor-id="lernherausforderungen-und-ki">Lernherausforderungen und KI</h2>
+<p>Aus diesem Wissen können Forschungsfragen und daraus Hypothesen in Bezug auf KI und Lernerfolg generiert werden.</p>
+<p>KI kann eloquent und überzeugend erklären und die komplexesten Vorgänge einfach herunterbrechen.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div class="learnr2-question" data-learnr2-question="eyJpZCI6Imxlcm5oZXJhdXNmb3JkZXJ1bmdlbi11bmQta2ktMSIsInRleHQiOiJXZWxjaGUg
+SHlwb3RoZXNlbiBrw7ZubnRlc3QgZHUgdmVyZm9sZ2VuPyBXw6RobGUgYWxsZSBwYXNzZW5k
+ZW4gQW50d29ydGVuLiIsInR5cGUiOiJtdWx0aXBsZSIsImFuc3dlcnMiOlt7InRleHQiOiJQ
+ZXJzb25lbiwgZGllIHNpY2gga29tcGxleGUgWnVzYW1tZW5ow6RuZ2Ugdm9uIGVpbmVyIEtJ
+IGVya2zDpHJlbiBsYXNzZW4sIGhhYmVuIGJlc3NlcmUgVGVzdGVyZ2Vibmlzc2UgYWxzIFBl
+cnNvbmVuLCBkaWUgb2huZSBLSSBsZXJuZW4uIiwiY29ycmVjdCI6ZmFsc2UsIm1lc3NhZ2Ui
+OiJCZXNzZXJlIFRlc3RlcmdlYm5pc3NlOiBEYXMgZW50c3ByaWNodCBnZW5hdSBkZW0gR2Vn
+ZW50ZWlsIGRlciBnZXJhZGUgZGFyZ2VicmFjaHRlbiBBcmd1bWVudGF0aW9uLiBEaWUgQXVz
+c2FnZSBrw7ZubnRlIG5hdMO8cmxpY2ggdHJvdHpkZW0gc3RpbW1lbi4gQWJlciBzaWUga2Fu
+biBtaXR0ZWxzIHVuc2VyZXIgYmlzaGVyIGJldHJhY2h0ZXRlbiBMaXRlcmF0dXIgbmljaHQg
+YWxzIHRoZW9yaWVnZWxlaXRldGUgSHlwb3RoZXNlIGRlZmluaWVydCB3ZXJkZW4uXG5cbiJ9
+LHsidGV4dCI6IlBlcnNvbmVuLCBkaWUgc2ljaCBrb21wbGV4ZSBadXNhbW1lbmjDpG5nZSB2
+b24gS0kgZXJrbMOkcmVuIGxhc3Nlbiwgc2NobmVpZGVuIGJlaSBuYWNoZm9sZ2VuZGVuIFRl
+c3RzIHNjaGxlY2h0ZXIgYWIgYWxzIFBlcnNvbmVuLCBkaWUgb2huZSBLSSBsZXJuZW4uIiwi
+Y29ycmVjdCI6dHJ1ZSwibWVzc2FnZSI6IlNjaGxlY2h0ZXJlIFRlc3RlcmdlYm5pc3NlOiBl
+aW5lIHBhc3NlbmRlIEh5cG90aGVzZSBhdXMgZGVyIEFyZ3VtZW50YXRpb24uXG5cbiJ9LHsi
+dGV4dCI6IkVzIGdpYnQgZWluZW4gWnVzYW1tZW5oYW5nIHp3aXNjaGVuIGRlciBaZWl0LCBk
+aWUgZWluZSBQZXJzb24gbWl0aGlsZmUgdm9uIEtJIGxlcm50LCB1bmQgZGVtIExlcm5lcmZv
+bGcuIiwiY29ycmVjdCI6dHJ1ZSwibWVzc2FnZSI6Ilp1c2FtbWVuaGFuZyBtaXQgZGVyIExl
+cm56ZWl0OiBhdWNoIGRhcyBpc3QgZWluZSBzaW5udm9sbGUgSHlwb3RoZXNlLiJ9XSwiY29y
+cmVjdE1lc3NhZ2UiOiJCZWlkZSBIeXBvdGhlc2VuIHBhc3Nlbi5cblxuIiwiaW5jb3JyZWN0
+TWVzc2FnZSI6Ik5vY2ggbmljaHQgdm9sbHN0w6RuZGlnIHJpY2h0aWcuIFp3ZWkgSHlwb3Ro
+ZXNlbiBwYXNzZW4uXG5cbiIsImFsbG93UmV0cnkiOnRydWUsInJhbmRvbUFuc3dlck9yZGVy
+IjpmYWxzZSwic3VibWl0TGFiZWwiOm51bGwsInRyeUFnYWluTGFiZWwiOm51bGwsImVkaXRM
+YWJlbCI6bnVsbCwiYWxsb3dJbWFnZSI6ZmFsc2UsImFsbG93QXVkaW8iOmZhbHNlLCJtYXhT
+ZWNvbmRzIjpudWxsLCJhbGxvd1RleHQiOnRydWUsInNob3dUZXh0Ijp0cnVlLCJ2YWxpZGF0
+ZSI6Im5vbmUifQ==">
+<noscript>This quiz question requires JavaScript.</noscript>
+</div>
+</div>
+</div>
+</section>
+<section id="unterschiedliche-hypothesen" class="level2">
+<h2 class="anchored" data-anchor-id="unterschiedliche-hypothesen">Unterschiedliche Hypothesen</h2>
+<p>Wir haben nur einen kurzen Blick in die Literatur des Lernens gewagt und es kann gut sein, dass bei längerer Auseinandersetzung noch andere, möglicherweise konträre Hypothesen folgen würden. Für unseren Standpunkt haben wir jedoch bereits zwei sinnvolle Hypothesen identifiziert:</p>
+<p><strong>H1) Es gibt einen Zusammenhang zwischen der Zeit, die eine Person mithilfe von KI lernt, und dem Lernerfolg.</strong></p>
+<p><strong>H2) Personen, die sich komplexe Zusammenhänge von KI erklären lassen, schneiden bei nachfolgenden Tests schlechter ab als Personen, die ohne KI lernen.</strong></p>
+<div class="cell">
+<div class="cell-output-display">
+<div class="learnr2-question" data-learnr2-question="eyJpZCI6InVudGVyc2NoaWVkbGljaGUtaHlwb3RoZXNlbi0xIiwidGV4dCI6IldpciBoYWJl
+biB6d2VpIHVudGVyc2NoaWVkbGljaGUgSHlwb3RoZXNlbmFydGVuIHZvcmxpZWdlbi4gV2ll
+IHVudGVyc2NoZWlkZW4gc2llIHNpY2g/IiwidHlwZSI6InJlZmxlY3Rpb24iLCJhbnN3ZXJz
+IjpbeyJ0ZXh0IjoiSDEgaXN0IGVpbmUgWnVzYW1tZW5oYW5nc2h5cG90aGVzZS4gRWluZSBW
+YXJpYWJsZSAoTGVybnplaXQgbWl0IEtJKSBlcmtsw6RydCBlaW5lbiBUZWlsIGRlciBWYXJp
+YXRpb24gZGVyIGFuZGVyZW4gVmFyaWFibGUgKExlcm5lcmZvbGcpLlxuXG5IMiB3dXJkZSBh
+bHMgVW50ZXJzY2hpZWRzaHlwb3RoZXNlIGZvcm11bGllcnQuIEVzIHdlcmRlbiBoaWVyIHp3
+ZWkgZGlzdGlua3RlIFBlcnNvbmVuZ3J1cHBlbiB1bnRlcnN1Y2h0LlxuXG5WaWVsbGVpY2h0
+IGlzdCBkaXIgbm9jaCBldHdhcyBhdWZnZWZhbGxlbjogSDIgZ2lidCBlaW5lIFJpY2h0dW5n
+IHZvciwgSDEgbmljaHQuIERhcmF1ZiBrb21tZW4gd2lyIHNww6R0ZXIgenVyw7xjay4iLCJj
+b3JyZWN0Ijp0cnVlLCJtZXNzYWdlIjpudWxsfV0sImNvcnJlY3RNZXNzYWdlIjpudWxsLCJp
+bmNvcnJlY3RNZXNzYWdlIjpudWxsLCJhbGxvd1JldHJ5IjpmYWxzZSwicmFuZG9tQW5zd2Vy
+T3JkZXIiOmZhbHNlLCJzdWJtaXRMYWJlbCI6bnVsbCwidHJ5QWdhaW5MYWJlbCI6bnVsbCwi
+ZWRpdExhYmVsIjpudWxsLCJhbGxvd0ltYWdlIjpmYWxzZSwiYWxsb3dBdWRpbyI6ZmFsc2Us
+Im1heFNlY29uZHMiOm51bGwsImFsbG93VGV4dCI6dHJ1ZSwic2hvd1RleHQiOnRydWUsInZh
+bGlkYXRlIjoibm9uZSJ9">
+<noscript>This quiz question requires JavaScript.</noscript>
+</div>
+</div>
+</div>
+</section>
+<section id="hypothesen-und-design" class="level2">
+<h2 class="anchored" data-anchor-id="hypothesen-und-design">Hypothesen und Design</h2>
+<p>Die <strong>Zusammenhangshypothese</strong> (H1) und die <strong>Unterschiedshypothese</strong> (H2) können mittels verschiedener Studiendesigns untersucht werden.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div class="learnr2-question" data-learnr2-question="eyJpZCI6Imh5cG90aGVzZW4tdW5kLWRlc2lnbi0xIiwidGV4dCI6IldpZSBrw7ZubnRlc3Qg
+ZHUgZWluZSBTdHVkaWUgYXVmYmF1ZW4sIHVtIGRpZSBIeXBvdGhlc2VuIHp1IHByw7xmZW4/
+IEJlc2NocmVpYmUgZsO8ciBqZWRlIEh5cG90aGVzZSBlaW4gRGVzaWduLiIsInR5cGUiOiJy
+ZWZsZWN0aW9uIiwiYW5zd2VycyI6W10sImNvcnJlY3RNZXNzYWdlIjpudWxsLCJpbmNvcnJl
+Y3RNZXNzYWdlIjpudWxsLCJhbGxvd1JldHJ5IjpmYWxzZSwicmFuZG9tQW5zd2VyT3JkZXIi
+OmZhbHNlLCJzdWJtaXRMYWJlbCI6bnVsbCwidHJ5QWdhaW5MYWJlbCI6bnVsbCwiZWRpdExh
+YmVsIjpudWxsLCJhbGxvd0ltYWdlIjpmYWxzZSwiYWxsb3dBdWRpbyI6ZmFsc2UsIm1heFNl
+Y29uZHMiOm51bGwsImFsbG93VGV4dCI6dHJ1ZSwic2hvd1RleHQiOnRydWUsInZhbGlkYXRl
+Ijoibm9uZSJ9">
+<noscript>This quiz question requires JavaScript.</noscript>
+</div>
+</div>
+</div>
+</section>
+<section id="erläuterung-hypothese-und-design" class="level2">
+<h2 class="anchored" data-anchor-id="erläuterung-hypothese-und-design">Erläuterung Hypothese und Design</h2>
+<p>Vergleiche deinen Entwurf mit den folgenden Vorschlägen. Beide Hypothesen können durch unterschiedliche Studiendesigns geprüft werden. Aus praktischer Sicht bieten sich jedenfalls zwei einfache Designs an:</p>
+<p><strong>H1) Es gibt einen Zusammenhang zwischen der Zeit, die eine Person mithilfe von KI lernt, und dem Lernerfolg.</strong></p>
+<p>Egal welches Design wir genau wählen, wir müssen für jede Person das Ausmaß an KI-Verwendung sowie ihren Lernerfolg festhalten. Beides könnte ein kontinuierlicher Wertebereich sein.</p>
+<p>Diese Zusammenhangshypothese kann z. B. gut mittels einer Beobachtungsstudie getestet werden. Wir verfolgen eine Gruppe Studierender über einen längeren Zeitraum und messen, wie viel sie KI nutzen. Dies setzen wir in Zusammenhang mit ihrer Lernleistung.</p>
+<p><strong>H2) Personen, die sich komplexe Zusammenhänge von KI erklären lassen, schneiden bei nachfolgenden Tests schlechter ab als Personen, die ohne KI lernen.</strong></p>
+<p>Hier geht es um zwei Gruppen von Personen: jene, die KI nicht nutzen, und jene, die sie nutzen. In der freien Wildbahn könnte man annehmen, dass es diese zwei distinkten Gruppen nicht gibt. Fast alle Studierenden nutzen wohl KI, manche mehr, manche weniger. Daher ist es vermutlich schwierig, eine Beobachtungsstudie durchzuführen. Ein Experiment bietet sich jedoch an. Bei einem Experiment entscheiden die Forscher*innen (oder der Zufall) über die unabhängige Variable (KI-Nutzung).</p>
+<p>Wir teilen Teilnehmer*innen in eine KI-Gruppe und eine Kontrollgruppe ein und lassen beide jeweils ein Thema mit oder ohne KI lernen. Nach einer Lernphase überprüft man ihre Leistung in einem Test.</p>
+</section>
+<section id="studie-1-beobachtungsstudie" class="level2">
+<h2 class="anchored" data-anchor-id="studie-1-beobachtungsstudie">Studie 1 – Beobachtungsstudie</h2>
+<p>Wir entscheiden uns dazu, H1 zu prüfen, indem wir eine Beobachtungsstudie durchführen. Wir rekrutieren 200 Studierende und fragen sie täglich via Smartphone, wie viele Minuten sie heute zum Lernen auf KI zurückgegriffen haben. Am Ende der Studienzeit bewerten wir ihren Lernerfolg anhand erreichter Punkte in einer großen Prüfung.</p>
+<p>Lade dir den Datensatz zu unserer fiktiven Studie herunter: <a href="daten/ki_lernen_studie1.xlsx" download="ki_lernen_studie1.xlsx"><em>ki_lernen_studie1.xlsx</em></a></p>
+<p>Die Daten bestehen aus einer Identifikationsnummer <code>id</code>, dem Geschlecht jeder Person (<code>sex</code>; f = female, m = male), den mittleren Minuten, die jede Person täglich KI zum Lernen nutzt (<code>ki_min</code>) und den Punkten, die sie im Abschlusstest erreicht hat (<code>points</code>). Das Geschlecht verwenden wir in dieser Lektion nicht.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled" title="Aufgabe in JASP">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Hinweis</span>Aufgabe in JASP
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Öffne die Datei in JASP. Erstelle unter <em>Analyse &gt; Deskriptive Statistiken &gt; Deskritpive Statistiken</em> ein Histogramm für die Variablen <code>points</code> und <code>ki_min</code> für das gesamte Sample. Bestimme außerdem ein sinnvolles Maß der zentralen Tendenz und Streuung.</p>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div class="learnr2-question" data-learnr2-question="eyJpZCI6InN0dWRpZS0xLWJlb2JhY2h0dW5nc3N0dWRpZS0xIiwidGV4dCI6IldpZSBsYXV0
+ZW4gZGVpbmUgV2VydGUgZsO8ciBwb2ludHMgdW5kIGtpX21pbj8gV2VsY2hlIE1hw59lIGhh
+c3QgZHUgZ2V3w6RobHQgdW5kIHdhcnVtPyIsInR5cGUiOiJyZWZsZWN0aW9uIiwiYW5zd2Vy
+cyI6W10sImNvcnJlY3RNZXNzYWdlIjpudWxsLCJpbmNvcnJlY3RNZXNzYWdlIjpudWxsLCJh
+bGxvd1JldHJ5IjpmYWxzZSwicmFuZG9tQW5zd2VyT3JkZXIiOmZhbHNlLCJzdWJtaXRMYWJl
+bCI6bnVsbCwidHJ5QWdhaW5MYWJlbCI6bnVsbCwiZWRpdExhYmVsIjpudWxsLCJhbGxvd0lt
+YWdlIjpmYWxzZSwiYWxsb3dBdWRpbyI6ZmFsc2UsIm1heFNlY29uZHMiOm51bGwsImFsbG93
+VGV4dCI6dHJ1ZSwic2hvd1RleHQiOnRydWUsInZhbGlkYXRlIjoibm9uZSJ9">
+<noscript>This quiz question requires JavaScript.</noscript>
+</div>
+</div>
+</div>
+</section>
+<section id="studie-1-deskriptive-statistik" class="level2">
+<h2 class="anchored" data-anchor-id="studie-1-deskriptive-statistik">Studie 1 – Deskriptive Statistik</h2>
+<p>Die Histogramme zeigen annähernd normalverteilte Werte für ki_min und points. Wir nehmen außerdem an, dass beide Variablen ein metrisches Skalenniveau (Rationalskala) besitzen. Aus diesem Grund sind der arithmetische Mittelwert und die dazugehörige Standardabweichung passende Zusammenfassungen der Daten. Die Proband*innen erreichen 85,1 ± 0,6 Punkte und verwenden KI für 17,8 ± 5,6 Minuten pro Tag.</p>
+<div class="quarto-layout-panel" data-layout-ncol="2">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/histogramm-ki-min.png" class="img-fluid figure-img" alt="Histogramm von ki_min, Werte von 0 bis 30 Minuten, die meisten zwischen 15 und 25."></p>
+<figcaption>Verteilung von ki_min</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/histogramm-points.png" class="img-fluid figure-img" alt="Histogramm von points, Werte von 83,5 bis 87 Punkten, die meisten zwischen 84,5 und 85,5."></p>
+<figcaption>Verteilung von points</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<table class="caption-top table">
+<caption>Deskriptive Statistik</caption>
+<colgroup>
+<col style="width: 50%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">ki_min</th>
+<th style="text-align: right;">points</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Gültig</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">200</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Fehlend</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Mittelwert (arithmetisch)</td>
+<td style="text-align: right;">17.77</td>
+<td style="text-align: right;">85.07</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Standardabweichung</td>
+<td style="text-align: right;">5.586</td>
+<td style="text-align: right;">0.6135</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Minimum</td>
+<td style="text-align: right;">4.280</td>
+<td style="text-align: right;">83.58</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Maximum</td>
+<td style="text-align: right;">29.71</td>
+<td style="text-align: right;">86.92</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="zusammenhang-testen" class="level2">
+<h2 class="anchored" data-anchor-id="zusammenhang-testen">Zusammenhang testen</h2>
+<p>Bisher haben wir nur beschreibende Statistik durchgeführt. Die gelieferten Werte beziehen sich auf die 200 Personen, die wir geprüft haben. Im nächsten Schritt wenden wir <strong>Inferenzstatistik</strong> an.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div class="learnr2-question" data-learnr2-question="eyJpZCI6Inp1c2FtbWVuaGFuZy10ZXN0ZW4tMSIsInRleHQiOiJXYXMgYmVkZXV0ZXQgZGFz
+PyIsInR5cGUiOiJzaW5nbGUiLCJhbnN3ZXJzIjpbeyJ0ZXh0IjoiTWl0IEluZmVyZW56c3Rh
+dGlzdGlrIHByw7xmZW4gd2lyLCBvYiBzaWNoIEVpZ2Vuc2NoYWZ0ZW4gZGVyIFN0aWNocHJv
+YmUgYXVjaCBhdWYgZGllIEdydW5kZ2VzYW10aGVpdCDDvGJlcnRyYWdlbiBsYXNzZW4uIiwi
+Y29ycmVjdCI6dHJ1ZSwibWVzc2FnZSI6IldpciB3b2xsZW4gZWluZSBzcGV6aWVsbGUgRWln
+ZW5zY2hhZnQgcHLDvGZlbiwgamVuZSwgZGllIHdpciBtaXQgZGVyIEh5cG90aGVzZSBkZWZp
+bmllcnQgaGFiZW4uIERpZXMgdHVuIHdpciBtaXRoaWxmZSB2b24gV2FocnNjaGVpbmxpY2hr
+ZWl0c3JlY2hudW5nZW4uIn0seyJ0ZXh0IjoiTWl0IEluZmVyZW56c3RhdGlzdGlrIMO8YmVy
+cHLDvGZ0IG1hbiwgd2llIGVpbmUgRWlnZW5zY2hhZnQgKGtpX21pbikgZGVzIFNhbXBsZXMg
+bWl0IGVpbmVyIGFuZGVyZW4gRWlnZW5zY2hhZnQgZGVzIFNhbXBsZXMgKHBvaW50cykgZ2Vt
+ZWluc2FtIGludGVyYWdpZXJ0LiIsImNvcnJlY3QiOmZhbHNlLCJtZXNzYWdlIjoiRGFzIFdv
+cnQga2xpbmd0IHp3YXIgw6RobmxpY2ggd2llIGluVEVSZmVyZW56LCBoYXQgYWJlciBlaW5l
+biBhbmRlcmVuIFdvcnRzdGFtbSAoaW5mZXIg4oaSIGF1ZiBldHdhcyBzY2hsaWXDn2VuL2Fi
+bGVpdGVuOyBpbnRlcmZlciDihpIgaW5laW5hbmRlcmdyZWlmZW4pLlxuXG5EYXMgU2FtcGxl
+IGlzdCBpbiBkaWVzZW0gRmFsbCBhdcOfZXJkZW0gbnVyIHVuc2VyZSBCcsO8Y2tlIHp1ciBS
+ZWFsaXTDpHQuIFdpciB3b2xsZW4gZXR3YXMgw7xiZXIgZGllIFBvcHVsYXRpb24gd2lzc2Vu
+LiJ9LHsidGV4dCI6Ik1pdCBJbmZlcmVuenN0YXRpc3RpayBiZXdlaXNlbiB3aXIsIGRhc3Mg
+dW5zZXJlIEh5cG90aGVzZSBzdGltbXQuIiwiY29ycmVjdCI6ZmFsc2UsIm1lc3NhZ2UiOiJC
+ZXdlaXNlbiBrw7ZubmVuIHdpciBlaW5lIEh5cG90aGVzZSBkYW1pdCBuaWNodC4gV2lyIHNj
+aGxpZcOfZW4gdm9uIGVpbmVyIFN0aWNocHJvYmUgYXVmIGRpZSBHcnVuZGdlc2FtdGhlaXQs
+IHVuZCBkYWJlaSBibGVpYnQgaW1tZXIgZWluZSBVbnNpY2hlcmhlaXQuIn1dLCJjb3JyZWN0
+TWVzc2FnZSI6bnVsbCwiaW5jb3JyZWN0TWVzc2FnZSI6bnVsbCwiYWxsb3dSZXRyeSI6dHJ1
+ZSwicmFuZG9tQW5zd2VyT3JkZXIiOmZhbHNlLCJzdWJtaXRMYWJlbCI6bnVsbCwidHJ5QWdh
+aW5MYWJlbCI6bnVsbCwiZWRpdExhYmVsIjpudWxsLCJhbGxvd0ltYWdlIjpmYWxzZSwiYWxs
+b3dBdWRpbyI6ZmFsc2UsIm1heFNlY29uZHMiOm51bGwsImFsbG93VGV4dCI6dHJ1ZSwic2hv
+d1RleHQiOnRydWUsInZhbGlkYXRlIjoibm9uZSJ9">
+<noscript>This quiz question requires JavaScript.</noscript>
+</div>
+</div>
+</div>
+</section>
+<section id="h1-zu-h0-prüfen" class="level2">
+<h2 class="anchored" data-anchor-id="h1-zu-h0-prüfen">H1 zu H0 prüfen</h2>
+<p>Mithilfe der Inferenzstatistik wollen wir prüfen, ob wir die Eigenschaften der Stichprobe auf die Population übertragen können. Da es sich dabei um eine Wahrscheinlichkeitsrechnung handelt, können wir davon ausgehen, dass jede Inferenzrechnung eine Wahrscheinlichkeit hat, falsch zu sein. Zwei Fehler sind möglich: Wir verwerfen die Nullhypothese, obwohl sie stimmt (<em>false positive</em>, Alpha-Fehler), oder wir verwerfen sie nicht, obwohl sie falsch ist (<em>false negative</em>, Beta-Fehler). Was die Nullhypothese ist, sehen wir uns gleich an.</p>
+<p>Bei der <strong>frequentistischen Hypothesenprüfung</strong> legen wir eine Hypothese und ihre Nullhypothese fest. Dann prüfen wir, ob die Daten, die uns vorliegen, unter der Annahme der <strong>Nullhypothese</strong> unwahrscheinlicher sind als ein vorher festgelegtes Fehlerniveau. Dies ist allgemein unter <strong>Null Hypothesis Significance Testing (NHST)</strong> bekannt.</p>
+<p>Die Definition ist zugegebenermaßen verwirrend und führt auch bei geübten Forscher*innen zu einigen Fehlinterpretationen. Gehen wir es also nochmal schrittweise durch:</p>
+<p>Die <strong>Alternativhypothese</strong> haben wir bereits festgelegt. Sie entspricht jener theoriegeleiteten Annahme, die wir weiter oben getroffen haben. Typischerweise wird sie als Unterschied oder Zusammenhang definiert. Die Nullhypothese (H0) entspricht dem Gegenteil. Die einfachste H0 ist dabei die <strong><em>Nil Null</em></strong> – also die Annahme, dass es keinen Effekt gibt oder der Zusammenhang null ist.</p>
+<p>Die Wahrscheinlichkeit, unter Annahme der H0 solche oder noch extremere Daten zu erhalten, nennen wir p-Wert (<em>p-value</em>):</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mtext mathvariant="normal">Daten oder extremer</mtext><mo>∣</mo><msub><mi>H</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p = P(\text{Daten oder extremer} \mid H_0)</annotation></semantics></math></p>
+<p>Wenn dieser p-Wert kleiner ist als unser vorab festgelegtes Fehlerniveau α, können wir die H0 verwerfen. Wir gehen damit bis auf Weiteres davon aus, dass die Alternativhypothese stimmt.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div class="learnr2-question" data-learnr2-question="eyJpZCI6ImgxLXp1LWgwLXBydWVmZW4tMSIsInRleHQiOiJJbSBGb2xnZW5kZW4gZmluZGVz
+dCBkdSBVbWZvcm11bGllcnVuZ2VuIGRpZXNlciBCZXNjaHJlaWJ1bmcgYW5oYW5kIHVuc2Vy
+ZXMgQmVpc3BpZWxzLiBXZWxjaGUgZGVyIEJlc2NocmVpYnVuZ2VuIHBhc3N0IGFtIGJlc3Rl
+bj8iLCJ0eXBlIjoic2luZ2xlIiwiYW5zd2VycyI6W3sidGV4dCI6IkgxOiBFcyBnaWJ0IGVp
+bmVuIFp1c2FtbWVuaGFuZyB6d2lzY2hlbiBkZXIgTGVybnplaXQgbWl0IEtJIHVuZCBkZW0g
+TGVybmVyZm9sZy5cbkgwOiBFcyBnaWJ0IGtlaW5lbiBadXNhbW1lbmhhbmcgendpc2NoZW4g
+ZGVyIExlcm56ZWl0IG1pdCBLSSB1bmQgZGVtIExlcm5lcmZvbGcuXG4gLSBXaXIgcHLDvGZl
+biwgb2IgZGllIERhdGVuLCBkaWUgd2lyIG1pdGhpbGZlIHVuc2VyZXIgU3RpY2hwcm9iZSBn
+ZW5lcmllcnQgaGFiZW4sIHVud2FocnNjaGVpbmxpY2ggc2luZCwgd2VubiBlcyBrZWluZW4g
+WnVzYW1tZW5oYW5nIHp3aXNjaGVuIEtJLU51dHp1bmcgdW5kIExlcm5lcmZvbGcgZ2lidC4i
+LCJjb3JyZWN0Ijp0cnVlLCJtZXNzYWdlIjoiU3RlbGwgZGlyIHZvciwgZHUgdGVzdGVzdCwg
+b2IgZWluZSBNw7xuemUg4oCeZ2V6aW5rdOKAnCBpc3QsIG9iIHNpZSBhbHNvIGjDpHVmaWdl
+ciBhbHMgZXJ3YXJ0ZXQgYXVmIEtvcGYgbGFuZGV0LiBCZWkgZWluZXIgZmFpcmVuIE3DvG56
+ZSBnZWhlbiB3aXIgdm9uIGVpbmVyIFdhaHJzY2hlaW5saWNoa2VpdCB2b24gNTA6NTAgYXVz
+LiBXZW5uIGR1IGRpZSBNw7xuemUgendlaW1hbCB3aXJmc3QgdW5kIHNpZSBhdWYgS29wZiBs
+YW5kZXQsIHfDvHJkZXN0IGR1IG5vY2ggbmljaHQgYW5uZWhtZW4sIGRhc3MgZGllcyB1bndh
+aHJzY2hlaW5saWNoIGlzdC4gTWFjaHN0IGR1IGRhcyBHYW56ZSBhYmVyIDEwMDAtbWFsIHVu
+ZCBzaWUgbGFuZGV0IGluIDcwMCBGw6RsbGVuIGF1ZiBLb3BmLCB3w6RyZSBkYXMgZWluIMO8
+YmVycmFzY2hlbmRlcyBFcmdlYm5pcy4gRHUgd8O8cmRlc3QgaW4gZGllc2VtIEZhbGwgd2Fo
+cnNjaGVpbmxpY2ggZGllIEh5cG90aGVzZSB2ZXJ3ZXJmZW4sIGRhc3MgZXMga2VpbmVuIFVu
+dGVyc2NoaWVkIHp3aXNjaGVuIGRlbiBTZWl0ZW4gZ2lidC4gRGllcyBoYWJlbiB3aXIgc28g
+w6RobmxpY2ggaW4gdW5zZXJlciBBbm5haG1lIGdlbWFjaHQuIn0seyJ0ZXh0IjoiSDE6IEVz
+IGdpYnQgZWluZW4gWnVzYW1tZW5oYW5nIHp3aXNjaGVuIGRlciBMZXJuemVpdCBtaXQgS0kg
+dW5kIGRlbSBMZXJuZXJmb2xnLlxuSDA6IEVzIGdpYnQga2VpbmVuIFp1c2FtbWVuaGFuZyB6
+d2lzY2hlbiBkZXIgTGVybnplaXQgbWl0IEtJIHVuZCBkZW0gTGVybmVyZm9sZy5cbiAtIFdp
+ciBwcsO8ZmVuIGFuaGFuZCBkZXIgU3RpY2hwcm9iZSwgb2IgZGllIEgwIHVud2FocnNjaGVp
+bmxpY2ggaXN0LiIsImNvcnJlY3QiOmZhbHNlLCJtZXNzYWdlIjoiRGFzIGlzdCBsZWlkZXIg
+Z2VuYXUgZGllIGZhbHNjaGUgSW50ZXJwcmV0YXRpb24gZGVyIEh5cG90aGVzZW5wcsO8ZnVu
+Zy4gV2lyIGvDtm5uZW4gS0VJTkUgQXVzc2FnZSDDvGJlciBkaWUgV2FocnNjaGVpbmxpY2hr
+ZWl0IGRlciBIeXBvdGhlc2UgbWFjaGVuLCBudXIgw7xiZXIgZGllIFdhaHJzY2hlaW5saWNo
+a2VpdCBzb2xjaGVyIG9kZXIgbm9jaCBleHRyZW1lcmVyIERhdGVuLCB3ZW5uIGRpZSBIMCBz
+dGltbXQuIERhcyBpc3Qgd2ljaHRpZywgd2VpbCB3aXIgc29uc3QgZGVuIHAtV2VydCBtaXNz
+dmVyc3RlaGVuLiJ9LHsidGV4dCI6IkgxOiBFcyBnaWJ0IGVpbmVuIFp1c2FtbWVuaGFuZyB6
+d2lzY2hlbiBkZXIgTGVybnplaXQgbWl0IEtJIHVuZCBkZW0gTGVybmVyZm9sZy5cbkgwOiBK
+ZSBtZWhyIFplaXQgZWluZSBQZXJzb24gbWl0IEtJIGxlcm50LCBkZXN0byBiZXNzZXIgbGVy
+bnQgc2llLlxuIC0gV2lyIHByw7xmZW4sIG9iIGRpZSBEYXRlbiwgZGllIHdpciBtaXRoaWxm
+ZSB1bnNlcmVyIFN0aWNocHJvYmUgZ2VuZXJpZXJ0IGhhYmVuLCB1bndhaHJzY2hlaW5saWNo
+IHNpbmQsIHdlbm4gZGVyIFp1c2FtbWVuaGFuZyBwb3NpdGl2IGlzdC4iLCJjb3JyZWN0Ijpm
+YWxzZSwibWVzc2FnZSI6IkVzIGdpYnQgdGhlb3JldGlzY2ggdW5lbmRsaWNoIHZpZWxlIG3D
+tmdsaWNoZSBadXNhbW1lbmjDpG5nZSB6d2lzY2hlbiBLSS1OdXR6dW5nIHVuZCBMZXJuZXJm
+b2xnLiBEaWUgSDAgaXN0IGhpZXIgbmljaHQgaXJnZW5kZWluZXIgZGF2b24sIHNvbmRlcm4g
+S0VJTiBadXNhbW1lbmhhbmcuIE51ciBnZWdlbiBkaWVzZSBlaW5lIEFubmFobWUgdGVzdGVu
+IHdpci4ifV0sImNvcnJlY3RNZXNzYWdlIjpudWxsLCJpbmNvcnJlY3RNZXNzYWdlIjpudWxs
+LCJhbGxvd1JldHJ5Ijp0cnVlLCJyYW5kb21BbnN3ZXJPcmRlciI6ZmFsc2UsInN1Ym1pdExh
+YmVsIjpudWxsLCJ0cnlBZ2FpbkxhYmVsIjpudWxsLCJlZGl0TGFiZWwiOm51bGwsImFsbG93
+SW1hZ2UiOmZhbHNlLCJhbGxvd0F1ZGlvIjpmYWxzZSwibWF4U2Vjb25kcyI6bnVsbCwiYWxs
+b3dUZXh0Ijp0cnVlLCJzaG93VGV4dCI6dHJ1ZSwidmFsaWRhdGUiOiJub25lIn0=">
+<noscript>This quiz question requires JavaScript.</noscript>
+</div>
+</div>
+</div>
+</section>
+<section id="alpha" class="level2">
+<h2 class="anchored" data-anchor-id="alpha">Alpha</h2>
+<p>Wir testen also die Auftrittswahrscheinlichkeit der Daten unter der Annahme der Nullhypothese. In unserem Fall bedeutet das: Wenn es keinen Zusammenhang zwischen der Nutzung von KI und dem Lernerfolg gibt, wäre es unwahrscheinlich, in der Studie einen starken Zusammenhang zu finden.</p>
+<p>Hier siehst du ein paar beispielhafte Zusammenhänge. Überlege dir, welche davon du unter der Annahme der H0 für unwahrscheinlich hältst und welche Bedingungen du allgemein dafür aufstellen würdest.</p>
+<div class="quarto-layout-panel" data-layout-ncol="3">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/beispiel-a.png" class="img-fluid figure-img" alt="Streudiagramm A: 9 Punkte, breit gestreut, leicht fallende Linie."></p>
+<figcaption>A</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/beispiel-b.png" class="img-fluid figure-img" alt="Streudiagramm B: sehr viele Punkte, breit gestreut, fast waagrechte Linie."></p>
+<figcaption>B</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/beispiel-c.png" class="img-fluid figure-img" alt="Streudiagramm C: 6 Punkte, steigende Linie."></p>
+<figcaption>C</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/beispiel-d.png" class="img-fluid figure-img" alt="Streudiagramm D: 5 Punkte, eng um eine fallende Linie."></p>
+<figcaption>D</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/beispiel-e.png" class="img-fluid figure-img" alt="Streudiagramm E: rund 20 Punkte, eng um eine fallende Linie."></p>
+<figcaption>E</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/beispiel-f.png" class="img-fluid figure-img" alt="Streudiagramm F: rund 50 Punkte, eng um eine fallende Linie."></p>
+<figcaption>F</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div class="learnr2-question" data-learnr2-question="eyJpZCI6ImFscGhhLTEiLCJ0ZXh0IjoiV2VsY2hlIEF1c3NhZ2UgdHJpZmZ0IGFtIGJlc3Rl
+biB6dT8iLCJ0eXBlIjoic2luZ2xlIiwiYW5zd2VycyI6W3sidGV4dCI6IkplIGdyw7bDn2Vy
+IGRpZSBBbnphaGwgZGVyIERhdGVucHVua3RlLCBkZXN0byB1bndhaHJzY2hlaW5saWNoZXIg
+c2luZCBkaWUgRGF0ZW4gdW50ZXIgZGVyIEgwLiBEaWUgU3RlaWd1bmcgZGVyIFJlZ3Jlc3Np
+b25zbGluaWUgaGF0IGRhbWl0IG5pY2h0cyB6dSB0dW4uIiwiY29ycmVjdCI6ZmFsc2UsIm1l
+c3NhZ2UiOiJFaW4gVGVpbCBzdGltbXQuIERpZSBTYW1wbGVzaXplIGlzdCBlaW4gc2VociB3
+aWNodGlnZXIgRmFrdG9yLiBXZW5uIGRpZSBSZWdyZXNzaW9uc2xpbmllIGplZG9jaCBhbm7D
+pGhlcm5kIGhvcml6b250YWwgaXN0IHVuZCBkaWUgU3RyZXV1bmcgdW0gZGllIExpbmllIGdy
+b8OfIGlzdCwgc3ByaWNodCBkYXMgbmljaHQgZsO8ciBkYXMgVmVyd2VyZmVuIGRlciBIMC4i
+fSx7InRleHQiOiJKZSBncsO2w59lciBkaWUgQW56YWhsIGRlciBEYXRlbnB1bmt0ZSwgZGVz
+dG8gdW53YWhyc2NoZWlubGljaGVyIHNpbmQgZGllIERhdGVuIHVudGVyIGRlciBIMC4gSmUg
+ZGV1dGxpY2hlciBkaWUgUmVncmVzc2lvbnNsaW5pZSBpbSBWZXJow6RsdG5pcyB6dXIgU3Ry
+ZXV1bmcgZGVyIFB1bmt0ZSBhbnN0ZWlndCBvZGVyIGFiZsOkbGx0LCBkZXN0byBzdMOkcmtl
+ciBpc3QgZGVyIFp1c2FtbWVuaGFuZy4gQXVjaCBkYXMgc3ByaWNodCBtZWhyIGbDvHIgZGFz
+IFZlcndlcmZlbiBkZXIgSDAuIiwiY29ycmVjdCI6dHJ1ZSwibWVzc2FnZSI6Ik4gdW5kIGRp
+ZSBFZmZla3RncsO2w59lIHNpbmQgendlaSB3aWNodGlnZSBWYXJpYWJsZW4genVtIFZlcndl
+cmZlbiBkZXIgSDAuIERlciB6dXPDpHR6bGljaGUgRmFrdG9yLCBkZW4gZHUgaW4gZGllc2Vy
+IMOcYnVuZyB3YWhyc2NoZWlubGljaCBudXIgdW5iZXd1c3N0IG1pdCBlaW5iZXpvZ2VuIGhh
+c3QsIGlzdCwgd2llIHNpY2hlciBkdSBkaXIgc2VpbiBtw7ZjaHRlc3QuIn0seyJ0ZXh0Ijoi
+SmUgc3RlaWxlciBkaWUgUmVncmVzc2lvbnNsaW5pZSB1bmQgamUgZW5nZXIgZGllIFB1bmt0
+ZSB1bSBkaWVzZSBMaW5pZSwgZGVzdG8gbWVociB2YXJpaWVydCBlaW5lIFZhcmlhYmxlIG1p
+dCBkZXIgYW5kZXJlbi4gRGFzIGlzdCBkYXMgZWluZGV1dGlnZSBJbmRpeiBmw7xyIFNpZ25p
+ZmlrYW56LiIsImNvcnJlY3QiOmZhbHNlLCJtZXNzYWdlIjoiRGllIFN0ZWlndW5nIGRlciBM
+aW5pZSBpc3QgZWluIEZha3RvciwgYWJlciBuaWNodCBkZXIgZWluemlnZS4gRXMga29tbXQg
+ZGFyYXVmIGFuLCB3aWUgZ3Jvw58gZGllIFN0ZWlndW5nIGltIFZlcmjDpGx0bmlzIHp1ciBT
+dHJldXVuZyBkZXIgUHVua3RlIGlzdCB1bmQgd2llIHZpZWxlIFB1bmt0ZSBlaW5nZXNjaGxv
+c3NlbiBzaW5kLiJ9XSwiY29ycmVjdE1lc3NhZ2UiOm51bGwsImluY29ycmVjdE1lc3NhZ2Ui
+Om51bGwsImFsbG93UmV0cnkiOnRydWUsInJhbmRvbUFuc3dlck9yZGVyIjpmYWxzZSwic3Vi
+bWl0TGFiZWwiOm51bGwsInRyeUFnYWluTGFiZWwiOm51bGwsImVkaXRMYWJlbCI6bnVsbCwi
+YWxsb3dJbWFnZSI6ZmFsc2UsImFsbG93QXVkaW8iOmZhbHNlLCJtYXhTZWNvbmRzIjpudWxs
+LCJhbGxvd1RleHQiOnRydWUsInNob3dUZXh0Ijp0cnVlLCJ2YWxpZGF0ZSI6Im5vbmUifQ==">
+<noscript>This quiz question requires JavaScript.</noscript>
+</div>
+</div>
+</div>
+</section>
+<section id="signifikanzniveau" class="level2">
+<h2 class="anchored" data-anchor-id="signifikanzniveau">Signifikanzniveau</h2>
+<p>Je mehr Daten wir sammeln und je stärker ein Zusammenhang ist, desto überraschender wäre das unter der Annahme der H0.</p>
+<p>Der dritte Faktor zur Verwerfung der H0 ist die Unsicherheit, die du bereit bist einzugehen. Du kannst „risikoreicher“ die H0 verwerfen, wenn die Daten ungewöhnlich unter der H0 aussehen, oder auf Nummer sicher gehen und die H0 erst verwerfen, wenn die Daten sehr überraschend unter der H0 wären. Dieses „Risikoverhalten“ entspricht dem <strong>Signifikanzniveau</strong> α. Es gibt an, wie oft du einen Alpha-Fehler in Kauf nimmst, wenn die H0 stimmt. Dieses Niveau wird <strong>a priori</strong> (im Vorhinein) festgelegt, typischerweise mit α = 5%. Das bedeutet, dass jeder p-Wert, der kleiner als dieses α ist, zu einer Verwerfung der H0 führt.</p>
+</section>
+<section id="voraussetzungen-korrelation" class="level2">
+<h2 class="anchored" data-anchor-id="voraussetzungen-korrelation">Voraussetzungen Korrelation</h2>
+<p>Eine Methode, um den Zusammenhang in unserer Studie zu prüfen, ist die Bestimmung der Korrelation anhand eines einfachen linearen Modells. Wir wissen aber bereits, dass jedes statistische Modell Voraussetzungen hat, um robuste und gültige Ergebnisse zu liefern.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div class="learnr2-question" data-learnr2-question="eyJpZCI6InZvcmF1c3NldHp1bmdlbi1rb3JyZWxhdGlvbi0xIiwidGV4dCI6IldlbGNoZSBW
+b3JhdXNzZXR6dW5nZW4gc29sbHRlIHVuc2VyZSBHcnVuZGdlc2FtdGhlaXQgZXJmw7xsbGVu
+IHVuZCB3aWUga8O2bm5lbiB3aXIgc2llIGFuaGFuZCBkZXIgRGF0ZW4gdW5zZXJlcyBTYW1w
+bGVzIHByw7xmZW4/IiwidHlwZSI6InJlZmxlY3Rpb24iLCJhbnN3ZXJzIjpbXSwiY29ycmVj
+dE1lc3NhZ2UiOm51bGwsImluY29ycmVjdE1lc3NhZ2UiOm51bGwsImFsbG93UmV0cnkiOmZh
+bHNlLCJyYW5kb21BbnN3ZXJPcmRlciI6ZmFsc2UsInN1Ym1pdExhYmVsIjpudWxsLCJ0cnlB
+Z2FpbkxhYmVsIjpudWxsLCJlZGl0TGFiZWwiOm51bGwsImFsbG93SW1hZ2UiOmZhbHNlLCJh
+bGxvd0F1ZGlvIjpmYWxzZSwibWF4U2Vjb25kcyI6bnVsbCwiYWxsb3dUZXh0Ijp0cnVlLCJz
+aG93VGV4dCI6dHJ1ZSwidmFsaWRhdGUiOiJub25lIn0=">
+<noscript>This quiz question requires JavaScript.</noscript>
+</div>
+</div>
+</div>
+</section>
+<section id="voraussetzungen-im-detail" class="level2">
+<h2 class="anchored" data-anchor-id="voraussetzungen-im-detail">Voraussetzungen im Detail</h2>
+<p>Vergleiche deine Liste mit den folgenden Punkten.</p>
+<p><strong>Linearer Zusammenhang:</strong> Wenn wir einen nichtlinearen Zusammenhang erwarten, ist das Prüfen eines linearen Zusammenhangs natürlich unsinnig.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/quadratischer-zusammenhang.png" class="img-fluid figure-img" style="width:60.0%" alt="Streudiagramm mit gekrümmter Punktwolke. Die gerade Regressionslinie passt an beiden Enden nicht zu den Punkten."></p>
+<figcaption>Lineares Modell für einen Datensatz, der einer quadratischen Funktion folgt</figcaption>
+</figure>
+</div>
+<p><strong>Unabhängigkeit der Residuen:</strong> Von jeder Person sollte nur ein Wertepaar vorliegen und die Personen sollten im besten Fall nicht voneinander beeinflusst werden. Diese Voraussetzung prüfen wir nicht mathematisch (was möglich wäre; z. B. Durbin-Watson-Test), sondern anhand dessen, was wir über die Studierenden wissen. Kannst du dir vorstellen, welche Bedingungen in der realen Welt diese Voraussetzung beeinflussen könnten? Ein Beispiel: Einige der 200 Studierenden lernen gemeinsam in einer Gruppe und nutzen KI ähnlich. Ihre Werte sind dann nicht mehr unabhängig.</p>
+<p><strong>Metrische Skalenniveaus:</strong> Die Outcome-Variable muss metrisch/kontinuierlich sein. Ist sie ordinal, passt die Pearson-Korrelation nicht. Dann bieten sich Rangkorrelationen an (Spearman, Kendall). Die unabhängige Variable kann theoretisch sogar dichotom sein. Sinnvoll ist eine klassische Korrelation jedoch nur, wenn auch die unabhängige Variable metrisch ist. Dies ist in unserem Fall erfüllt.</p>
+<p><strong>Normalverteilung der Residuen:</strong> Mittels Q-Q-Plots können wir die Normalverteilung der Fehler prüfen. Die Punkte sollten hier einigermaßen auf einer Linie liegen.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/qq-plot.png" class="img-fluid figure-img" style="width:50.0%" alt="Q-Q-Plot, die Punkte liegen nahe an der Diagonale."></p>
+<figcaption>Q-Q-Plot der standardisierten Residuen</figcaption>
+</figure>
+</div>
+<p><strong>Homogenität der Residuen = Homoskedastizität:</strong> Der Fehler nimmt über den Wertebereich nicht ab oder zu. In einem Residualplot sehen wir einen gleichmäßig breiten „Tunnel“.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/residualplot.png" class="img-fluid figure-img" style="width:65.0%" alt="Residuen gegen vorhergesagte Werte, gleichmäßig um null gestreut."></p>
+<figcaption>Residualplot</figcaption>
+</figure>
+</div>
+<p><strong>Starke Ausreißer oder Extremwerte:</strong> Ein paar Datenpunkte könnten weit außerhalb des restlichen Samples liegen. Aufgrund der Berechnung der Varianzen gehen solche Werte in übliche statistische Methoden stärker ein. Prüfe zuerst, ob ein Mess- oder Eingabefehler vorliegt. Lässt sich ein Wert nicht als Fehler begründen, bleibt er im Datensatz. Berichte dann das Ergebnis mit und ohne diesen Wert.</p>
+<p>Bei großen Stichproben sind nicht normalverteilte Residuen meist unproblematisch. Für die anderen Voraussetzungen gilt das nicht: Abhängige Daten, ein nichtlinearer Zusammenhang oder ungleiche Streuung verschwinden nicht, nur weil du mehr Personen misst.</p>
+</section>
+<section id="durchführung-korrelation" class="level2">
+<h2 class="anchored" data-anchor-id="durchführung-korrelation">Durchführung Korrelation</h2>
+<p>Unabhängigkeit und Skalenniveau beurteilen wir anhand des Studiendesigns. Linearität, Ausreißer, Normalverteilung und Homoskedastizität der Residuen prüfen wir anhand der Daten. Beginne immer mit dem Streudiagramm. Klar sollte aber sein, dass sich die Wahrscheinlichkeit günstiger Verhältnisse durch gut gesampelte Stichproben und richtig gemessene Variablen deutlich verbessern lässt.</p>
+<p>JASP bietet leider nicht alle Voraussetzungstests unter dem Reiter Korrelation. Wir wissen aber, dass sie auf einem simplen linearen Modell aufbaut (<em>Regression &gt; Lineare Regression</em>). Hier findest du Prüfmöglichkeiten.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/jasp-regression-variablen.png" class="img-fluid figure-img" style="width:75.0%" alt="JASP-Eingabefenster Lineare Regression mit points als abhängiger Variable und ki_min als Kovariate."></p>
+<figcaption>Lineare Regression in JASP: Variablen zuweisen</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/jasp-regression-diagramme.png" class="img-fluid figure-img" style="width:75.0%" alt="JASP-Abschnitt Diagramme, angehakt sind Residuen vs. vorhergesagt und Q-Q-Diagramm standardisierter Residuen."></p>
+<figcaption>Lineare Regression in JASP: Diagramme auswählen</figcaption>
+</figure>
+</div>
+<p>Die multivariate Normalverteilung wird in JASP als zusätzlicher Voraussetzungs-Check innerhalb des Baukastens der klassischen Korrelation angezeigt.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div class="learnr2-question" data-learnr2-question="eyJpZCI6ImR1cmNoZnVlaHJ1bmcta29ycmVsYXRpb24tMSIsInRleHQiOiJQcsO8ZmUgZGll
+IFZvcmF1c3NldHp1bmdlbiBpbiBKQVNQLiBXZWxjaGUgaXN0IGluIHVuc2VyZW4gRGF0ZW4g
+YW0gZWhlc3RlbiB2ZXJsZXR6dD8gV29yYW4gZXJrZW5uc3QgZHUgZGFzPyIsInR5cGUiOiJy
+ZWZsZWN0aW9uIiwiYW5zd2VycyI6W3sidGV4dCI6IktlaW5lIFZvcmF1c3NldHp1bmcgaXN0
+IGRldXRsaWNoIHZlcmxldHp0LiBEYXMgU3RyZXVkaWFncmFtbSB6ZWlndCBrZWluZSBLcsO8
+bW11bmcgdW5kIGtlaW5lIGV4dHJlbWVuIEF1c3JlacOfZXIuIEltIFEtUS1QbG90IGxpZWdl
+biBkaWUgUHVua3RlIG5haGUgYW4gZGVyIExpbmllIHVuZCBpbSBSZXNpZHVhbHBsb3Qgc3Ry
+ZXVlbiBzaWUgw7xiZXJhbGwgw6RobmxpY2ggYnJlaXQuXG5cbkRpZSBVbmFiaMOkbmdpZ2tl
+aXQga2FubnN0IGR1IGFuIGRlbiBEaWFncmFtbWVuIG5pY2h0IGFibGVzZW4uIERhZsO8ciBt
+w7xzc3RlbiB3aXIgd2lzc2VuLCBvYiBlaW5pZ2UgZGVyIFN0dWRpZXJlbmRlbiBnZW1laW5z
+YW0gbGVybmVuLiIsImNvcnJlY3QiOnRydWUsIm1lc3NhZ2UiOm51bGx9XSwiY29ycmVjdE1l
+c3NhZ2UiOm51bGwsImluY29ycmVjdE1lc3NhZ2UiOm51bGwsImFsbG93UmV0cnkiOmZhbHNl
+LCJyYW5kb21BbnN3ZXJPcmRlciI6ZmFsc2UsInN1Ym1pdExhYmVsIjpudWxsLCJ0cnlBZ2Fp
+bkxhYmVsIjpudWxsLCJlZGl0TGFiZWwiOm51bGwsImFsbG93SW1hZ2UiOmZhbHNlLCJhbGxv
+d0F1ZGlvIjpmYWxzZSwibWF4U2Vjb25kcyI6bnVsbCwiYWxsb3dUZXh0Ijp0cnVlLCJzaG93
+VGV4dCI6dHJ1ZSwidmFsaWRhdGUiOiJub25lIn0=">
+<noscript>This quiz question requires JavaScript.</noscript>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-note no-icon callout-titled" title="Aufgabe in JASP">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Hinweis</span>Aufgabe in JASP
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Wähle in JASP die klassische Korrelation aus, bestimme den Pearson-Korrelationskoeffizienten (r) samt 95%-Konfidenzintervall.</p>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div class="learnr2-question" data-learnr2-question="eyJpZCI6ImR1cmNoZnVlaHJ1bmcta29ycmVsYXRpb24tMiIsInRleHQiOiJOb3RpZXJlIHIs
+IGRhcyA5NSUtS29uZmlkZW56aW50ZXJ2YWxsIHVuZCBkZW4gcC1XZXJ0LiBWZXJnbGVpY2hl
+IHNpZSBkYW5hY2ggYXVmIGRlciBuw6RjaHN0ZW4gU2VpdGUuIiwidHlwZSI6InJlZmxlY3Rp
+b24iLCJhbnN3ZXJzIjpbXSwiY29ycmVjdE1lc3NhZ2UiOm51bGwsImluY29ycmVjdE1lc3Nh
+Z2UiOm51bGwsImFsbG93UmV0cnkiOmZhbHNlLCJyYW5kb21BbnN3ZXJPcmRlciI6ZmFsc2Us
+InN1Ym1pdExhYmVsIjpudWxsLCJ0cnlBZ2FpbkxhYmVsIjpudWxsLCJlZGl0TGFiZWwiOm51
+bGwsImFsbG93SW1hZ2UiOmZhbHNlLCJhbGxvd0F1ZGlvIjpmYWxzZSwibWF4U2Vjb25kcyI6
+bnVsbCwiYWxsb3dUZXh0Ijp0cnVlLCJzaG93VGV4dCI6dHJ1ZSwidmFsaWRhdGUiOiJub25l
+In0=">
+<noscript>This quiz question requires JavaScript.</noscript>
+</div>
+</div>
+</div>
+</section>
+<section id="ergebnisse-korrelation" class="level2">
+<h2 class="anchored" data-anchor-id="ergebnisse-korrelation">Ergebnisse Korrelation</h2>
+<table class="caption-top table">
+<caption>Pearsons Korrelationen (n = 200, zweiseitig)</caption>
+<colgroup>
+<col style="width: 9%">
+<col style="width: 5%">
+<col style="width: 9%">
+<col style="width: 13%">
+<col style="width: 16%">
+<col style="width: 23%">
+<col style="width: 22%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: center;"></th>
+<th style="text-align: left;"></th>
+<th style="text-align: right;">Pearsons r</th>
+<th style="text-align: right;">p</th>
+<th style="text-align: right;">Untergrenze 95%-KI</th>
+<th style="text-align: right;">Obergrenze 95%-KI</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">ki_min</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: left;">points</td>
+<td style="text-align: right;">-0.3810</td>
+<td style="text-align: right;">2.601×10<sup>-8</sup></td>
+<td style="text-align: right;">-0.4937</td>
+<td style="text-align: right;">-0.2558</td>
+</tr>
+</tbody>
+</table>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/streudiagramm.png" class="img-fluid figure-img" style="width:80.0%" alt="Streudiagramm von ki_min und points mit fallender Regressionslinie, r = -0,381."></p>
+<figcaption>Streudiagramm mit Regressionslinie und Verteilungen</figcaption>
+</figure>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div class="learnr2-question" data-learnr2-question="eyJpZCI6ImVyZ2Vibmlzc2Uta29ycmVsYXRpb24tMSIsInRleHQiOiJXYXMgYmVkZXV0ZW4g
+ZGllIEVyZ2Vibmlzc2U/IiwidHlwZSI6InJlZmxlY3Rpb24iLCJhbnN3ZXJzIjpbeyJ0ZXh0
+IjoiRGVyIEtvcnJlbGF0aW9uc2tvZWZmaXppZW50IGJldHLDpGd0IHIgPSAtMCwzOCAoOTUl
+IENJIFstMCw0OTsgLTAsMjZdKS4gV2llIHdpciBhdWNoIGltIFN0cmV1ZGlhZ3JhbW0gc2Vo
+ZW4sIGtvcnJlbGllcnQga2lfbWluIG5lZ2F0aXYgbWl0IHBvaW50cy5cblxuRGVyIHAtV2Vy
+dCBsaWVndCBiZWkgcCA9IDIsNjAxw5cxMOKBu+KBuC4gRGllcyB3aXJkIHR5cGlzY2hlcndl
+aXNlIG1pdCBwIDwgMCwwMDEgYW5nZXNjaHJpZWJlbiB1bmQgaXN0IGRhbWl0IGtsZWluZXIg
+YWxzIHVuc2VyIM6xLU5pdmVhdSB2b24gNSUuXG5cbldpciBzY2hsaWXDn2VuIGRhcmF1cywg
+ZGFzcyBkZXIgWnVzYW1tZW5oYW5nLCBkZW4gd2lyIGdlZnVuZGVuIGhhYmVuIChyID0gLTAs
+Mzg7IDk1JSBDSSBbLTAsNDk7IC0wLDI2XSwgcCA8IDAsMDAxKSwgdW53YWhyc2NoZWlubGlj
+aCB3w6RyZSwgd2VubiBlcyDigJ5pbiBkZXIgUmVhbGl0w6R04oCcIChpbiBkZXIgUG9wdWxh
+dGlvbikga2VpbmVuIFp1c2FtbWVuaGFuZyBnw6RiZS4gV2lyIHZlcndlcmZlbiBkZW1lbnRz
+cHJlY2hlbmQgZGllIEgwLiBXw6RyZSBkaWUgSDAgcmljaHRpZywgc29sbHRlbiBudXIgaW4g
+PCAwLDElIGRlciBGw6RsbGUgc29sY2hlIMO8YmVycmFzY2hlbmRlbiBadXNhbW1lbmjDpG5n
+ZSBnZWZ1bmRlbiB3ZXJkZW4uIE9iIHVuc2VyZSBTdHVkaWUgenUgZGllc2VuIDAsMSUgZ2Vo
+w7ZydCwgd2lzc2VuIHdpciBuYXTDvHJsaWNoIG5pY2h0LiIsImNvcnJlY3QiOnRydWUsIm1l
+c3NhZ2UiOm51bGx9XSwiY29ycmVjdE1lc3NhZ2UiOm51bGwsImluY29ycmVjdE1lc3NhZ2Ui
+Om51bGwsImFsbG93UmV0cnkiOmZhbHNlLCJyYW5kb21BbnN3ZXJPcmRlciI6ZmFsc2UsInN1
+Ym1pdExhYmVsIjpudWxsLCJ0cnlBZ2FpbkxhYmVsIjpudWxsLCJlZGl0TGFiZWwiOm51bGws
+ImFsbG93SW1hZ2UiOmZhbHNlLCJhbGxvd0F1ZGlvIjpmYWxzZSwibWF4U2Vjb25kcyI6bnVs
+bCwiYWxsb3dUZXh0Ijp0cnVlLCJzaG93VGV4dCI6dHJ1ZSwidmFsaWRhdGUiOiJub25lIn0=">
+<noscript>This quiz question requires JavaScript.</noscript>
+</div>
+</div>
+</div>
+</section>
+<section id="direktionalität-und-sample-size" class="level2">
+<h2 class="anchored" data-anchor-id="direktionalität-und-sample-size">Direktionalität und Sample Size</h2>
+<p>Wie in der Einleitung bereits angeschnitten, gehen einige Forscher*innen im Bereich des menschlichen Lernens davon aus, dass klare Erklärungen und einfache Step-by-Step-Anleitungen sowie Vorträge, denen einfach zu folgen ist, zu weniger guten Lernergebnissen führen als aktive Aufgaben, die viel eigenständiges Denken benötigen <span class="citation" data-cites="bjork2020 roediger2006">(<a href="#ref-bjork2020" role="doc-biblioref"><strong>bjork2020?</strong></a>; <a href="#ref-roediger2006" role="doc-biblioref"><strong>roediger2006?</strong></a>)</span>. Lernende bewerten außerdem einfache und gut zu verstehende Erklärungen als effektiver, obwohl sie dabei weniger lernen <span class="citation" data-cites="carpenter2022">(<a href="#ref-carpenter2022" role="doc-biblioref"><strong>carpenter2022?</strong></a>)</span>.</p>
+<p>Unsere Hypothese ist jedoch blind gegenüber dieser Direktionalität (H1: Es gibt einen Zusammenhang zwischen der Zeit, die eine Person mithilfe von KI lernt, und dem Lernerfolg).</p>
+<p>Würden wir den dargelegten Argumenten folgen und annehmen, dass Studierende KI vor allem dazu nutzen, um sich komplexe Zusammenhänge einfacher erklären zu lassen oder sich „Denkarbeit“ abnehmen zu lassen, könnte man der Hypothese eine Richtung geben.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div class="learnr2-question" data-learnr2-question="eyJpZCI6ImRpcmVrdGlvbmFsaXRhZXQtdW5kLXNhbXBsZS1zaXplLTEiLCJ0ZXh0IjoiV2ll
+IGvDtm5udGUgdW5zZXJlIGdlcmljaHRldGUgSHlwb3RoZXNlIGF1c3NlaGVuPyIsInR5cGUi
+OiJzaW5nbGUiLCJhbnN3ZXJzIjpbeyJ0ZXh0IjoiSDE6IEVzIGdpYnQgZWluZW4gbmVnYXRp
+dmVuIFp1c2FtbWVuaGFuZyB6d2lzY2hlbiBLSS1OdXR6dW5nIHVuZCBMZXJuZXJmb2xnLlxu
+SDA6IEVzIGdpYnQga2VpbmVuIG5lZ2F0aXZlbiBadXNhbW1lbmhhbmcgendpc2NoZW4gS0kt
+TnV0enVuZyB1bmQgTGVybmVyZm9sZy4iLCJjb3JyZWN0Ijp0cnVlLCJtZXNzYWdlIjoiQmVh
+Y2h0ZSBkaWUgSDA6IFNpZSB1bWZhc3N0IGpldHp0IG5pY2h0IG51ciBrZWluZW4sIHNvbmRl
+cm4gYXVjaCBlaW5lbiBwb3NpdGl2ZW4gWnVzYW1tZW5oYW5nLiJ9LHsidGV4dCI6IkgxOiBF
+cyBnaWJ0IGVpbmVuIG5lZ2F0aXZlbiBFZmZla3Qgdm9uIEtJLU51dHp1bmcgYXVmIGRlbiBM
+ZXJuZXJmb2xnLlxuSDA6IEVzIGdpYnQga2VpbmVuIG5lZ2F0aXZlbiBFZmZla3Qgdm9uIEtJ
+LU51dHp1bmcgYXVmIGRlbiBMZXJuZXJmb2xnLiIsImNvcnJlY3QiOmZhbHNlLCJtZXNzYWdl
+IjoiRGllc2UgSHlwb3RoZXNlIHN0aW1tdCB6d2FyIG1pdCBkZXIgRXJrbMOkcnVuZyDDvGJl
+cmVpbiwgYWJlciBzaWUgbMOkc3N0IHNpY2ggbmljaHQgbWl0IHVuc2VyZXIgS29ycmVsYXRp
+b25zdW50ZXJzdWNodW5nIGJlc2NocmVpYmVuLiJ9LHsidGV4dCI6IkgxOiBFcyBnaWJ0IGVp
+bmVuIGxpbmVhcmVuIFp1c2FtbWVuaGFuZyB6d2lzY2hlbiBLSS1OdXR6dW5nIHVuZCBMZXJu
+ZXJmb2xnLlxuSDA6IEVzIGdpYnQga2VpbmVuIGxpbmVhcmVuIFp1c2FtbWVuaGFuZyB6d2lz
+Y2hlbiBLSS1OdXR6dW5nIHVuZCBMZXJuZXJmb2xnLiIsImNvcnJlY3QiOmZhbHNlLCJtZXNz
+YWdlIjoiRGFzIGlzdCB3ZWl0ZXJoaW4ga2VpbmUgZ2VyaWNodGV0ZSBIeXBvdGhlc2UuIFNp
+ZSBpc3QgamVkb2NoIHNwZXppZmlzY2hlciBhbHMgdW5zZXJlIHVyc3Byw7xuZ2xpY2hlIEh5
+cG90aGVzZSwgd2VpbCBzaWUgYXVjaCBkaWUgQXJ0IGRlcyBadXNhbW1lbmhhbmdzIGJlc2No
+cmVpYnQuIn1dLCJjb3JyZWN0TWVzc2FnZSI6bnVsbCwiaW5jb3JyZWN0TWVzc2FnZSI6bnVs
+bCwiYWxsb3dSZXRyeSI6dHJ1ZSwicmFuZG9tQW5zd2VyT3JkZXIiOmZhbHNlLCJzdWJtaXRM
+YWJlbCI6bnVsbCwidHJ5QWdhaW5MYWJlbCI6bnVsbCwiZWRpdExhYmVsIjpudWxsLCJhbGxv
+d0ltYWdlIjpmYWxzZSwiYWxsb3dBdWRpbyI6ZmFsc2UsIm1heFNlY29uZHMiOm51bGwsImFs
+bG93VGV4dCI6dHJ1ZSwic2hvd1RleHQiOnRydWUsInZhbGlkYXRlIjoibm9uZSJ9">
+<noscript>This quiz question requires JavaScript.</noscript>
+</div>
+</div>
+</div>
+</section>
+<section id="rechnen-direktionalität" class="level2">
+<h2 class="anchored" data-anchor-id="rechnen-direktionalität">Rechnen Direktionalität</h2>
+<p>Wir erwarten einen negativen Zusammenhang zwischen KI-Nutzung und Lernerfolg. Lass uns ausprobieren, welche Auswirkungen das auf unser Ergebnis hat.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled" title="Aufgabe in JASP">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Hinweis</span>Aufgabe in JASP
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Nehmen wir dafür an, dass unsere Studie etwas kleiner ausfällt. Klicke im Fenster <em>Daten bearbeiten</em> oben links auf das Trichtersymbol. Lege den Filter an indem du <code>id</code> in das rechenfeld legst und <code>id ≤ 45</code> anwendest. Achte darauf, dass dazu <code>id</code> eine ordinale oder metrische Variable sein muss. Das ist sie streng genommen nicht. Aber der Filter in JASP lässt sich sonst nicht anwenden. Die Korrelation wird jetzt nur noch mit 45 Proband*innen gerechnet. Rechne sie nochmal, falls JASP nicht automatisch updatet.</p>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div class="learnr2-question" data-learnr2-question="eyJpZCI6InJlY2huZW4tZGlyZWt0aW9uYWxpdGFldC0xIiwidGV4dCI6IlZlcmdsZWljaGUg
+ZGFzIEVyZ2VibmlzIGRlcyBadXNhbW1lbmhhbmdzdGVzdHMgbWl0IGRlbSBFcmdlYm5pcyBh
+dXMgbiA9IDIwMC4gV2FzIGbDpGxsdCBkaXIgYmV6w7xnbGljaCBkZXMgciwgZGVzIDk1JS1D
+SSB1bmQgZGVzIHAtV2VydHMgYXVmPyIsInR5cGUiOiJyZWZsZWN0aW9uIiwiYW5zd2VycyI6
+W10sImNvcnJlY3RNZXNzYWdlIjpudWxsLCJpbmNvcnJlY3RNZXNzYWdlIjpudWxsLCJhbGxv
+d1JldHJ5IjpmYWxzZSwicmFuZG9tQW5zd2VyT3JkZXIiOmZhbHNlLCJzdWJtaXRMYWJlbCI6
+bnVsbCwidHJ5QWdhaW5MYWJlbCI6bnVsbCwiZWRpdExhYmVsIjpudWxsLCJhbGxvd0ltYWdl
+IjpmYWxzZSwiYWxsb3dBdWRpbyI6ZmFsc2UsIm1heFNlY29uZHMiOm51bGwsImFsbG93VGV4
+dCI6dHJ1ZSwic2hvd1RleHQiOnRydWUsInZhbGlkYXRlIjoibm9uZSJ9">
+<noscript>This quiz question requires JavaScript.</noscript>
+</div>
+</div>
+</div>
+</section>
+<section id="ergebnis-direktionalität-und-p-werte" class="level2">
+<h2 class="anchored" data-anchor-id="ergebnis-direktionalität-und-p-werte">Ergebnis Direktionalität und p-Werte</h2>
+<table class="caption-top table">
+<caption>Pearsons Korrelationen (n = 45, zweiseitig)</caption>
+<colgroup>
+<col style="width: 9%">
+<col style="width: 5%">
+<col style="width: 9%">
+<col style="width: 13%">
+<col style="width: 16%">
+<col style="width: 23%">
+<col style="width: 22%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: center;"></th>
+<th style="text-align: left;"></th>
+<th style="text-align: right;">Pearsons r</th>
+<th style="text-align: right;">p</th>
+<th style="text-align: right;">Untergrenze 95%-KI</th>
+<th style="text-align: right;">Obergrenze 95%-KI</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">ki_min</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: left;">points</td>
+<td style="text-align: right;">-0.2836</td>
+<td style="text-align: right;">5.908×10<sup>-2</sup></td>
+<td style="text-align: right;">-0.5327</td>
+<td style="text-align: right;">0.01088</td>
+</tr>
+</tbody>
+</table>
+<p>Wie erwartet hat sich der p-Wert vergrößert. Auch der Schätzer hat sich verändert. Das ist normal: Je kleiner die Stichprobe, desto stärker schwankt er zufällig. Mit p = 0,0591 ist das Ergebnis nicht statistisch signifikant und die H0 wird nicht verworfen. Außerdem könnte dir aufgefallen sein, dass das Konfidenzintervall wesentlich breiter ist und Null miteinschließt (95% CI [-0,533; 0,011]).</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled" title="Aufgabe in JASP">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Hinweis</span>Aufgabe in JASP
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Nun beachten wir aber zusätzlich die Richtung der Korrelation. Klicke im Bearbeitungsfenster der Korrelation unter Alternativhypothese auf den entsprechenden Button, der unserer neuen Hypothese entspricht.</p>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div class="learnr2-question" data-learnr2-question="eyJpZCI6ImVyZ2VibmlzLWRpcmVrdGlvbmFsaXRhZXQtdW5kLXAtd2VydGUtMSIsInRleHQi
+OiJXaWUgdmVyw6RuZGVybiBzaWNoIGRlciBwLVdlcnQgdW5kIGRlciBLb3JyZWxhdGlvbnNr
+b2VmZml6aWVudD8iLCJ0eXBlIjoic2luZ2xlIiwiYW5zd2VycyI6W3sidGV4dCI6IkRlciBw
+LVdlcnQgd2lyZCBldHdhcyBrbGVpbmVyLCBibGVpYnQgYWJlciBncsO2w59lciBhbHMgQWxw
+aGEuIiwiY29ycmVjdCI6ZmFsc2UsIm1lc3NhZ2UiOiJJcmdlbmRldHdhcyBpc3Qgc2NoaWVm
+Z2VsYXVmZW4uIFByw7xmZSwgd2VsY2hlIEFsdGVybmF0aXZoeXBvdGhlc2UgZHUgYXVzZ2V3
+w6RobHQgaGFzdCB1bmQgb2IgZGVpbiBGaWx0ZXIgNDUgUGVyc29uZW4gw7xicmlnIGzDpHNz
+dC4ifSx7InRleHQiOiJEZXIgcC1XZXJ0IHdpcmQgZ3LDtsOfZXIgKHAgPSAwLDk3MSkgdW5k
+IGRpZSBvYmVyZSBHcmVuemUgZGVzIDk1JS1DSSBuw6RoZXJ0IHNpY2ggMS4iLCJjb3JyZWN0
+IjpmYWxzZSwibWVzc2FnZSI6IkluIGRpZXNlbSBGYWxsIGhhc3QgZHUgZWluZW4gcG9zaXRp
+dmVuIFp1c2FtbWVuaGFuZyBnZXByw7xmdC4gV2lyIGdpbmdlbiBqZWRvY2ggdm9uIGVpbmVt
+IG5lZ2F0aXZlbiBhdXMuIn0seyJ0ZXh0IjoiRGVyIHAtV2VydCBoYWxiaWVydCBzaWNoIChw
+ID0gMCwwMjk1KSB1bmQgZGllIHVudGVyZSBHcmVuemUgZGVzIDk1JS1DSSBuw6RoZXJ0IHNp
+Y2ggLTEuIiwiY29ycmVjdCI6dHJ1ZSwibWVzc2FnZSI6IkRlciBUZXN0IGthbm4gbnVuIG51
+ciBub2NoIGluIGVpbmUgUmljaHR1bmcgw7xiZXJwcsO8ZmVuLiBEYWR1cmNoIMO2ZmZuZXQg
+c2ljaCBkYXMgS29uZmlkZW56aW50ZXJ2YWxsIGluIGRpZXNlIFJpY2h0dW5nLiBEaWUgb2Jl
+cmUgR3JlbnplIHZlcnNjaGllYnQgKHZvbiAwLDAxMSBhdWYgLTAsMDM4KSB1bmQgZGFzIDk1
+JS1DSSBzY2hsaWXDn3QgTnVsbCBuaWNodCBtZWhyIGVpbi4gUGFzc2VuZCBkYXp1IGlzdCBk
+ZXIgcC1XZXJ0IG51biBrbGVpbmVyIGFscyDOsS4gRGFtaXQga8O2bm5lbiB3aXIgZGllIEgw
+IHZlcndlcmZlbi5cblxuIERlciBTY2jDpHR6ZXIgdm9uIHIgYmxlaWJ0IGdsZWljaC4gRGll
+IERhdGVuIHNpbmQgZGllc2VsYmVuLCBudXIgZGllIEZyYWdlIGFuIHNpZSBoYXQgc2ljaCBn
+ZcOkbmRlcnQuIn1dLCJjb3JyZWN0TWVzc2FnZSI6bnVsbCwiaW5jb3JyZWN0TWVzc2FnZSI6
+bnVsbCwiYWxsb3dSZXRyeSI6dHJ1ZSwicmFuZG9tQW5zd2VyT3JkZXIiOmZhbHNlLCJzdWJt
+aXRMYWJlbCI6bnVsbCwidHJ5QWdhaW5MYWJlbCI6bnVsbCwiZWRpdExhYmVsIjpudWxsLCJh
+bGxvd0ltYWdlIjpmYWxzZSwiYWxsb3dBdWRpbyI6ZmFsc2UsIm1heFNlY29uZHMiOm51bGws
+ImFsbG93VGV4dCI6dHJ1ZSwic2hvd1RleHQiOnRydWUsInZhbGlkYXRlIjoibm9uZSJ9">
+<noscript>This quiz question requires JavaScript.</noscript>
+</div>
+</div>
+</div>
+</section>
+<section id="einseitig-testen" class="level2">
+<h2 class="anchored" data-anchor-id="einseitig-testen">Einseitig testen</h2>
+<p>Hier noch einmal das Ergebnis der einseitigen Testung.</p>
+<table class="caption-top table">
+<caption>Pearsons Korrelationen (n = 45, einseitig, für negative Korrelation)</caption>
+<colgroup>
+<col style="width: 9%">
+<col style="width: 5%">
+<col style="width: 9%">
+<col style="width: 13%">
+<col style="width: 16%">
+<col style="width: 23%">
+<col style="width: 22%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: center;"></th>
+<th style="text-align: left;"></th>
+<th style="text-align: right;">Pearsons r</th>
+<th style="text-align: right;">p</th>
+<th style="text-align: right;">Untergrenze 95%-KI</th>
+<th style="text-align: right;">Obergrenze 95%-KI</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">ki_min</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: left;">points</td>
+<td style="text-align: right;">-0.2836</td>
+<td style="text-align: right;">2.954×10<sup>-2</sup></td>
+<td style="text-align: right;">-1.000</td>
+<td style="text-align: right;">-0.03772</td>
+</tr>
+</tbody>
+</table>
+<p>Du siehst, dass einseitige Tests mächtiger sind, wenn die richtige Richtung vorhergesagt wurde. Trotzdem werden sie nicht immer gern gesehen und unsere Aufgabe macht das deutlich. Wir haben n = 45 Proband*innen und einen zweiseitigen Test durchgeführt. Dieser zeigte p &gt; α. Dann haben wir einseitig getestet und das Ergebnis wurde statistisch signifikant.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div class="learnr2-question" data-learnr2-question="eyJpZCI6ImVpbnNlaXRpZy10ZXN0ZW4tMSIsInRleHQiOiJLYW5uc3QgZHUgZGlyIHZvcnN0
+ZWxsZW4sIHdhcnVtIG1hbmNoZSBGb3JzY2hlcippbm5lbiBza2VwdGlzY2ggZ2VnZW7DvGJl
+ciBlaW5zZWl0aWcgZ2V0ZXN0ZXRlbiBFcmdlYm5pc3NlbiBzaW5kPyIsInR5cGUiOiJzaW5n
+bGUiLCJhbnN3ZXJzIjpbeyJ0ZXh0IjoiU2llIHNpbmQgbmVpZGlzY2gsIHdlbm4gYW5kZXJl
+IGVpbiBzaWduaWZpa2FudGVzIEVyZ2VibmlzIHB1YmxpemllcmVuLiIsImNvcnJlY3QiOmZh
+bHNlLCJtZXNzYWdlIjoiVmllbGxlaWNodCBtYW5jaG1hbC4gQWJlciBkYXMgaXN0IG5pY2h0
+IGRlciBHcnVuZC4ifSx7InRleHQiOiJEaWUgZWluc2VpdGlnZW4gVGVzdHMga8O2bm50ZW4g
+aW4gZGllIGZhbHNjaGUgUmljaHR1bmcgZ2V0ZXN0ZXQgd2VyZGVuLiIsImNvcnJlY3QiOmZh
+bHNlLCJtZXNzYWdlIjoiRGFzIGthbm4gendhciBwYXNzaWVyZW4uIEZhbGxzIGR1IGRhcyBu
+b2NoIG5pY2h0IGF1c3Byb2JpZXJ0IGhhc3QsIG1hY2ggZXMgZ2xlaWNoLiBEdSBzaWVoc3Qs
+IGRhc3MgcCBncsO2w59lciB3aXJkIHVuZCBkYW1pdCBkaWUgQ2hhbmNlIGF1ZiBlaW4gc2ln
+bmlmaWthbnRlcyBFcmdlYm5pcyBlaGVyIHNpbmt0LiBEYXMgaXN0IGFiZXIgbmljaHQgZGVy
+IEdydW5kLCB3YXJ1bSBlaW5zZWl0aWdlcyBUZXN0ZW4gdm9uIG1hbmNoZW4gYWJnZWxlaG50
+IHdpcmQuIFB1YmxpemllcnRlIE51bGxlcmdlYm5pc3NlIHNpbmQgb2huZWhpbiAobGVpZGVy
+KSBzZWx0ZW4uIn0seyJ0ZXh0IjoiRGllIEF1dG9yKmlubmVuIGvDtm5udGVuIGltIE5hY2ho
+aW5laW4gYXVmIGRpZSBlaW5zZWl0aWdlIFRlc3R1bmcgenVyw7xja2dyZWlmZW4sIG5hY2hk
+ZW0gc2llIGdlc2VoZW4gaGFiZW4sIGRhc3MgZGFzIEVyZ2VibmlzIGtuYXBwIG5pY2h0IHNp
+Z25pZmlrYW50IHdhci4iLCJjb3JyZWN0Ijp0cnVlLCJtZXNzYWdlIjoiRGFzIGlzdCBlaW4g
+Z3Jvw59lcyBQcm9ibGVtLiBFcyBpc3QgZWluZSBNw7ZnbGljaGtlaXQsIGRpZSBFcmdlYm5p
+c3NlIGVpbmVyIFN0dWRpZSB6dSDigJ52ZXJiZXNzZXJu4oCcLiJ9XSwiY29ycmVjdE1lc3Nh
+Z2UiOm51bGwsImluY29ycmVjdE1lc3NhZ2UiOm51bGwsImFsbG93UmV0cnkiOnRydWUsInJh
+bmRvbUFuc3dlck9yZGVyIjpmYWxzZSwic3VibWl0TGFiZWwiOm51bGwsInRyeUFnYWluTGFi
+ZWwiOm51bGwsImVkaXRMYWJlbCI6bnVsbCwiYWxsb3dJbWFnZSI6ZmFsc2UsImFsbG93QXVk
+aW8iOmZhbHNlLCJtYXhTZWNvbmRzIjpudWxsLCJhbGxvd1RleHQiOnRydWUsInNob3dUZXh0
+Ijp0cnVlLCJ2YWxpZGF0ZSI6Im5vbmUifQ==">
+<noscript>This quiz question requires JavaScript.</noscript>
+</div>
+</div>
+</div>
+</section>
+<section id="interpretation" class="level2">
+<h2 class="anchored" data-anchor-id="interpretation">Interpretation</h2>
+<p>Aus didaktischen Gründen haben wir mit einer zweiseitigen Hypothese und einer zweiseitigen Testung begonnen. Wir hätten aber genauso von Anfang an der späteren Argumentation folgen und einen negativen Zusammenhang vorhersehen können. Hätten wir vor der Durchführung der Studie genug Grund zur Annahme, dass es einen negativen Zusammenhang gibt, wäre das auch die richtige Anwendung der einseitigen Testung. Erst wenn es als „Trick“ verwendet wird, um den p-Wert gezielt zu halbieren, ist es eine verwerfliche Praxis. Halte also Ausschau nach der klar hergeleiteten Hypothese in wissenschaftlichen Abhandlungen sowie nach möglichen Präregistrierungen.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled" title="Aufgabe in JASP">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Hinweis</span>Aufgabe in JASP
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Betrachten wir noch einmal unsere ersten Ergebnisse mit n = 200 und der zweiseitigen Testung. Öffne dazu JASP und entferne den Filter. Du solltest wieder deine n = 200 Personen sehen. Stelle die Alternativhypothese auf zweiseitig zurück. Betrachte nun sowohl die Ergebnistabelle als auch das Streudiagramm. Achte auf die realen Werte auf der x- und y-Achse im Diagramm.</p>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div class="learnr2-question" data-learnr2-question="eyJpZCI6ImludGVycHJldGF0aW9uLTEiLCJ0ZXh0IjoiV2llIHfDvHJkZXN0IGR1IGFic2No
+bGllw59lbmQgZGllIEVyZ2Vibmlzc2UgZGVyIFN0dWRpZSBpbnRlcnByZXRpZXJlbj8iLCJ0
+eXBlIjoicmVmbGVjdGlvbiIsImFuc3dlcnMiOlt7InRleHQiOiJFcyBnaWJ0IGVpbmVuIHN0
+YXRpc3Rpc2NoIHNpZ25pZmlrYW50ZW4gbmVnYXRpdmVuIFp1c2FtbWVuaGFuZyB6d2lzY2hl
+biBkZXIgTGVybnplaXQgbWl0IEtJIHVuZCBkZW0gUHLDvGZ1bmdzZXJnZWJuaXMuIE1pdCBl
+aW5lbSBLb3JyZWxhdGlvbnNrb2VmZml6aWVudGVuIHZvbiByID0gLTAsMzggKDk1JSBDSSBb
+LTAsNDk7IC0wLDI2XSkgd8OkcmUgZGVyIFNjaMOkdHplciBuYWNoIENvaGVucyBTdGFuZGFy
+ZHMgZWluIG1pdHRsZXJlciBFZmZla3QuIFdpciBzZWhlbiBqZWRvY2gsIGRhc3MgZGllIFRl
+c3R3ZXJ0ZSB6d2lzY2hlbiA4MyB1bmQgODcgUHVua3RlbiB2YXJpaWVyZW4gdW5kIGRpZSBS
+ZWdyZXNzaW9uc2xpbmllIHZvbiAwIGJpcyAzMCBNaW51dGVuIEtJLU51dHp1bmcgbnVyIGV0
+d2EgMSwzIFB1bmt0ZSBVbnRlcnNjaGllZCBhdWZ6ZWlndC4gV2VubiB3aXIgYW5uZWhtZW4s
+IGRhc3MgaW0gVGVzdCAw4oCTMTAwIFB1bmt0ZSBtw7ZnbGljaCB3w6RyZW4sIGlzdCBkaWVz
+ZXIgVW50ZXJzY2hpZWQgdmllbCB6dSBrbGVpbiwgdW0gcmVsZXZhbnQgenUgc2Vpbi5cblxu
+V2FydW0gaXN0IHIgZGFubiBuaWNodCB3aW56aWc/IHIgaXN0IHN0YW5kYXJkaXNpZXJ0OiBF
+cyB2ZXJnbGVpY2h0IGRlbiBVbnRlcnNjaGllZCBtaXQgZGVyIFN0cmV1dW5nIGRlciBQdW5r
+dGUsIHVuZCBkaWUgaXN0IGhpZXIgc2VociBrbGVpbiAoU0QgPSAwLDYpLiBEZXNoYWxiIGth
+bm4gZWluIG1pdHRsZXJlcyByIGbDvHIgZWluZW4gd2luemlnZW4gVW50ZXJzY2hpZWQgc3Rl
+aGVuLlxuXG5MYXNzIGRpY2ggYWxzbyBpbiBadWt1bmZ0IG5pY2h0IGFsbGVpbmUgdm9uIHN0
+YXRpc3Rpc2NoZXIgU2lnbmlmaWthbnogb2RlciBhbGxnZW1laW5lbiBDdXQtb2ZmcyBmw7xy
+IGRpZSBJbnRlcnByZXRhdGlvbiB2b24gc3RhbmRhcmRpc2llcnRlbiBFZmZla3RncsO2w59l
+biB0w6R1c2NoZW4uIEZyYWdlIGRpY2ggYXVjaCwgb2IgZGllIFVudGVyc2NoaWVkZSBSZWxl
+dmFueiBoYWJlbi4iLCJjb3JyZWN0Ijp0cnVlLCJtZXNzYWdlIjpudWxsfV0sImNvcnJlY3RN
+ZXNzYWdlIjpudWxsLCJpbmNvcnJlY3RNZXNzYWdlIjpudWxsLCJhbGxvd1JldHJ5IjpmYWxz
+ZSwicmFuZG9tQW5zd2VyT3JkZXIiOmZhbHNlLCJzdWJtaXRMYWJlbCI6bnVsbCwidHJ5QWdh
+aW5MYWJlbCI6bnVsbCwiZWRpdExhYmVsIjpudWxsLCJhbGxvd0ltYWdlIjpmYWxzZSwiYWxs
+b3dBdWRpbyI6ZmFsc2UsIm1heFNlY29uZHMiOm51bGwsImFsbG93VGV4dCI6dHJ1ZSwic2hv
+d1RleHQiOnRydWUsInZhbGlkYXRlIjoibm9uZSJ9">
+<noscript>This quiz question requires JavaScript.</noscript>
+</div>
+</div>
+</div>
+</section>
+<section id="deine-studie-geht-viral" class="level2">
+<h2 class="anchored" data-anchor-id="deine-studie-geht-viral">Deine Studie geht viral</h2>
+<p>Du hast deine erste Studie durchgeführt und publiziert. Eine Woche später taucht ein YouTube-Video auf, in dem eine Influencerin deine Studie aufgreift und sagt: „Die Studie zeigt, dass durch die Verwendung von KI die Lernleistung abnimmt.“</p>
+<div class="cell">
+<div class="cell-output-display">
+<div class="learnr2-question" data-learnr2-question="eyJpZCI6ImRlaW5lLXN0dWRpZS1nZWh0LXZpcmFsLTEiLCJ0ZXh0IjoiV2FzIHNvbGx0ZSBh
+biBkaWVzZXIgQXVzc2FnZSBrb3JyaWdpZXJ0IHdlcmRlbj8iLCJ0eXBlIjoicmVmbGVjdGlv
+biIsImFuc3dlcnMiOlt7InRleHQiOiJXaXIgaGFiZW4gdW5zIG51ciBkZW4gWnVzYW1tZW5o
+YW5nIHp3aXNjaGVuIEtJLU51dHp1bmcgdW5kIGRlbSBUZXN0ZXJnZWJuaXMgYW5nZXNlaGVu
+LiBXaXIgd2lzc2VuIGFiZXIgbmljaHQsIG9iIGRhcyBMZXJuZW4gbWl0IEtJIGRpcmVrdCBl
+aW5lbiBFaW5mbHVzcyBhdWYgZGFzIFRlc3RlcmdlYm5pcyBoYXR0ZS4gS29ycmVsYXRpb24g
+aXN0IG5pY2h0IEthdXNhbGl0w6R0LiBWaWVsbGVpY2h0IG51dHplbiBTdHVkaWVyZW5kZSwg
+ZGllIHNpY2ggb2huZWhpbiBzY2h3ZXJ0dW4sIG1laHIgS0kuIE9kZXIgd2VyIHdlbmlnIFpl
+aXQgaGF0LCBsZXJudCBpbnNnZXNhbXQgd2VuaWdlciB1bmQgZ3JlaWZ0IMO2ZnRlciB6dSBL
+SS5cblxuVW0gZGFzIHp1IHByw7xmZW4sIGJyYXVjaGVuIHdpciBlaW5lIGFuZGVyZSBTdHVk
+aWUuIERpZXNlIGhhYmVuIHdpciBpbiBkaWVzZXIgTGVrdGlvbiBzb2dhciBzY2hvbiBhbmdl
+c2Nobml0dGVuOiBkYXMgRXhwZXJpbWVudCB6dSBIMi4gRG9ydCBlbnRzY2hlaWRldCBkZXIg
+WnVmYWxsLCB3ZXIgbWl0IEtJIGxlcm50LiIsImNvcnJlY3QiOnRydWUsIm1lc3NhZ2UiOm51
+bGx9XSwiY29ycmVjdE1lc3NhZ2UiOm51bGwsImluY29ycmVjdE1lc3NhZ2UiOm51bGwsImFs
+bG93UmV0cnkiOmZhbHNlLCJyYW5kb21BbnN3ZXJPcmRlciI6ZmFsc2UsInN1Ym1pdExhYmVs
+IjpudWxsLCJ0cnlBZ2FpbkxhYmVsIjpudWxsLCJlZGl0TGFiZWwiOm51bGwsImFsbG93SW1h
+Z2UiOmZhbHNlLCJhbGxvd0F1ZGlvIjpmYWxzZSwibWF4U2Vjb25kcyI6bnVsbCwiYWxsb3dU
+ZXh0Ijp0cnVlLCJzaG93VGV4dCI6dHJ1ZSwidmFsaWRhdGUiOiJub25lIn0=">
+<noscript>This quiz question requires JavaScript.</noscript>
+</div>
+</div>
+</div>
+</section>
+<section id="deine-rückmeldung" class="level2">
+<h2 class="anchored" data-anchor-id="deine-rückmeldung">Deine Rückmeldung</h2>
+<p>Zum Schluss interessiert uns deine Einschätzung. Es gibt hier keine richtigen oder falschen Antworten.</p>
+<div class="fragebogen">
+<div class="cell">
+<div class="cell-output-display">
+<div class="learnr2-question" data-learnr2-question="eyJpZCI6ImZyYWdlYm9nZW4tc2ljaGVyaGVpdC1qYXNwIiwidGV4dCI6IldpZSBzaWNoZXIg
+YmlzdCBkdSwgZGFzcyBkdSBlaW5lIEtvcnJlbGF0aW9uIGluIEpBU1Agc2VsYnN0c3TDpG5k
+aWcgZHVyY2hmw7xocmVuIGthbm5zdD9cbigxID0gZ2FyIG5pY2h0IHNpY2hlciwgNSA9IHNl
+aHIgc2ljaGVyKSIsInR5cGUiOiJzaW5nbGUiLCJhbnN3ZXJzIjpbeyJ0ZXh0IjoiMSIsImNv
+cnJlY3QiOnRydWUsIm1lc3NhZ2UiOm51bGx9LHsidGV4dCI6IjIiLCJjb3JyZWN0IjpmYWxz
+ZSwibWVzc2FnZSI6bnVsbH0seyJ0ZXh0IjoiMyIsImNvcnJlY3QiOmZhbHNlLCJtZXNzYWdl
+IjpudWxsfSx7InRleHQiOiI0IiwiY29ycmVjdCI6ZmFsc2UsIm1lc3NhZ2UiOm51bGx9LHsi
+dGV4dCI6IjUiLCJjb3JyZWN0IjpmYWxzZSwibWVzc2FnZSI6bnVsbH1dLCJjb3JyZWN0TWVz
+c2FnZSI6IkRhbmtlISIsImluY29ycmVjdE1lc3NhZ2UiOiJEYW5rZSEiLCJhbGxvd1JldHJ5
+IjpmYWxzZSwicmFuZG9tQW5zd2VyT3JkZXIiOmZhbHNlLCJzdWJtaXRMYWJlbCI6IkFiZ2Vi
+ZW4iLCJ0cnlBZ2FpbkxhYmVsIjpudWxsLCJlZGl0TGFiZWwiOm51bGwsImFsbG93SW1hZ2Ui
+OmZhbHNlLCJhbGxvd0F1ZGlvIjpmYWxzZSwibWF4U2Vjb25kcyI6bnVsbCwiYWxsb3dUZXh0
+Ijp0cnVlLCJzaG93VGV4dCI6dHJ1ZSwidmFsaWRhdGUiOiJub25lIn0=">
+<noscript>This quiz question requires JavaScript.</noscript>
+</div>
+</div>
+<div class="cell-output-display">
+<div class="learnr2-question" data-learnr2-question="eyJpZCI6ImZyYWdlYm9nZW4tc2ljaGVyaGVpdC1pbnRlcnByZXRhdGlvbiIsInRleHQiOiJX
+aWUgc2ljaGVyIGJpc3QgZHUsIGRhc3MgZHUgZGFzIEVyZ2VibmlzIGVpbmVyIEtvcnJlbGF0
+aW9uIHJpY2h0aWcgaW50ZXJwcmV0aWVyZW4ga2FubnN0P1xuKDEgPSBnYXIgbmljaHQgc2lj
+aGVyLCA1ID0gc2VociBzaWNoZXIpIiwidHlwZSI6InNpbmdsZSIsImFuc3dlcnMiOlt7InRl
+eHQiOiIxIiwiY29ycmVjdCI6dHJ1ZSwibWVzc2FnZSI6bnVsbH0seyJ0ZXh0IjoiMiIsImNv
+cnJlY3QiOmZhbHNlLCJtZXNzYWdlIjpudWxsfSx7InRleHQiOiIzIiwiY29ycmVjdCI6ZmFs
+c2UsIm1lc3NhZ2UiOm51bGx9LHsidGV4dCI6IjQiLCJjb3JyZWN0IjpmYWxzZSwibWVzc2Fn
+ZSI6bnVsbH0seyJ0ZXh0IjoiNSIsImNvcnJlY3QiOmZhbHNlLCJtZXNzYWdlIjpudWxsfV0s
+ImNvcnJlY3RNZXNzYWdlIjoiRGFua2UhIiwiaW5jb3JyZWN0TWVzc2FnZSI6IkRhbmtlISIs
+ImFsbG93UmV0cnkiOmZhbHNlLCJyYW5kb21BbnN3ZXJPcmRlciI6ZmFsc2UsInN1Ym1pdExh
+YmVsIjoiQWJnZWJlbiIsInRyeUFnYWluTGFiZWwiOm51bGwsImVkaXRMYWJlbCI6bnVsbCwi
+YWxsb3dJbWFnZSI6ZmFsc2UsImFsbG93QXVkaW8iOmZhbHNlLCJtYXhTZWNvbmRzIjpudWxs
+LCJhbGxvd1RleHQiOnRydWUsInNob3dUZXh0Ijp0cnVlLCJ2YWxpZGF0ZSI6Im5vbmUifQ==">
+<noscript>This quiz question requires JavaScript.</noscript>
+</div>
+</div>
+<div class="cell-output-display">
+<div class="learnr2-question" data-learnr2-question="eyJpZCI6ImZyYWdlYm9nZW4tc2Nod2llcmlna2VpdCIsInRleHQiOiJXaWUgc2Nod2llcmln
+IHdhcmVuIGRpZSBBdWZnYWJlbiBmw7xyIGRpY2g/XG4oMSA9IHNlaHIgbGVpY2h0LCA1ID0g
+c2VociBzY2h3aWVyaWcpIiwidHlwZSI6InNpbmdsZSIsImFuc3dlcnMiOlt7InRleHQiOiIx
+IiwiY29ycmVjdCI6dHJ1ZSwibWVzc2FnZSI6bnVsbH0seyJ0ZXh0IjoiMiIsImNvcnJlY3Qi
+OmZhbHNlLCJtZXNzYWdlIjpudWxsfSx7InRleHQiOiIzIiwiY29ycmVjdCI6ZmFsc2UsIm1l
+c3NhZ2UiOm51bGx9LHsidGV4dCI6IjQiLCJjb3JyZWN0IjpmYWxzZSwibWVzc2FnZSI6bnVs
+bH0seyJ0ZXh0IjoiNSIsImNvcnJlY3QiOmZhbHNlLCJtZXNzYWdlIjpudWxsfV0sImNvcnJl
+Y3RNZXNzYWdlIjoiRGFua2UhIiwiaW5jb3JyZWN0TWVzc2FnZSI6IkRhbmtlISIsImFsbG93
+UmV0cnkiOmZhbHNlLCJyYW5kb21BbnN3ZXJPcmRlciI6ZmFsc2UsInN1Ym1pdExhYmVsIjoi
+QWJnZWJlbiIsInRyeUFnYWluTGFiZWwiOm51bGwsImVkaXRMYWJlbCI6bnVsbCwiYWxsb3dJ
+bWFnZSI6ZmFsc2UsImFsbG93QXVkaW8iOmZhbHNlLCJtYXhTZWNvbmRzIjpudWxsLCJhbGxv
+d1RleHQiOnRydWUsInNob3dUZXh0Ijp0cnVlLCJ2YWxpZGF0ZSI6Im5vbmUifQ==">
+<noscript>This quiz question requires JavaScript.</noscript>
+</div>
+</div>
+<div class="cell-output-display">
+<div class="learnr2-question" data-learnr2-question="eyJpZCI6ImZyYWdlYm9nZW4tZmVlZGJhY2siLCJ0ZXh0IjoiV2FzIHdhciB1bmtsYXIsIHdh
+cyBoYXQgZGlyIGdlaG9sZmVuLCB3YXMgc29sbGVuIHdpciDDpG5kZXJuP1xuKEZyZWl3aWxs
+aWcsIGR1IGthbm5zdCBkYXMgRmVsZCBhdWNoIGxlZXIgYWJnZWJlbi4pIiwidHlwZSI6InJl
+ZmxlY3Rpb24iLCJhbnN3ZXJzIjpbXSwiY29ycmVjdE1lc3NhZ2UiOm51bGwsImluY29ycmVj
+dE1lc3NhZ2UiOm51bGwsImFsbG93UmV0cnkiOmZhbHNlLCJyYW5kb21BbnN3ZXJPcmRlciI6
+ZmFsc2UsInN1Ym1pdExhYmVsIjoiQWJnZWJlbiIsInRyeUFnYWluTGFiZWwiOm51bGwsImVk
+aXRMYWJlbCI6bnVsbCwiYWxsb3dJbWFnZSI6ZmFsc2UsImFsbG93QXVkaW8iOmZhbHNlLCJt
+YXhTZWNvbmRzIjpudWxsLCJhbGxvd1RleHQiOnRydWUsInNob3dUZXh0Ijp0cnVlLCJ2YWxp
+ZGF0ZSI6Im5vbmUifQ==">
+<noscript>This quiz question requires JavaScript.</noscript>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="antworten-herunterladen" class="level2">
+<h2 class="anchored" data-anchor-id="antworten-herunterladen">Antworten herunterladen</h2>
+<p>Lade hier deine Antworten als Datei herunter. Wenn du die Lektion im Rahmen einer Lehrveranstaltung bearbeitest, gib diese Datei in Moodle ab. Die Datei enthält deinen Username, deine Antworten, alle Versuche, eine zufällige Gerätekennung und technische Angaben zu deinem Browser (z. B. Sprache und Bildschirmgröße).</p>
+<div class="cell">
+<div class="cell-output-display">
+<div class="learnr2-download-answers" data-learnr2-download="eyJmaWxlbmFtZVByZWZpeCI6ImtpLXVuZC1sZXJuZW4iLCJsYWJlbCI6bnVsbCwicGFja2Fn
+ZSI6bnVsbCwidmVyc2lvbiI6bnVsbCwidHV0b3JpYWwiOiJVRTFfa2lfbGVybmVuIiwidGl0
+bGUiOiJGYWxsIDE6IEtJIHVuZCBMZXJuZW4iLCJsZWFybnIyVmVyc2lvbiI6IjAuMi4wIn0=">
+<noscript>This button requires JavaScript.</noscript>
+</div>
+</div>
+</div>
+</section>
+<section id="literatur" class="level2">
+<h2 class="anchored" data-anchor-id="literatur">Literatur</h2>
+<div id="refs" role="list">
+
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Kopiert");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Kopiert");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

@@ -1,0 +1,212 @@
+[
+  {
+    "objectID": "uebungen/UE1_ki_lernen/ki-und-lernen.html",
+    "href": "uebungen/UE1_ki_lernen/ki-und-lernen.html",
+    "title": "Fall 1: KI und Lernen",
+    "section": "",
+    "text": "Anmerkung: Idee und Text stammen vom Autor. Für sprachliche Verbesserungen wurden teilweise Grammarly und Claude eingesetzt. Die Implementierung in R und die Übertragung auf die Webseite geschah fast vollständig mittels Claude (Opus 5.6)\nDiese Lektion dient dem Selbststudium. Sie bildet nicht das gesamte Wissen aus der LV ab. Bitte verwende auch alle anderen Unterlagen und prüfe auf Vollständigkeit.\nDie Lektion wird nicht bewertet. Arbeite sie gerne mehrmals mit etwas zeitlichem Abstand durch. Nur Lesen reicht nicht. Nutze die Zeit effektiv und versuche die Fragen ernsthaft zu beantworten. Viel Spaß!\nDeine Antworten und Versuche, auch die falschen, werden nur in deinem Browser gespeichert. Am Ende kannst du sie als Datei herunterladen. Mit „Neu beginnen“ löschst du alles und startest einen neuen Durchgang.\nNach diesem Beispiel kannst du Hypothesen aufstellen und Korrelationen in JASP durchführen und richtig interpretieren."
+  },
+  {
+    "objectID": "uebungen/UE1_ki_lernen/ki-und-lernen.html#dein-username",
+    "href": "uebungen/UE1_ki_lernen/ki-und-lernen.html#dein-username",
+    "title": "Fall 1: KI und Lernen",
+    "section": "Dein Username",
+    "text": "Dein Username\nWähle einen Username, unter dem deine Antworten gespeichert werden. Nimm bitte nicht deinen echten Namen.\n\n\n\nThis form requires JavaScript.\n\n\n\n\n\n\n\nThis quiz question requires JavaScript."
+  },
+  {
+    "objectID": "uebungen/UE1_ki_lernen/ki-und-lernen.html#zur-forschungsfrage",
+    "href": "uebungen/UE1_ki_lernen/ki-und-lernen.html#zur-forschungsfrage",
+    "title": "Fall 1: KI und Lernen",
+    "section": "Zur Forschungsfrage",
+    "text": "Zur Forschungsfrage\nWir befinden uns im November 2022. OpenAI präsentiert ein erstes transformerbasiertes Large Language Model für die breite Öffentlichkeit. ChatGPT erreicht in nur 5 Tagen 1.000.000 registrierte Nutzer*innen (wikipedia_chatgpt?).\nBisher hatte die Bevölkerung noch nie Zugang zu etwas Ähnlichem. Aber schon seit Jahrzehnten machen sich Forscher*innen und Künstler*innen Gedanken darüber, wie das unser Wissen und unsere Kompetenzen verändert. Was müssen wir überhaupt in Zukunft lernen? Wie können wir lernen? Kann uns KI dabei unterstützen oder hindert sie uns daran?"
+  },
+  {
+    "objectID": "uebungen/UE1_ki_lernen/ki-und-lernen.html#hypothese-aus-dem-nichts",
+    "href": "uebungen/UE1_ki_lernen/ki-und-lernen.html#hypothese-aus-dem-nichts",
+    "title": "Fall 1: KI und Lernen",
+    "section": "Hypothese aus dem Nichts?",
+    "text": "Hypothese aus dem Nichts?\nWir betreten zu diesem Zeitpunkt Neuland. Es gibt keine relevanten empirischen Forschungsdaten oder Studien zu LLMs dieser Art. Trotzdem haben Forscher*innen schon erste Ideen, wie sich KI auf Lernen auswirken wird.\n\n\n\nThis quiz question requires JavaScript."
+  },
+  {
+    "objectID": "uebungen/UE1_ki_lernen/ki-und-lernen.html#theorie-zu-hypothese",
+    "href": "uebungen/UE1_ki_lernen/ki-und-lernen.html#theorie-zu-hypothese",
+    "title": "Fall 1: KI und Lernen",
+    "section": "Theorie zu Hypothese",
+    "text": "Theorie zu Hypothese\nDie Lernforschung hat bereits früh hervorgebracht, dass es neben Motivation und genügend Vorwissen ein subjektiv oft unangenehm hohes Level an Schwierigkeit braucht, um effektiv lernen zu können (lodge2018?). Außerdem fällt es Menschen schwer einzuschätzen, ob sie lernen oder lediglich verstehen was sie aufnehmen oder im Moment wiederholen können. Ein Grund dafür ist, dass aktuelle Performance und längerfristiges Lernen nicht unbedingt gemeinsam verlaufen. Studierende präferieren daher häufig klar nachvollziehbare Vorträge, obwohl sie durch aktive Aufgaben, eigenständiges Denken und schnelles Feedback meist bessere Lernerfolge erzielen (carpenter2022?; deslauriers2019?).\nHier ein unterhaltsamer TED Talk dazu vom Veritasium-Gründer Derek Muller."
+  },
+  {
+    "objectID": "uebungen/UE1_ki_lernen/ki-und-lernen.html#lernherausforderungen-und-ki",
+    "href": "uebungen/UE1_ki_lernen/ki-und-lernen.html#lernherausforderungen-und-ki",
+    "title": "Fall 1: KI und Lernen",
+    "section": "Lernherausforderungen und KI",
+    "text": "Lernherausforderungen und KI\nAus diesem Wissen können Forschungsfragen und daraus Hypothesen in Bezug auf KI und Lernerfolg generiert werden.\nKI kann eloquent und überzeugend erklären und die komplexesten Vorgänge einfach herunterbrechen.\n\n\n\nThis quiz question requires JavaScript."
+  },
+  {
+    "objectID": "uebungen/UE1_ki_lernen/ki-und-lernen.html#unterschiedliche-hypothesen",
+    "href": "uebungen/UE1_ki_lernen/ki-und-lernen.html#unterschiedliche-hypothesen",
+    "title": "Fall 1: KI und Lernen",
+    "section": "Unterschiedliche Hypothesen",
+    "text": "Unterschiedliche Hypothesen\nWir haben nur einen kurzen Blick in die Literatur des Lernens gewagt und es kann gut sein, dass bei längerer Auseinandersetzung noch andere, möglicherweise konträre Hypothesen folgen würden. Für unseren Standpunkt haben wir jedoch bereits zwei sinnvolle Hypothesen identifiziert:\nH1) Es gibt einen Zusammenhang zwischen der Zeit, die eine Person mithilfe von KI lernt, und dem Lernerfolg.\nH2) Personen, die sich komplexe Zusammenhänge von KI erklären lassen, schneiden bei nachfolgenden Tests schlechter ab als Personen, die ohne KI lernen.\n\n\n\nThis quiz question requires JavaScript."
+  },
+  {
+    "objectID": "uebungen/UE1_ki_lernen/ki-und-lernen.html#hypothesen-und-design",
+    "href": "uebungen/UE1_ki_lernen/ki-und-lernen.html#hypothesen-und-design",
+    "title": "Fall 1: KI und Lernen",
+    "section": "Hypothesen und Design",
+    "text": "Hypothesen und Design\nDie Zusammenhangshypothese (H1) und die Unterschiedshypothese (H2) können mittels verschiedener Studiendesigns untersucht werden.\n\n\n\nThis quiz question requires JavaScript."
+  },
+  {
+    "objectID": "uebungen/UE1_ki_lernen/ki-und-lernen.html#erläuterung-hypothese-und-design",
+    "href": "uebungen/UE1_ki_lernen/ki-und-lernen.html#erläuterung-hypothese-und-design",
+    "title": "Fall 1: KI und Lernen",
+    "section": "Erläuterung Hypothese und Design",
+    "text": "Erläuterung Hypothese und Design\nVergleiche deinen Entwurf mit den folgenden Vorschlägen. Beide Hypothesen können durch unterschiedliche Studiendesigns geprüft werden. Aus praktischer Sicht bieten sich jedenfalls zwei einfache Designs an:\nH1) Es gibt einen Zusammenhang zwischen der Zeit, die eine Person mithilfe von KI lernt, und dem Lernerfolg.\nEgal welches Design wir genau wählen, wir müssen für jede Person das Ausmaß an KI-Verwendung sowie ihren Lernerfolg festhalten. Beides könnte ein kontinuierlicher Wertebereich sein.\nDiese Zusammenhangshypothese kann z. B. gut mittels einer Beobachtungsstudie getestet werden. Wir verfolgen eine Gruppe Studierender über einen längeren Zeitraum und messen, wie viel sie KI nutzen. Dies setzen wir in Zusammenhang mit ihrer Lernleistung.\nH2) Personen, die sich komplexe Zusammenhänge von KI erklären lassen, schneiden bei nachfolgenden Tests schlechter ab als Personen, die ohne KI lernen.\nHier geht es um zwei Gruppen von Personen: jene, die KI nicht nutzen, und jene, die sie nutzen. In der freien Wildbahn könnte man annehmen, dass es diese zwei distinkten Gruppen nicht gibt. Fast alle Studierenden nutzen wohl KI, manche mehr, manche weniger. Daher ist es vermutlich schwierig, eine Beobachtungsstudie durchzuführen. Ein Experiment bietet sich jedoch an. Bei einem Experiment entscheiden die Forscher*innen (oder der Zufall) über die unabhängige Variable (KI-Nutzung).\nWir teilen Teilnehmer*innen in eine KI-Gruppe und eine Kontrollgruppe ein und lassen beide jeweils ein Thema mit oder ohne KI lernen. Nach einer Lernphase überprüft man ihre Leistung in einem Test."
+  },
+  {
+    "objectID": "uebungen/UE1_ki_lernen/ki-und-lernen.html#studie-1-beobachtungsstudie",
+    "href": "uebungen/UE1_ki_lernen/ki-und-lernen.html#studie-1-beobachtungsstudie",
+    "title": "Fall 1: KI und Lernen",
+    "section": "Studie 1 – Beobachtungsstudie",
+    "text": "Studie 1 – Beobachtungsstudie\nWir entscheiden uns dazu, H1 zu prüfen, indem wir eine Beobachtungsstudie durchführen. Wir rekrutieren 200 Studierende und fragen sie täglich via Smartphone, wie viele Minuten sie heute zum Lernen auf KI zurückgegriffen haben. Am Ende der Studienzeit bewerten wir ihren Lernerfolg anhand erreichter Punkte in einer großen Prüfung.\nLade dir den Datensatz zu unserer fiktiven Studie herunter: ki_lernen_studie1.xlsx\nDie Daten bestehen aus einer Identifikationsnummer id, dem Geschlecht jeder Person (sex; f = female, m = male), den mittleren Minuten, die jede Person täglich KI zum Lernen nutzt (ki_min) und den Punkten, die sie im Abschlusstest erreicht hat (points). Das Geschlecht verwenden wir in dieser Lektion nicht.\n\n\n\n\n\n\nHinweisAufgabe in JASP\n\n\n\nÖffne die Datei in JASP. Erstelle unter Analyse &gt; Deskriptive Statistiken &gt; Deskritpive Statistiken ein Histogramm für die Variablen points und ki_min für das gesamte Sample. Bestimme außerdem ein sinnvolles Maß der zentralen Tendenz und Streuung.\n\n\n\n\n\nThis quiz question requires JavaScript."
+  },
+  {
+    "objectID": "uebungen/UE1_ki_lernen/ki-und-lernen.html#studie-1-deskriptive-statistik",
+    "href": "uebungen/UE1_ki_lernen/ki-und-lernen.html#studie-1-deskriptive-statistik",
+    "title": "Fall 1: KI und Lernen",
+    "section": "Studie 1 – Deskriptive Statistik",
+    "text": "Studie 1 – Deskriptive Statistik\nDie Histogramme zeigen annähernd normalverteilte Werte für ki_min und points. Wir nehmen außerdem an, dass beide Variablen ein metrisches Skalenniveau (Rationalskala) besitzen. Aus diesem Grund sind der arithmetische Mittelwert und die dazugehörige Standardabweichung passende Zusammenfassungen der Daten. Die Proband*innen erreichen 85,1 ± 0,6 Punkte und verwenden KI für 17,8 ± 5,6 Minuten pro Tag.\n\n\n\n\n\n\nVerteilung von ki_min\n\n\n\n\n\n\n\nVerteilung von points\n\n\n\n\n\n\nDeskriptive Statistik\n\n\n\n\n\n\n\n\nki_min\npoints\n\n\n\n\nGültig\n200\n200\n\n\nFehlend\n0\n0\n\n\nMittelwert (arithmetisch)\n17.77\n85.07\n\n\nStandardabweichung\n5.586\n0.6135\n\n\nMinimum\n4.280\n83.58\n\n\nMaximum\n29.71\n86.92"
+  },
+  {
+    "objectID": "uebungen/UE1_ki_lernen/ki-und-lernen.html#zusammenhang-testen",
+    "href": "uebungen/UE1_ki_lernen/ki-und-lernen.html#zusammenhang-testen",
+    "title": "Fall 1: KI und Lernen",
+    "section": "Zusammenhang testen",
+    "text": "Zusammenhang testen\nBisher haben wir nur beschreibende Statistik durchgeführt. Die gelieferten Werte beziehen sich auf die 200 Personen, die wir geprüft haben. Im nächsten Schritt wenden wir Inferenzstatistik an.\n\n\n\nThis quiz question requires JavaScript."
+  },
+  {
+    "objectID": "uebungen/UE1_ki_lernen/ki-und-lernen.html#h1-zu-h0-prüfen",
+    "href": "uebungen/UE1_ki_lernen/ki-und-lernen.html#h1-zu-h0-prüfen",
+    "title": "Fall 1: KI und Lernen",
+    "section": "H1 zu H0 prüfen",
+    "text": "H1 zu H0 prüfen\nMithilfe der Inferenzstatistik wollen wir prüfen, ob wir die Eigenschaften der Stichprobe auf die Population übertragen können. Da es sich dabei um eine Wahrscheinlichkeitsrechnung handelt, können wir davon ausgehen, dass jede Inferenzrechnung eine Wahrscheinlichkeit hat, falsch zu sein. Zwei Fehler sind möglich: Wir verwerfen die Nullhypothese, obwohl sie stimmt (false positive, Alpha-Fehler), oder wir verwerfen sie nicht, obwohl sie falsch ist (false negative, Beta-Fehler). Was die Nullhypothese ist, sehen wir uns gleich an.\nBei der frequentistischen Hypothesenprüfung legen wir eine Hypothese und ihre Nullhypothese fest. Dann prüfen wir, ob die Daten, die uns vorliegen, unter der Annahme der Nullhypothese unwahrscheinlicher sind als ein vorher festgelegtes Fehlerniveau. Dies ist allgemein unter Null Hypothesis Significance Testing (NHST) bekannt.\nDie Definition ist zugegebenermaßen verwirrend und führt auch bei geübten Forscher*innen zu einigen Fehlinterpretationen. Gehen wir es also nochmal schrittweise durch:\nDie Alternativhypothese haben wir bereits festgelegt. Sie entspricht jener theoriegeleiteten Annahme, die wir weiter oben getroffen haben. Typischerweise wird sie als Unterschied oder Zusammenhang definiert. Die Nullhypothese (H0) entspricht dem Gegenteil. Die einfachste H0 ist dabei die Nil Null – also die Annahme, dass es keinen Effekt gibt oder der Zusammenhang null ist.\nDie Wahrscheinlichkeit, unter Annahme der H0 solche oder noch extremere Daten zu erhalten, nennen wir p-Wert (p-value):\np=P(Daten oder extremer∣H0)p = P(\\text{Daten oder extremer} \\mid H_0)\nWenn dieser p-Wert kleiner ist als unser vorab festgelegtes Fehlerniveau α, können wir die H0 verwerfen. Wir gehen damit bis auf Weiteres davon aus, dass die Alternativhypothese stimmt.\n\n\n\nThis quiz question requires JavaScript."
+  },
+  {
+    "objectID": "uebungen/UE1_ki_lernen/ki-und-lernen.html#alpha",
+    "href": "uebungen/UE1_ki_lernen/ki-und-lernen.html#alpha",
+    "title": "Fall 1: KI und Lernen",
+    "section": "Alpha",
+    "text": "Alpha\nWir testen also die Auftrittswahrscheinlichkeit der Daten unter der Annahme der Nullhypothese. In unserem Fall bedeutet das: Wenn es keinen Zusammenhang zwischen der Nutzung von KI und dem Lernerfolg gibt, wäre es unwahrscheinlich, in der Studie einen starken Zusammenhang zu finden.\nHier siehst du ein paar beispielhafte Zusammenhänge. Überlege dir, welche davon du unter der Annahme der H0 für unwahrscheinlich hältst und welche Bedingungen du allgemein dafür aufstellen würdest.\n\n\n\n\n\n\nA\n\n\n\n\n\n\n\nB\n\n\n\n\n\n\n\nC\n\n\n\n\n\n\n\n\n\nD\n\n\n\n\n\n\n\nE\n\n\n\n\n\n\n\nF\n\n\n\n\n\n\n\n\nThis quiz question requires JavaScript."
+  },
+  {
+    "objectID": "uebungen/UE1_ki_lernen/ki-und-lernen.html#signifikanzniveau",
+    "href": "uebungen/UE1_ki_lernen/ki-und-lernen.html#signifikanzniveau",
+    "title": "Fall 1: KI und Lernen",
+    "section": "Signifikanzniveau",
+    "text": "Signifikanzniveau\nJe mehr Daten wir sammeln und je stärker ein Zusammenhang ist, desto überraschender wäre das unter der Annahme der H0.\nDer dritte Faktor zur Verwerfung der H0 ist die Unsicherheit, die du bereit bist einzugehen. Du kannst „risikoreicher“ die H0 verwerfen, wenn die Daten ungewöhnlich unter der H0 aussehen, oder auf Nummer sicher gehen und die H0 erst verwerfen, wenn die Daten sehr überraschend unter der H0 wären. Dieses „Risikoverhalten“ entspricht dem Signifikanzniveau α. Es gibt an, wie oft du einen Alpha-Fehler in Kauf nimmst, wenn die H0 stimmt. Dieses Niveau wird a priori (im Vorhinein) festgelegt, typischerweise mit α = 5%. Das bedeutet, dass jeder p-Wert, der kleiner als dieses α ist, zu einer Verwerfung der H0 führt."
+  },
+  {
+    "objectID": "uebungen/UE1_ki_lernen/ki-und-lernen.html#voraussetzungen-korrelation",
+    "href": "uebungen/UE1_ki_lernen/ki-und-lernen.html#voraussetzungen-korrelation",
+    "title": "Fall 1: KI und Lernen",
+    "section": "Voraussetzungen Korrelation",
+    "text": "Voraussetzungen Korrelation\nEine Methode, um den Zusammenhang in unserer Studie zu prüfen, ist die Bestimmung der Korrelation anhand eines einfachen linearen Modells. Wir wissen aber bereits, dass jedes statistische Modell Voraussetzungen hat, um robuste und gültige Ergebnisse zu liefern.\n\n\n\nThis quiz question requires JavaScript."
+  },
+  {
+    "objectID": "uebungen/UE1_ki_lernen/ki-und-lernen.html#voraussetzungen-im-detail",
+    "href": "uebungen/UE1_ki_lernen/ki-und-lernen.html#voraussetzungen-im-detail",
+    "title": "Fall 1: KI und Lernen",
+    "section": "Voraussetzungen im Detail",
+    "text": "Voraussetzungen im Detail\nVergleiche deine Liste mit den folgenden Punkten.\nLinearer Zusammenhang: Wenn wir einen nichtlinearen Zusammenhang erwarten, ist das Prüfen eines linearen Zusammenhangs natürlich unsinnig.\n\n\n\nLineares Modell für einen Datensatz, der einer quadratischen Funktion folgt\n\n\nUnabhängigkeit der Residuen: Von jeder Person sollte nur ein Wertepaar vorliegen und die Personen sollten im besten Fall nicht voneinander beeinflusst werden. Diese Voraussetzung prüfen wir nicht mathematisch (was möglich wäre; z. B. Durbin-Watson-Test), sondern anhand dessen, was wir über die Studierenden wissen. Kannst du dir vorstellen, welche Bedingungen in der realen Welt diese Voraussetzung beeinflussen könnten? Ein Beispiel: Einige der 200 Studierenden lernen gemeinsam in einer Gruppe und nutzen KI ähnlich. Ihre Werte sind dann nicht mehr unabhängig.\nMetrische Skalenniveaus: Die Outcome-Variable muss metrisch/kontinuierlich sein. Ist sie ordinal, passt die Pearson-Korrelation nicht. Dann bieten sich Rangkorrelationen an (Spearman, Kendall). Die unabhängige Variable kann theoretisch sogar dichotom sein. Sinnvoll ist eine klassische Korrelation jedoch nur, wenn auch die unabhängige Variable metrisch ist. Dies ist in unserem Fall erfüllt.\nNormalverteilung der Residuen: Mittels Q-Q-Plots können wir die Normalverteilung der Fehler prüfen. Die Punkte sollten hier einigermaßen auf einer Linie liegen.\n\n\n\nQ-Q-Plot der standardisierten Residuen\n\n\nHomogenität der Residuen = Homoskedastizität: Der Fehler nimmt über den Wertebereich nicht ab oder zu. In einem Residualplot sehen wir einen gleichmäßig breiten „Tunnel“.\n\n\n\nResidualplot\n\n\nStarke Ausreißer oder Extremwerte: Ein paar Datenpunkte könnten weit außerhalb des restlichen Samples liegen. Aufgrund der Berechnung der Varianzen gehen solche Werte in übliche statistische Methoden stärker ein. Prüfe zuerst, ob ein Mess- oder Eingabefehler vorliegt. Lässt sich ein Wert nicht als Fehler begründen, bleibt er im Datensatz. Berichte dann das Ergebnis mit und ohne diesen Wert.\nBei großen Stichproben sind nicht normalverteilte Residuen meist unproblematisch. Für die anderen Voraussetzungen gilt das nicht: Abhängige Daten, ein nichtlinearer Zusammenhang oder ungleiche Streuung verschwinden nicht, nur weil du mehr Personen misst."
+  },
+  {
+    "objectID": "uebungen/UE1_ki_lernen/ki-und-lernen.html#durchführung-korrelation",
+    "href": "uebungen/UE1_ki_lernen/ki-und-lernen.html#durchführung-korrelation",
+    "title": "Fall 1: KI und Lernen",
+    "section": "Durchführung Korrelation",
+    "text": "Durchführung Korrelation\nUnabhängigkeit und Skalenniveau beurteilen wir anhand des Studiendesigns. Linearität, Ausreißer, Normalverteilung und Homoskedastizität der Residuen prüfen wir anhand der Daten. Beginne immer mit dem Streudiagramm. Klar sollte aber sein, dass sich die Wahrscheinlichkeit günstiger Verhältnisse durch gut gesampelte Stichproben und richtig gemessene Variablen deutlich verbessern lässt.\nJASP bietet leider nicht alle Voraussetzungstests unter dem Reiter Korrelation. Wir wissen aber, dass sie auf einem simplen linearen Modell aufbaut (Regression &gt; Lineare Regression). Hier findest du Prüfmöglichkeiten.\n\n\n\nLineare Regression in JASP: Variablen zuweisen\n\n\n\n\n\nLineare Regression in JASP: Diagramme auswählen\n\n\nDie multivariate Normalverteilung wird in JASP als zusätzlicher Voraussetzungs-Check innerhalb des Baukastens der klassischen Korrelation angezeigt.\n\n\n\nThis quiz question requires JavaScript.\n\n\n\n\n\n\n\n\n\nHinweisAufgabe in JASP\n\n\n\nWähle in JASP die klassische Korrelation aus, bestimme den Pearson-Korrelationskoeffizienten (r) samt 95%-Konfidenzintervall.\n\n\n\n\n\nThis quiz question requires JavaScript."
+  },
+  {
+    "objectID": "uebungen/UE1_ki_lernen/ki-und-lernen.html#ergebnisse-korrelation",
+    "href": "uebungen/UE1_ki_lernen/ki-und-lernen.html#ergebnisse-korrelation",
+    "title": "Fall 1: KI und Lernen",
+    "section": "Ergebnisse Korrelation",
+    "text": "Ergebnisse Korrelation\n\nPearsons Korrelationen (n = 200, zweiseitig)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nPearsons r\np\nUntergrenze 95%-KI\nObergrenze 95%-KI\n\n\n\n\nki_min\n-\npoints\n-0.3810\n2.601×10-8\n-0.4937\n-0.2558\n\n\n\n\n\n\nStreudiagramm mit Regressionslinie und Verteilungen\n\n\n\n\n\nThis quiz question requires JavaScript."
+  },
+  {
+    "objectID": "uebungen/UE1_ki_lernen/ki-und-lernen.html#direktionalität-und-sample-size",
+    "href": "uebungen/UE1_ki_lernen/ki-und-lernen.html#direktionalität-und-sample-size",
+    "title": "Fall 1: KI und Lernen",
+    "section": "Direktionalität und Sample Size",
+    "text": "Direktionalität und Sample Size\nWie in der Einleitung bereits angeschnitten, gehen einige Forscher*innen im Bereich des menschlichen Lernens davon aus, dass klare Erklärungen und einfache Step-by-Step-Anleitungen sowie Vorträge, denen einfach zu folgen ist, zu weniger guten Lernergebnissen führen als aktive Aufgaben, die viel eigenständiges Denken benötigen (bjork2020?; roediger2006?). Lernende bewerten außerdem einfache und gut zu verstehende Erklärungen als effektiver, obwohl sie dabei weniger lernen (carpenter2022?).\nUnsere Hypothese ist jedoch blind gegenüber dieser Direktionalität (H1: Es gibt einen Zusammenhang zwischen der Zeit, die eine Person mithilfe von KI lernt, und dem Lernerfolg).\nWürden wir den dargelegten Argumenten folgen und annehmen, dass Studierende KI vor allem dazu nutzen, um sich komplexe Zusammenhänge einfacher erklären zu lassen oder sich „Denkarbeit“ abnehmen zu lassen, könnte man der Hypothese eine Richtung geben.\n\n\n\nThis quiz question requires JavaScript."
+  },
+  {
+    "objectID": "uebungen/UE1_ki_lernen/ki-und-lernen.html#rechnen-direktionalität",
+    "href": "uebungen/UE1_ki_lernen/ki-und-lernen.html#rechnen-direktionalität",
+    "title": "Fall 1: KI und Lernen",
+    "section": "Rechnen Direktionalität",
+    "text": "Rechnen Direktionalität\nWir erwarten einen negativen Zusammenhang zwischen KI-Nutzung und Lernerfolg. Lass uns ausprobieren, welche Auswirkungen das auf unser Ergebnis hat.\n\n\n\n\n\n\nHinweisAufgabe in JASP\n\n\n\nNehmen wir dafür an, dass unsere Studie etwas kleiner ausfällt. Klicke im Fenster Daten bearbeiten oben links auf das Trichtersymbol. Lege den Filter an indem du id in das rechenfeld legst und id ≤ 45 anwendest. Achte darauf, dass dazu id eine ordinale oder metrische Variable sein muss. Das ist sie streng genommen nicht. Aber der Filter in JASP lässt sich sonst nicht anwenden. Die Korrelation wird jetzt nur noch mit 45 Proband*innen gerechnet. Rechne sie nochmal, falls JASP nicht automatisch updatet.\n\n\n\n\n\nThis quiz question requires JavaScript."
+  },
+  {
+    "objectID": "uebungen/UE1_ki_lernen/ki-und-lernen.html#ergebnis-direktionalität-und-p-werte",
+    "href": "uebungen/UE1_ki_lernen/ki-und-lernen.html#ergebnis-direktionalität-und-p-werte",
+    "title": "Fall 1: KI und Lernen",
+    "section": "Ergebnis Direktionalität und p-Werte",
+    "text": "Ergebnis Direktionalität und p-Werte\n\nPearsons Korrelationen (n = 45, zweiseitig)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nPearsons r\np\nUntergrenze 95%-KI\nObergrenze 95%-KI\n\n\n\n\nki_min\n-\npoints\n-0.2836\n5.908×10-2\n-0.5327\n0.01088\n\n\n\nWie erwartet hat sich der p-Wert vergrößert. Auch der Schätzer hat sich verändert. Das ist normal: Je kleiner die Stichprobe, desto stärker schwankt er zufällig. Mit p = 0,0591 ist das Ergebnis nicht statistisch signifikant und die H0 wird nicht verworfen. Außerdem könnte dir aufgefallen sein, dass das Konfidenzintervall wesentlich breiter ist und Null miteinschließt (95% CI [-0,533; 0,011]).\n\n\n\n\n\n\nHinweisAufgabe in JASP\n\n\n\nNun beachten wir aber zusätzlich die Richtung der Korrelation. Klicke im Bearbeitungsfenster der Korrelation unter Alternativhypothese auf den entsprechenden Button, der unserer neuen Hypothese entspricht.\n\n\n\n\n\nThis quiz question requires JavaScript."
+  },
+  {
+    "objectID": "uebungen/UE1_ki_lernen/ki-und-lernen.html#einseitig-testen",
+    "href": "uebungen/UE1_ki_lernen/ki-und-lernen.html#einseitig-testen",
+    "title": "Fall 1: KI und Lernen",
+    "section": "Einseitig testen",
+    "text": "Einseitig testen\nHier noch einmal das Ergebnis der einseitigen Testung.\n\nPearsons Korrelationen (n = 45, einseitig, für negative Korrelation)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nPearsons r\np\nUntergrenze 95%-KI\nObergrenze 95%-KI\n\n\n\n\nki_min\n-\npoints\n-0.2836\n2.954×10-2\n-1.000\n-0.03772\n\n\n\nDu siehst, dass einseitige Tests mächtiger sind, wenn die richtige Richtung vorhergesagt wurde. Trotzdem werden sie nicht immer gern gesehen und unsere Aufgabe macht das deutlich. Wir haben n = 45 Proband*innen und einen zweiseitigen Test durchgeführt. Dieser zeigte p &gt; α. Dann haben wir einseitig getestet und das Ergebnis wurde statistisch signifikant.\n\n\n\nThis quiz question requires JavaScript."
+  },
+  {
+    "objectID": "uebungen/UE1_ki_lernen/ki-und-lernen.html#interpretation",
+    "href": "uebungen/UE1_ki_lernen/ki-und-lernen.html#interpretation",
+    "title": "Fall 1: KI und Lernen",
+    "section": "Interpretation",
+    "text": "Interpretation\nAus didaktischen Gründen haben wir mit einer zweiseitigen Hypothese und einer zweiseitigen Testung begonnen. Wir hätten aber genauso von Anfang an der späteren Argumentation folgen und einen negativen Zusammenhang vorhersehen können. Hätten wir vor der Durchführung der Studie genug Grund zur Annahme, dass es einen negativen Zusammenhang gibt, wäre das auch die richtige Anwendung der einseitigen Testung. Erst wenn es als „Trick“ verwendet wird, um den p-Wert gezielt zu halbieren, ist es eine verwerfliche Praxis. Halte also Ausschau nach der klar hergeleiteten Hypothese in wissenschaftlichen Abhandlungen sowie nach möglichen Präregistrierungen.\n\n\n\n\n\n\nHinweisAufgabe in JASP\n\n\n\nBetrachten wir noch einmal unsere ersten Ergebnisse mit n = 200 und der zweiseitigen Testung. Öffne dazu JASP und entferne den Filter. Du solltest wieder deine n = 200 Personen sehen. Stelle die Alternativhypothese auf zweiseitig zurück. Betrachte nun sowohl die Ergebnistabelle als auch das Streudiagramm. Achte auf die realen Werte auf der x- und y-Achse im Diagramm.\n\n\n\n\n\nThis quiz question requires JavaScript."
+  },
+  {
+    "objectID": "uebungen/UE1_ki_lernen/ki-und-lernen.html#deine-studie-geht-viral",
+    "href": "uebungen/UE1_ki_lernen/ki-und-lernen.html#deine-studie-geht-viral",
+    "title": "Fall 1: KI und Lernen",
+    "section": "Deine Studie geht viral",
+    "text": "Deine Studie geht viral\nDu hast deine erste Studie durchgeführt und publiziert. Eine Woche später taucht ein YouTube-Video auf, in dem eine Influencerin deine Studie aufgreift und sagt: „Die Studie zeigt, dass durch die Verwendung von KI die Lernleistung abnimmt.“\n\n\n\nThis quiz question requires JavaScript."
+  },
+  {
+    "objectID": "uebungen/UE1_ki_lernen/ki-und-lernen.html#deine-rückmeldung",
+    "href": "uebungen/UE1_ki_lernen/ki-und-lernen.html#deine-rückmeldung",
+    "title": "Fall 1: KI und Lernen",
+    "section": "Deine Rückmeldung",
+    "text": "Deine Rückmeldung\nZum Schluss interessiert uns deine Einschätzung. Es gibt hier keine richtigen oder falschen Antworten.\n\n\n\n\nThis quiz question requires JavaScript.\n\n\n\n\nThis quiz question requires JavaScript.\n\n\n\n\nThis quiz question requires JavaScript.\n\n\n\n\nThis quiz question requires JavaScript."
+  },
+  {
+    "objectID": "uebungen/UE1_ki_lernen/ki-und-lernen.html#antworten-herunterladen",
+    "href": "uebungen/UE1_ki_lernen/ki-und-lernen.html#antworten-herunterladen",
+    "title": "Fall 1: KI und Lernen",
+    "section": "Antworten herunterladen",
+    "text": "Antworten herunterladen\nLade hier deine Antworten als Datei herunter. Wenn du die Lektion im Rahmen einer Lehrveranstaltung bearbeitest, gib diese Datei in Moodle ab. Die Datei enthält deinen Username, deine Antworten, alle Versuche, eine zufällige Gerätekennung und technische Angaben zu deinem Browser (z. B. Sprache und Bildschirmgröße).\n\n\n\nThis button requires JavaScript."
+  },
+  {
+    "objectID": "uebungen/UE1_ki_lernen/ki-und-lernen.html#literatur",
+    "href": "uebungen/UE1_ki_lernen/ki-und-lernen.html#literatur",
+    "title": "Fall 1: KI und Lernen",
+    "section": "Literatur",
+    "text": "Literatur"
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About",
+    "section": "",
+    "text": "About this site\n\n1 + 1\n\n[1] 2"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "wissenschaftliches_Arbeiten",
+    "section": "",
+    "text": "This is a Quarto website.\nTo learn more about Quarto websites visit https://quarto.org/docs/websites.\n\n1 + 1\n\n[1] 2"
+  }
+]

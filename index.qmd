@@ -1,11 +1,33 @@
 ---
-title: "wissenschaftliches_Arbeiten"
+title: "Wissenschaftliches Arbeiten"
+subtitle: "Übungen zum Selbststudium"
+toc: false
 ---
 
-This is a Quarto website.
+Auf dieser Seite werde ich Lernmaterial rund um das wissenschaftliche Arbeiten, quantitative Forschungsmethoden und Statistik veröffentlichen.
 
-To learn more about Quarto websites visit <https://quarto.org/docs/websites>.
+Die Übungen richten sich an Studierende der Sport- und Bewegungswissenschaft.
 
-```{r}
-1 + 1
-```
+## Übungen
+
+| Übung | Was du danach kannst | Du brauchst |
+|:----------------|:----------------------------------|:--------------------|
+| [**Fall 1: KI und Lernen**](uebungen/UE1_ki_lernen/ki-und-lernen.qmd) | Hypothesen aufstellen, eine Korrelation in JASP rechnen und richtig interpretieren | [JASP](https://jasp-stats.org/) (kostenlos) |
+
+Alle Übungen findest du auch links in der Seitenleiste. Am Handy öffnest du sie über das Menü oben.
+
+## So arbeitest du mit den Übungen
+
+1.  **Zuerst selbst antworten.** Die nächste Seite öffnet sich erst, wenn du geantwortet hast. Falsche Antworten sind kein Problem, das Feedback hilft dir weiter.
+2.  **Mit Abstand wiederholen.** Bearbeite eine Übung nach einigen Tagen oder Wochen noch einmal. Mit „Neu beginnen“ löschst du deine alten Antworten.
+3.  **Am selben Gerät bleiben.** Deine Antworten werden nur in deinem Browser gespeichert. Am Ende kannst du sie herunterladen.
+
+## Über diese Seite
+
+Die Übungen ergänzen meine Lehrveranstaltungen an der [Universität Wien](https://www.univie.ac.at/). Sie decken nicht den gesamten Stoff ab und werden laufend erweitert. Wenn du eine Lehrveranstaltung bei mir besuchst, verwende bitte auch die Unterlagen auf Moodle.
+
+Idee und Text stammen vom Autor. Für sprachliche Verbesserungen wurden teilweise Grammarly und Claude eingesetzt. Die Implementierung in R und die Übertragung auf die Webseite geschah fast vollständig mittels Claude (Opus 5.6)
+
+Hast du einen Fehler gefunden oder einen Vorschlag? Schreib mir eine [E-Mail](mailto:peter.raidl@univie.ac.at) oder eröffne ein [Issue auf GitHub](https://github.com/Paeddasan/wissenschaftliches_arbeiten/issues).
+
+Peter Raidl [![ORCiD](https://orcid.org/sites/default/files/images/orcid_16x16.png)](https://orcid.org/0000-0002-1850-734X)

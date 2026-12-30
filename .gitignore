@@ -1,0 +1,17 @@
+# Von Quarto erzeugt
+/.quarto/
+/_site/
+**/*.quarto_ipynb
+
+# Persönliche RStudio-Dateien
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+
+# Abgaben von Studierenden dürfen nie auf GitHub landen
+abgaben/
+antworten.csv
+versuche.csv
+uebersicht.csv
+ki-und-lernen-*.json

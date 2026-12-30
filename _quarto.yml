@@ -2,20 +2,42 @@ project:
   type: website
 
 website:
-  title: "wissenschaftliches_Arbeiten"
-  navbar:
-    left:
-      - href: index.qmd
-        text: Home
-      - about.qmd
+  title: "Wissenschaftliches Arbeiten"
+  description: "Übungen zum Selbststudium von Peter Raidl"
+  site-url: "https://paeddasan.github.io/wissenschaftliches_arbeiten/"
+  sidebar:
+    style: docked
+    search: true
+    tools:
+      - icon: house-fill
+        text: "Zur Hauptseite embodymate"
+        href: "https://paeddasan.github.io/"
+      - icon: github
+        text: "Projekt auf GitHub"
+        href: "https://github.com/Paeddasan/wissenschaftliches_arbeiten"
+    contents:
+      - text: "Start"
+        href: index.qmd
+
+      - section: "Quantitative Forschung"
+        contents:
+          - text: "Fall 1: KI und Lernen"
+            href: uebungen/UE1_ki_lernen/ki-und-lernen.qmd
+          # - text: "Fall 2: ..."
+          #   href: uebungen/UE2_.../....qmd
+
+      # Neuer Bereich: Raute am Zeilenanfang entfernen und Pfad anpassen
+      # - section: "Literaturarbeit"
+      #   contents:
+      #     - text: "Von der Idee zur Forschungsfrage"
+      #       href: uebungen/UE3_.../....qmd
+  page-footer: "2026, Peter Raidl"
+
+lang: de
 
 format:
   html:
-    theme:
-      - cosmo
-      - brand
-    css: styles.css
+    theme: cosmo
     toc: true
 
 editor: visual
-

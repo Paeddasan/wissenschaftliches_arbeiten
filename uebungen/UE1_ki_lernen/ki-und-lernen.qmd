@@ -20,8 +20,6 @@ format:
     include-in-header: learnr2-extras.html
 ---
 
-*Anmerkung: Idee und Text stammen vom Autor. Für sprachliche Verbesserungen wurden teilweise Grammarly und Claude eingesetzt. Die Implementierung in R und die Übertragung auf die Webseite geschah fast vollständig mittels Claude (Opus 5.6)*
-
 ```{r}
 #| label: optionen
 #| echo: false
@@ -105,7 +103,7 @@ Wähle einen Username, unter dem deine Antworten gespeichert werden. Nimm bitte 
 student_info(fields = c(name = "Username:"), required = "name")
 ```
 
-::: {.versuchsprotokoll}
+::: versuchsprotokoll
 ```{r}
 #| label: versuchsprotokoll
 #| echo: false
@@ -246,14 +244,12 @@ Wir teilen Teilnehmer\*innen in eine KI-Gruppe und eine Kontrollgruppe ein und l
 
 Wir entscheiden uns dazu, H1 zu prüfen, indem wir eine Beobachtungsstudie durchführen. Wir rekrutieren 200 Studierende und fragen sie täglich via Smartphone, wie viele Minuten sie heute zum Lernen auf KI zurückgegriffen haben. Am Ende der Studienzeit bewerten wir ihren Lernerfolg anhand erreichter Punkte in einer großen Prüfung.
 
-Lade dir den Datensatz zu unserer fiktiven Studie herunter:
-[*ki_lernen_studie1.xlsx*](daten/ki_lernen_studie1.xlsx){download="ki_lernen_studie1.xlsx"}
-
+Lade dir den Datensatz zu unserer fiktiven Studie herunter: [*ki_lernen_studie1.xlsx*](daten/ki_lernen_studie1.xlsx){download="ki_lernen_studie1.xlsx"}
 
 Die Daten bestehen aus einer Identifikationsnummer `id`, dem Geschlecht jeder Person (`sex`; f = female, m = male), den mittleren Minuten, die jede Person täglich KI zum Lernen nutzt (`ki_min`) und den Punkten, die sie im Abschlusstest erreicht hat (`points`). Das Geschlecht verwenden wir in dieser Lektion nicht.
 
-::: {.callout-note title="Aufgabe in JASP" icon=false}
-Öffne die Datei in JASP. Erstelle unter *Analyse > Deskriptive Statistiken > Deskritpive Statistiken* ein Histogramm für die Variablen `points` und `ki_min` für das gesamte Sample. Bestimme außerdem ein sinnvolles Maß der zentralen Tendenz und Streuung.
+::: {.callout-note title="Aufgabe in JASP" icon="false"}
+Öffne die Datei in JASP. Erstelle unter *Analyse \> Deskriptive Statistiken \> Deskritpive Statistiken* ein Histogramm für die Variablen `points` und `ki_min` für das gesamte Sample. Bestimme außerdem ein sinnvolles Maß der zentralen Tendenz und Streuung.
 :::
 
 ```{r}
@@ -269,7 +265,7 @@ question(
 
 Die Histogramme zeigen annähernd normalverteilte Werte für ki_min und points. Wir nehmen außerdem an, dass beide Variablen ein metrisches Skalenniveau (Rationalskala) besitzen. Aus diesem Grund sind der arithmetische Mittelwert und die dazugehörige Standardabweichung passende Zusammenfassungen der Daten. Die Proband\*innen erreichen 85,1 ± 0,6 Punkte und verwenden KI für 17,8 ± 5,6 Minuten pro Tag.
 
-::: {layout-ncol=2}
+::: {layout-ncol="2"}
 ![Verteilung von ki_min](images/histogramm-ki-min.png){fig-alt="Histogramm von ki_min, Werte von 0 bis 30 Minuten, die meisten zwischen 15 und 25."}
 
 ![Verteilung von points](images/histogramm-points.png){fig-alt="Histogramm von points, Werte von 83,5 bis 87 Punkten, die meisten zwischen 84,5 und 85,5."}
@@ -284,7 +280,7 @@ Die Histogramme zeigen annähernd normalverteilte Werte für ki_min und points. 
 | Minimum                   |  4.280 |  83.58 |
 | Maximum                   |  29.71 |  86.92 |
 
-: Deskriptive Statistik {tbl-colwidths="[50,25,25]"}
+: Deskriptive Statistik
 
 ## Zusammenhang testen
 
@@ -328,7 +324,6 @@ $$p = P(\text{Daten oder extremer} \mid H_0)$$
 
 Wenn dieser p-Wert kleiner ist als unser vorab festgelegtes Fehlerniveau α, können wir die H0 verwerfen. Wir gehen damit bis auf Weiteres davon aus, dass die Alternativhypothese stimmt.
 
-
 ```{r}
 #| label: h1-zu-h0-pruefen-1
 #| echo: false
@@ -357,8 +352,7 @@ Wir testen also die Auftrittswahrscheinlichkeit der Daten unter der Annahme der 
 
 Hier siehst du ein paar beispielhafte Zusammenhänge. Überlege dir, welche davon du unter der Annahme der H0 für unwahrscheinlich hältst und welche Bedingungen du allgemein dafür aufstellen würdest.
 
-
-::: {layout-ncol=3}
+::: {layout-ncol="3"}
 ![A](images/beispiel-a.png){fig-alt="Streudiagramm A: 9 Punkte, breit gestreut, leicht fallende Linie."}
 
 ![B](images/beispiel-b.png){fig-alt="Streudiagramm B: sehr viele Punkte, breit gestreut, fast waagrechte Linie."}
@@ -404,9 +398,11 @@ Der dritte Faktor zur Verwerfung der H0 ist die Unsicherheit, die du bereit bist
 
 <!--# (Fischer vs Neyman Pearson interpretation p-value?) -->
 
+```{=html}
 <!--# Zusatzinformation Arten der Inferenzstatistik
 
 **Zusatzinformation**: Neben der frequentistischen Inferenzstatistik wird häufig auch bayesianische Inferenzstatistik angewendet. Sie dreht die Herangehensweise um. Anstelle einer Wahrscheinlichkeit der Daten unter Annahme der H0 fragt die bayesianische Statistik nach der Wahrscheinlichkeit der Hypothese unter den gegebenen Daten. In der Sportwissenschaft hat sich außerdem noch die Magnitude-based Statistics (MBS; Batterham & Hopkins, 2006) verbreitet, erntete aber in den letzten 15 Jahren verstärkt Kritik und kann nicht empfohlen werden. Weniger häufig findet man die Anwendung von Likelihood-Statistik. Aktuell am häufigsten wird jedenfalls die frequentistische Statistik verwendet. Das ist der Grund dafür, dass wir uns in der Lehrveranstaltung besonders dieser Methode widmen. -->
+```
 
 ## Voraussetzungen Korrelation
 
@@ -427,20 +423,19 @@ Vergleiche deine Liste mit den folgenden Punkten.
 
 **Linearer Zusammenhang:** Wenn wir einen nichtlinearen Zusammenhang erwarten, ist das Prüfen eines linearen Zusammenhangs natürlich unsinnig.
 
-![Lineares Modell für einen Datensatz, der einer quadratischen Funktion folgt](images/quadratischer-zusammenhang.png){width=60% fig-alt="Streudiagramm mit gekrümmter Punktwolke. Die gerade Regressionslinie passt an beiden Enden nicht zu den Punkten."}
+![Lineares Modell für einen Datensatz, der einer quadratischen Funktion folgt](images/quadratischer-zusammenhang.png){width="60%" fig-alt="Streudiagramm mit gekrümmter Punktwolke. Die gerade Regressionslinie passt an beiden Enden nicht zu den Punkten."}
 
-**Unabhängigkeit der Residuen:** Von jeder Person sollte nur ein Wertepaar vorliegen und die Personen sollten im besten Fall nicht voneinander beeinflusst werden. Diese Voraussetzung prüfen wir nicht mathematisch (was möglich wäre; z. B. Durbin-Watson-Test), sondern anhand dessen, was wir über die Studierenden wissen. Kannst du dir vorstellen, welche Bedingungen in der realen Welt diese Voraussetzung beeinflussen könnten? Ein Beispiel: Einige der 200 Studierenden lernen gemeinsam in einer Gruppe und nutzen KI ähnlich. Ihre Werte sind dann nicht mehr unabhängig.
-<!--# -> Abzweigung, Abhängigkeit und Nesting. -->
+**Unabhängigkeit der Residuen:** Von jeder Person sollte nur ein Wertepaar vorliegen und die Personen sollten im besten Fall nicht voneinander beeinflusst werden. Diese Voraussetzung prüfen wir nicht mathematisch (was möglich wäre; z. B. Durbin-Watson-Test), sondern anhand dessen, was wir über die Studierenden wissen. Kannst du dir vorstellen, welche Bedingungen in der realen Welt diese Voraussetzung beeinflussen könnten? Ein Beispiel: Einige der 200 Studierenden lernen gemeinsam in einer Gruppe und nutzen KI ähnlich. Ihre Werte sind dann nicht mehr unabhängig. <!--# -> Abzweigung, Abhängigkeit und Nesting. -->
 
 **Metrische Skalenniveaus:** Die Outcome-Variable muss metrisch/kontinuierlich sein. Ist sie ordinal, passt die Pearson-Korrelation nicht. Dann bieten sich Rangkorrelationen an (Spearman, Kendall). Die unabhängige Variable kann theoretisch sogar dichotom sein. Sinnvoll ist eine klassische Korrelation jedoch nur, wenn auch die unabhängige Variable metrisch ist. Dies ist in unserem Fall erfüllt.
 
 **Normalverteilung der Residuen:** Mittels Q-Q-Plots können wir die Normalverteilung der Fehler prüfen. Die Punkte sollten hier einigermaßen auf einer Linie liegen.
 
-![Q-Q-Plot der standardisierten Residuen](images/qq-plot.png){width=50% fig-alt="Q-Q-Plot, die Punkte liegen nahe an der Diagonale."}
+![Q-Q-Plot der standardisierten Residuen](images/qq-plot.png){width="50%" fig-alt="Q-Q-Plot, die Punkte liegen nahe an der Diagonale."}
 
 **Homogenität der Residuen = Homoskedastizität:** Der Fehler nimmt über den Wertebereich nicht ab oder zu. In einem Residualplot sehen wir einen gleichmäßig breiten „Tunnel“.
 
-![Residualplot](images/residualplot.png){width=65% fig-alt="Residuen gegen vorhergesagte Werte, gleichmäßig um null gestreut."}
+![Residualplot](images/residualplot.png){width="65%" fig-alt="Residuen gegen vorhergesagte Werte, gleichmäßig um null gestreut."}
 
 **Starke Ausreißer oder Extremwerte:** Ein paar Datenpunkte könnten weit außerhalb des restlichen Samples liegen. Aufgrund der Berechnung der Varianzen gehen solche Werte in übliche statistische Methoden stärker ein. Prüfe zuerst, ob ein Mess- oder Eingabefehler vorliegt. Lässt sich ein Wert nicht als Fehler begründen, bleibt er im Datensatz. Berichte dann das Ergebnis mit und ohne diesen Wert.
 
@@ -450,11 +445,11 @@ Bei großen Stichproben sind nicht normalverteilte Residuen meist unproblematisc
 
 Unabhängigkeit und Skalenniveau beurteilen wir anhand des Studiendesigns. Linearität, Ausreißer, Normalverteilung und Homoskedastizität der Residuen prüfen wir anhand der Daten. Beginne immer mit dem Streudiagramm. Klar sollte aber sein, dass sich die Wahrscheinlichkeit günstiger Verhältnisse durch gut gesampelte Stichproben und richtig gemessene Variablen deutlich verbessern lässt.
 
-JASP bietet leider nicht alle Voraussetzungstests unter dem Reiter Korrelation. Wir wissen aber, dass sie auf einem simplen linearen Modell aufbaut (*Regression > Lineare Regression*). Hier findest du Prüfmöglichkeiten.
+JASP bietet leider nicht alle Voraussetzungstests unter dem Reiter Korrelation. Wir wissen aber, dass sie auf einem simplen linearen Modell aufbaut (*Regression \> Lineare Regression*). Hier findest du Prüfmöglichkeiten.
 
-![Lineare Regression in JASP: Variablen zuweisen](images/jasp-regression-variablen.png){width=75% fig-alt="JASP-Eingabefenster Lineare Regression mit points als abhängiger Variable und ki_min als Kovariate."}
+![Lineare Regression in JASP: Variablen zuweisen](images/jasp-regression-variablen.png){width="75%" fig-alt="JASP-Eingabefenster Lineare Regression mit points als abhängiger Variable und ki_min als Kovariate."}
 
-![Lineare Regression in JASP: Diagramme auswählen](images/jasp-regression-diagramme.png){width=75% fig-alt="JASP-Abschnitt Diagramme, angehakt sind Residuen vs. vorhergesagt und Q-Q-Diagramm standardisierter Residuen."}
+![Lineare Regression in JASP: Diagramme auswählen](images/jasp-regression-diagramme.png){width="75%" fig-alt="JASP-Abschnitt Diagramme, angehakt sind Residuen vs. vorhergesagt und Q-Q-Diagramm standardisierter Residuen."}
 
 Die multivariate Normalverteilung wird in JASP als zusätzlicher Voraussetzungs-Check innerhalb des Baukastens der klassischen Korrelation angezeigt.
 
@@ -471,7 +466,7 @@ question(
 )
 ```
 
-::: {.callout-note title="Aufgabe in JASP" icon=false}
+::: {.callout-note title="Aufgabe in JASP" icon="false"}
 Wähle in JASP die klassische Korrelation aus, bestimme den Pearson-Korrelationskoeffizienten (r) samt 95%-Konfidenzintervall.
 :::
 
@@ -486,14 +481,13 @@ question(
 
 ## Ergebnisse Korrelation
 
-
-|        |     |        | Pearsons r | p            | Untergrenze 95%-KI | Obergrenze 95%-KI |
-|:-------|:---:|:-------|-----------:|-------------:|-------------------:|------------------:|
-| ki_min |  -  | points |    -0.3810 | 2.601×10^-8^ |            -0.4937 |           -0.2558 |
+|        |     |        | Pearsons r |            p | Untergrenze 95%-KI | Obergrenze 95%-KI |
+|:----------|:---------:|:----------|----------:|----------:|----------:|----------:|
+| ki_min | \-  | points |    -0.3810 | 2.601×10^-8^ |            -0.4937 |           -0.2558 |
 
 : Pearsons Korrelationen (n = 200, zweiseitig)
 
-![Streudiagramm mit Regressionslinie und Verteilungen](images/streudiagramm.png){width=80% fig-alt="Streudiagramm von ki_min und points mit fallender Regressionslinie, r = -0,381."}
+![Streudiagramm mit Regressionslinie und Verteilungen](images/streudiagramm.png){width="80%" fig-alt="Streudiagramm von ki_min und points mit fallender Regressionslinie, r = -0,381."}
 
 ```{r}
 #| label: ergebnisse-korrelation-1
@@ -515,7 +509,6 @@ Wie in der Einleitung bereits angeschnitten, gehen einige Forscher\*innen im Ber
 Unsere Hypothese ist jedoch blind gegenüber dieser Direktionalität (H1: Es gibt einen Zusammenhang zwischen der Zeit, die eine Person mithilfe von KI lernt, und dem Lernerfolg).
 
 Würden wir den dargelegten Argumenten folgen und annehmen, dass Studierende KI vor allem dazu nutzen, um sich komplexe Zusammenhänge einfacher erklären zu lassen oder sich „Denkarbeit“ abnehmen zu lassen, könnte man der Hypothese eine Richtung geben.
-
 
 ```{r}
 #| label: direktionalitaet-und-sample-size-1
@@ -543,7 +536,7 @@ question(
 
 Wir erwarten einen negativen Zusammenhang zwischen KI-Nutzung und Lernerfolg. Lass uns ausprobieren, welche Auswirkungen das auf unser Ergebnis hat.
 
-::: {.callout-note title="Aufgabe in JASP" icon=false}
+::: {.callout-note title="Aufgabe in JASP" icon="false"}
 Nehmen wir dafür an, dass unsere Studie etwas kleiner ausfällt. Klicke im Fenster *Daten bearbeiten* oben links auf das Trichtersymbol. Lege den Filter an indem du `id` in das rechenfeld legst und `id ≤ 45` anwendest. Achte darauf, dass dazu `id` eine ordinale oder metrische Variable sein muss. Das ist sie streng genommen nicht. Aber der Filter in JASP lässt sich sonst nicht anwenden. Die Korrelation wird jetzt nur noch mit 45 Proband\*innen gerechnet. Rechne sie nochmal, falls JASP nicht automatisch updatet.
 :::
 
@@ -558,19 +551,17 @@ question(
 
 ## Ergebnis Direktionalität und p-Werte
 
-|        |     |        | Pearsons r | p            | Untergrenze 95%-KI | Obergrenze 95%-KI |
-|:-------|:---:|:-------|-----------:|-------------:|-------------------:|------------------:|
-| ki_min |  -  | points |    -0.2836 | 5.908×10^-2^ |            -0.5327 |           0.01088 |
+|        |     |        | Pearsons r |            p | Untergrenze 95%-KI | Obergrenze 95%-KI |
+|:----------|:---------:|:----------|----------:|----------:|----------:|----------:|
+| ki_min | \-  | points |    -0.2836 | 5.908×10^-2^ |            -0.5327 |           0.01088 |
 
 : Pearsons Korrelationen (n = 45, zweiseitig)
 
+Wie erwartet hat sich der p-Wert vergrößert. Auch der Schätzer hat sich verändert. Das ist normal: Je kleiner die Stichprobe, desto stärker schwankt er zufällig. Mit p = 0,0591 ist das Ergebnis nicht statistisch signifikant und die H0 wird nicht verworfen. Außerdem könnte dir aufgefallen sein, dass das Konfidenzintervall wesentlich breiter ist und Null miteinschließt (95% CI \[-0,533; 0,011\]).
 
-Wie erwartet hat sich der p-Wert vergrößert. Auch der Schätzer hat sich verändert. Das ist normal: Je kleiner die Stichprobe, desto stärker schwankt er zufällig. Mit p = 0,0591 ist das Ergebnis nicht statistisch signifikant und die H0 wird nicht verworfen. Außerdem könnte dir aufgefallen sein, dass das Konfidenzintervall wesentlich breiter ist und Null miteinschließt (95% CI [-0,533; 0,011]).
-
-::: {.callout-note title="Aufgabe in JASP" icon=false}
+::: {.callout-note title="Aufgabe in JASP" icon="false"}
 Nun beachten wir aber zusätzlich die Richtung der Korrelation. Klicke im Bearbeitungsfenster der Korrelation unter Alternativhypothese auf den entsprechenden Button, der unserer neuen Hypothese entspricht.
 :::
-
 
 ```{r}
 #| label: ergebnis-direktionalitaet-und-p-werte-1
@@ -598,13 +589,13 @@ question(
 
 Hier noch einmal das Ergebnis der einseitigen Testung.
 
-|        |     |        | Pearsons r | p            | Untergrenze 95%-KI | Obergrenze 95%-KI |
-|:-------|:---:|:-------|-----------:|-------------:|-------------------:|------------------:|
-| ki_min |  -  | points |    -0.2836 | 2.954×10^-2^ |             -1.000 |          -0.03772 |
+|        |     |        | Pearsons r |            p | Untergrenze 95%-KI | Obergrenze 95%-KI |
+|:----------|:---------:|:----------|----------:|----------:|----------:|----------:|
+| ki_min | \-  | points |    -0.2836 | 2.954×10^-2^ |             -1.000 |          -0.03772 |
 
 : Pearsons Korrelationen (n = 45, einseitig, für negative Korrelation)
 
-Du siehst, dass einseitige Tests mächtiger sind, wenn die richtige Richtung vorhergesagt wurde. Trotzdem werden sie nicht immer gern gesehen und unsere Aufgabe macht das deutlich. Wir haben n = 45 Proband\*innen und einen zweiseitigen Test durchgeführt. Dieser zeigte p > α. Dann haben wir einseitig getestet und das Ergebnis wurde statistisch signifikant.
+Du siehst, dass einseitige Tests mächtiger sind, wenn die richtige Richtung vorhergesagt wurde. Trotzdem werden sie nicht immer gern gesehen und unsere Aufgabe macht das deutlich. Wir haben n = 45 Proband\*innen und einen zweiseitigen Test durchgeführt. Dieser zeigte p \> α. Dann haben wir einseitig getestet und das Ergebnis wurde statistisch signifikant.
 
 ```{r}
 #| label: einseitig-testen-1
@@ -632,11 +623,9 @@ question(
 
 Aus didaktischen Gründen haben wir mit einer zweiseitigen Hypothese und einer zweiseitigen Testung begonnen. Wir hätten aber genauso von Anfang an der späteren Argumentation folgen und einen negativen Zusammenhang vorhersehen können. Hätten wir vor der Durchführung der Studie genug Grund zur Annahme, dass es einen negativen Zusammenhang gibt, wäre das auch die richtige Anwendung der einseitigen Testung. Erst wenn es als „Trick“ verwendet wird, um den p-Wert gezielt zu halbieren, ist es eine verwerfliche Praxis. Halte also Ausschau nach der klar hergeleiteten Hypothese in wissenschaftlichen Abhandlungen sowie nach möglichen Präregistrierungen.
 
-::: {.callout-note title="Aufgabe in JASP" icon=false}
+::: {.callout-note title="Aufgabe in JASP" icon="false"}
 Betrachten wir noch einmal unsere ersten Ergebnisse mit n = 200 und der zweiseitigen Testung. Öffne dazu JASP und entferne den Filter. Du solltest wieder deine n = 200 Personen sehen. Stelle die Alternativhypothese auf zweiseitig zurück. Betrachte nun sowohl die Ergebnistabelle als auch das Streudiagramm. Achte auf die realen Werte auf der x- und y-Achse im Diagramm.
 :::
-
-
 
 ```{r}
 #| label: interpretation-1
@@ -672,7 +661,7 @@ question(
 
 Zum Schluss interessiert uns deine Einschätzung. Es gibt hier keine richtigen oder falschen Antworten.
 
-::: {.fragebogen}
+::: fragebogen
 ```{r}
 #| label: fragebogen
 #| echo: false

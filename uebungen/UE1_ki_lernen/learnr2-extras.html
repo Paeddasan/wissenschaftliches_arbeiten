@@ -1,0 +1,54 @@
+<style>
+/* Zeilenumbrüche (\n) in Fragen, Antworten und Feedback anzeigen */
+.learnr2-question-text, .learnr2-answer span, .learnr2-feedback, .learnr2-model-answer p { white-space: pre-line; }
+/* Mehrzeilige Antworten klar voneinander trennen */
+.learnr2-question .learnr2-answers { gap: 0.9rem; }
+.learnr2-question .learnr2-answer { align-items: flex-start; }
+.learnr2-question .learnr2-answer input { margin-top: 0.4rem; flex-shrink: 0; }
+/* Fragebogen: Skala waagrecht, Rückmeldung neutral statt grün/rot */
+.fragebogen .learnr2-question .learnr2-answers:has(input[type="radio"]) { flex-direction: row; flex-wrap: wrap; gap: 1.75rem; }
+.fragebogen .learnr2-question .learnr2-answer { align-items: center; }
+.fragebogen .learnr2-question .learnr2-answer input { margin-top: 0; }
+.fragebogen .learnr2-feedback { background: #f1f3f5; color: #343a40; border-color: #ced4da; }
+.versuchsprotokoll { display: none; }
+</style>
+<script>
+/* Schreibt jeden Versuch bei Multiple-Choice-Fragen mit, auch die falschen.
+   Das Protokoll liegt als unsichtbare Antwort "versuchsprotokoll" im Browser
+   und landet dadurch automatisch in der Datei, die Studierende herunterladen. */
+(function () {
+  var key = "learnr2-" + window.location.href.split("#")[0] + "#versuchsprotokoll";
+  function lesen() {
+    try { return JSON.parse(JSON.parse(localStorage.getItem(key)).value) || []; } catch (e) { return []; }
+  }
+  function schreiben(liste) {
+    try { localStorage.setItem(key, JSON.stringify({ value: JSON.stringify(liste), submitted: true })); } catch (e) {}
+  }
+  schreiben(lesen());
+  function daten(knoten) {
+    var roh = atob(knoten.getAttribute("data-learnr2-question"));
+    return JSON.parse(new TextDecoder().decode(Uint8Array.from(roh, function (c) { return c.charCodeAt(0); })));
+  }
+  document.addEventListener("click", function (ereignis) {
+    var knopf = ereignis.target.closest && ereignis.target.closest(".learnr2-submit");
+    var frage = knopf && knopf.closest("[data-learnr2-question]");
+    if (!frage || frage.closest(".fragebogen")) return;
+    var gewaehlt = Array.prototype.map.call(frage.querySelectorAll("input:checked"), function (i) {
+      return i.closest("label").textContent;
+    });
+    if (!gewaehlt.length) return;
+    try {
+      var d = daten(frage);
+      var richtige = d.answers.filter(function (a) { return a.correct; }).map(function (a) { return a.text; });
+      var liste = lesen();
+      liste.push({
+        frage: d.id,
+        antwort: gewaehlt,
+        richtig: gewaehlt.length === richtige.length &&
+          gewaehlt.every(function (t) { return richtige.indexOf(t) >= 0; })
+      });
+      schreiben(liste);
+    } catch (e) {}
+  }, true);
+})();
+</script>

@@ -1,0 +1,704 @@
+---
+title: "Fall 1: KI und Lernen"
+subtitle: "Selbststudium Quantitative Forschung"
+author: "Peter Raidl"
+lang: de
+engine: knitr
+toc: true
+bibliography: references.bib
+link-citations: true
+# Quellen, die nur im Antwort-Feedback vorkommen (dort werden @Schlüssel nicht aufgelöst):
+nocite: |
+  @gigerenzer2011
+format:
+  html:
+    # Entfernt alle Kommentare aus der fertigen Seite, damit Studierende sie nicht im Quelltext finden:
+    strip-comments: true
+    # Formel ohne externes Skript anzeigen:
+    html-math-method: mathml
+    # Aussehen der Fragen und Mitschreiben der Versuche:
+    include-in-header: learnr2-extras.html
+---
+
+*Anmerkung: Idee und Text stammen vom Autor. Für sprachliche Verbesserungen wurden teilweise Grammarly und Claude eingesetzt. Die Implementierung in R und die Übertragung auf die Webseite geschah fast vollständig mittels Claude (Opus 5.6)*
+
+```{r}
+#| label: optionen
+#| echo: false
+#| warning: false
+library(learnr2)
+
+# Deutsche Beschriftungen: learnr2 bringt nur Englisch und Französisch mit.
+tutorial_options(
+  language = list(
+    continue            = "Weiter",
+    continue_to         = "Weiter: {title}",
+    continue_note_one   = "Beantworte zuerst die Frage oben.",
+    continue_note_other = "Beantworte zuerst die {n} Fragen oben.",
+    submit_answer       = "Antwort abgeben",
+    try_again           = "Nochmal versuchen",
+    correct             = "Richtig.",
+    incorrect           = "Noch nicht.",
+    select_answer       = "Bitte wähle eine Antwort.",
+    model_answer        = "Zum Vergleich:",
+    submit              = "Speichern",
+    edit                = "Ändern",
+    edit_answer         = "Ändern",
+    editing_note        = "Du bearbeitest gerade. Speichere, um die Änderung zu übernehmen.",
+    field_required      = "Dieses Feld ist erforderlich.",
+    info_ok             = "Gespeichert.",
+    info_fix            = "Bitte ergänze das markierte Feld.",
+    download_answers    = "Meine Antworten herunterladen",
+    download_blocked    = "Bitte speichere zuerst oben deinen Username.",
+    download_unanswered_one   = "Eine Frage hast du noch nicht beantwortet ({list}).",
+    download_unanswered_other = "{n} Fragen hast du noch nicht beantwortet ({list}).",
+    download_unreached_one    = "Eine weitere Frage liegt in einem Abschnitt, den du noch nicht erreicht hast.",
+    download_unreached_other  = "{n} weitere Fragen liegen in Abschnitten, die du noch nicht erreicht hast.",
+    download_anyway_question  = "Trotzdem herunterladen?",
+    download_anyway     = "Trotzdem herunterladen",
+    start_over          = "Neu beginnen",
+    start_over_confirm  = "Wirklich neu beginnen? Alle gespeicherten Antworten dieser Lektion werden auf diesem Gerät gelöscht.",
+    cancel              = "Abbrechen",
+    download_answers_short = "Antworten herunterladen",
+    load_answers        = "Antworten laden",
+    load_answers_drop_hint = "Oder ziehe eine heruntergeladene Antwortdatei auf die Seite.",
+    load_answers_confirm   = "Die {n} Antworten aus {file} laden? Alles, was auf diesem Gerät für diese Lektion gespeichert ist, wird ersetzt.",
+    load_answers_invalid   = "{file} ist keine passende Antwortdatei.",
+    storage_blocked     = "Dein Browser blockiert das Speichern auf dieser Seite. Deine Antworten gehen verloren, wenn du sie verlässt.",
+    widget_broken       = "Dieser Teil konnte nicht angezeigt werden. Lade die Seite neu.",
+    noscript_question   = "Für diese Frage muss JavaScript aktiviert sein.",
+    noscript_info       = "Für dieses Formular muss JavaScript aktiviert sein.",
+    noscript_download   = "Für den Download muss JavaScript aktiviert sein."
+  )
+)
+```
+
+```{r}
+#| label: skala
+#| include: false
+# Einschätzung von 1 bis 5 ohne richtig oder falsch. learnr2 verlangt technisch eine
+# richtige Antwort, die Rückmeldung ist deshalb für alle Stufen gleich.
+skala <- function(text, id) {
+  question(
+    text,
+    answer("1", correct = TRUE), answer("2"), answer("3"), answer("4"), answer("5"),
+    id = id, correct = "Danke!", incorrect = "Danke!", submit_button = "Abgeben"
+  )
+}
+```
+
+Diese Lektion dient dem Selbststudium. Sie bildet nicht das gesamte Wissen aus der LV ab. Bitte verwende auch alle anderen Unterlagen und prüfe auf Vollständigkeit.
+
+Die Lektion wird nicht bewertet. Arbeite sie gerne mehrmals mit etwas zeitlichem Abstand durch. Nur Lesen reicht nicht. Nutze die Zeit effektiv und versuche die Fragen ernsthaft zu beantworten. Viel Spaß!
+
+Deine Antworten und Versuche, auch die falschen, werden nur in deinem Browser gespeichert. Am Ende kannst du sie als Datei herunterladen. Mit „Neu beginnen“ löschst du alles und startest einen neuen Durchgang.
+
+**Nach diesem Beispiel kannst du Hypothesen aufstellen und Korrelationen in JASP durchführen und richtig interpretieren.**
+
+## Dein Username
+
+Wähle einen Username, unter dem deine Antworten gespeichert werden. Nimm bitte nicht deinen echten Namen.
+
+```{r}
+#| label: username
+#| echo: false
+student_info(fields = c(name = "Username:"), required = "name")
+```
+
+::: {.versuchsprotokoll}
+```{r}
+#| label: versuchsprotokoll
+#| echo: false
+# Unsichtbar: nimmt die Liste aller Versuche auf (siehe learnr2-extras.html).
+question("Versuchsprotokoll", type = "reflection")
+```
+:::
+
+## Zur Forschungsfrage
+
+Wir befinden uns im November 2022. OpenAI präsentiert ein erstes transformerbasiertes Large Language Model für die breite Öffentlichkeit. *ChatGPT* erreicht in nur 5 Tagen 1.000.000 registrierte Nutzer\*innen [@wikipedia_chatgpt].
+
+Bisher hatte die Bevölkerung noch nie Zugang zu etwas Ähnlichem. Aber schon seit Jahrzehnten machen sich Forscher\*innen und Künstler\*innen Gedanken darüber, wie das unser Wissen und unsere Kompetenzen verändert. Was müssen wir überhaupt in Zukunft lernen? Wie können wir lernen? Kann uns KI dabei unterstützen oder hindert sie uns daran?
+
+## Hypothese aus dem Nichts?
+
+Wir betreten zu diesem Zeitpunkt Neuland. Es gibt keine relevanten empirischen Forschungsdaten oder Studien zu LLMs dieser Art. Trotzdem haben Forscher\*innen schon erste Ideen, wie sich KI auf Lernen auswirken wird.
+
+```{r}
+#| label: hypothese-aus-dem-nichts-1
+#| echo: false
+question(
+  "Kannst du in dieser Situation schon eine wissenschaftliche Hypothese aufstellen?",
+  answer(
+    "Nein, ohne Daten ist es unmöglich, eine Hypothese zu formulieren.",
+    message = "Es braucht erste Daten und Beobachtungen, um Überlegungen und Theorien aufzustellen. Aber diese existieren. Nur eben nicht direkt im Zusammenhang mit KI."
+  ),
+  answer(
+    "Du kannst aus dem Bauch eine Hypothese aufstellen.",
+    message = "Das machen viele Forscher*innen und wir alle. Die Frage ist, wie dieses Bauchgefühl entsteht. Gerd Gigerenzer argumentiert, dass Intuition nicht-explizites, erlerntes Wissen unter unzureichender Information ist (Gigerenzer & Gaissmaier, 2011). Wenn es durch verlässliches Feedback gestützt ist, kann es genauso gut oder besser sein als explizites Wissen.\n\nIn der quantitativen Forschung brauchen wir aber wiederholbares, explizites und objektives Wissen. Wir müssen es also in eine nachvollziehbare Form bringen: eine Theorie."
+  ),
+  answer(
+    "Dafür brauchst du eine wissenschaftliche Theorie.",
+    correct = TRUE,
+    message = "Diese kann aus der Lernforschung entspringen, auch wenn es keine spezifischen Daten zu modernen LLMs gibt."
+  ),
+  answer(
+    "Du kannst einfach mal Daten aufzeichnen und schauen, was rauskommt. Eine Hypothese kann man im Anschluss aufstellen.",
+    message = "Diese Herangehensweise nennt man häufig einen explorativen Ansatz. Wenn es keine guten Theorien zur gegebenen Situation gibt, ist es manchmal der einzige Weg. Aber er hat einen Nachteil: Wenn man Daten lange genug analysiert, findet man immer irgendwas. Leider lassen sich diese Ergebnisse oft nicht reproduzieren. Wenn es möglich ist, sollten wir immer eine klare Hypothese haben."
+  ),
+  allow_retry = TRUE
+)
+```
+
+## Theorie zu Hypothese
+
+Die Lernforschung hat bereits früh hervorgebracht, dass es neben Motivation und genügend Vorwissen ein subjektiv oft unangenehm hohes Level an Schwierigkeit braucht, um effektiv lernen zu können [@lodge2018]. Außerdem fällt es Menschen schwer einzuschätzen, ob sie lernen oder lediglich verstehen was sie aufnehmen oder im Moment wiederholen können. Ein Grund dafür ist, dass aktuelle Performance und längerfristiges Lernen nicht unbedingt gemeinsam verlaufen. Studierende präferieren daher häufig klar nachvollziehbare Vorträge, obwohl sie durch aktive Aufgaben, eigenständiges Denken und schnelles Feedback meist bessere Lernerfolge erzielen [@carpenter2022; @deslauriers2019].
+
+Hier ein unterhaltsamer [TED Talk dazu vom *Veritasium*-Gründer Derek Muller](https://www.youtube.com/watch?v=RQaW2bFieo8).
+
+## Lernherausforderungen und KI
+
+Aus diesem Wissen können Forschungsfragen und daraus Hypothesen in Bezug auf KI und Lernerfolg generiert werden.
+
+KI kann eloquent und überzeugend erklären und die komplexesten Vorgänge einfach herunterbrechen.
+
+```{r}
+#| label: lernherausforderungen-und-ki-1
+#| echo: false
+question(
+  "Welche Hypothesen könntest du verfolgen? Wähle alle passenden Antworten.",
+  answer(
+    "Personen, die sich komplexe Zusammenhänge von einer KI erklären lassen, haben bessere Testergebnisse als Personen, die ohne KI lernen.",
+    message = "Bessere Testergebnisse: Das entspricht genau dem Gegenteil der gerade dargebrachten Argumentation. Die Aussage könnte natürlich trotzdem stimmen. Aber sie kann mittels unserer bisher betrachteten Literatur nicht als theoriegeleitete Hypothese definiert werden.\n\n"
+  ),
+  answer(
+    "Personen, die sich komplexe Zusammenhänge von KI erklären lassen, schneiden bei nachfolgenden Tests schlechter ab als Personen, die ohne KI lernen.",
+    correct = TRUE,
+    message = "Schlechtere Testergebnisse: eine passende Hypothese aus der Argumentation.\n\n"
+  ),
+  answer(
+    "Es gibt einen Zusammenhang zwischen der Zeit, die eine Person mithilfe von KI lernt, und dem Lernerfolg.",
+    correct = TRUE,
+    message = "Zusammenhang mit der Lernzeit: auch das ist eine sinnvolle Hypothese."
+  ),
+  type = "multiple",
+  correct = "Beide Hypothesen passen.\n\n",
+  incorrect = "Noch nicht vollständig richtig. Zwei Hypothesen passen.\n\n",
+  allow_retry = TRUE
+)
+```
+
+## Unterschiedliche Hypothesen
+
+Wir haben nur einen kurzen Blick in die Literatur des Lernens gewagt und es kann gut sein, dass bei längerer Auseinandersetzung noch andere, möglicherweise konträre Hypothesen folgen würden. Für unseren Standpunkt haben wir jedoch bereits zwei sinnvolle Hypothesen identifiziert:
+
+**H1) Es gibt einen Zusammenhang zwischen der Zeit, die eine Person mithilfe von KI lernt, und dem Lernerfolg.**
+
+**H2) Personen, die sich komplexe Zusammenhänge von KI erklären lassen, schneiden bei nachfolgenden Tests schlechter ab als Personen, die ohne KI lernen.**
+
+```{r}
+#| label: unterschiedliche-hypothesen-1
+#| echo: false
+question(
+  "Wir haben zwei unterschiedliche Hypothesenarten vorliegen. Wie unterscheiden sie sich?",
+  type = "reflection",
+  answer(
+    "H1 ist eine Zusammenhangshypothese. Eine Variable (Lernzeit mit KI) erklärt einen Teil der Variation der anderen Variable (Lernerfolg).\n\nH2 wurde als Unterschiedshypothese formuliert. Es werden hier zwei distinkte Personengruppen untersucht.\n\nVielleicht ist dir noch etwas aufgefallen: H2 gibt eine Richtung vor, H1 nicht. Darauf kommen wir später zurück.",
+    correct = TRUE
+  )
+)
+```
+
+## Hypothesen und Design
+
+Die **Zusammenhangshypothese** (H1) und die **Unterschiedshypothese** (H2) können mittels verschiedener Studiendesigns untersucht werden.
+
+```{r}
+#| label: hypothesen-und-design-1
+#| echo: false
+question(
+  "Wie könntest du eine Studie aufbauen, um die Hypothesen zu prüfen? Beschreibe für jede Hypothese ein Design.",
+  type = "reflection"
+)
+```
+
+## Erläuterung Hypothese und Design
+
+Vergleiche deinen Entwurf mit den folgenden Vorschlägen. Beide Hypothesen können durch unterschiedliche Studiendesigns geprüft werden. Aus praktischer Sicht bieten sich jedenfalls zwei einfache Designs an:
+
+**H1) Es gibt einen Zusammenhang zwischen der Zeit, die eine Person mithilfe von KI lernt, und dem Lernerfolg.**
+
+Egal welches Design wir genau wählen, wir müssen für jede Person das Ausmaß an KI-Verwendung sowie ihren Lernerfolg festhalten. Beides könnte ein kontinuierlicher Wertebereich sein.
+
+Diese Zusammenhangshypothese kann z. B. gut mittels einer Beobachtungsstudie getestet werden. Wir verfolgen eine Gruppe Studierender über einen längeren Zeitraum und messen, wie viel sie KI nutzen. Dies setzen wir in Zusammenhang mit ihrer Lernleistung.
+
+**H2) Personen, die sich komplexe Zusammenhänge von KI erklären lassen, schneiden bei nachfolgenden Tests schlechter ab als Personen, die ohne KI lernen.**
+
+Hier geht es um zwei Gruppen von Personen: jene, die KI nicht nutzen, und jene, die sie nutzen. In der freien Wildbahn könnte man annehmen, dass es diese zwei distinkten Gruppen nicht gibt. Fast alle Studierenden nutzen wohl KI, manche mehr, manche weniger. Daher ist es vermutlich schwierig, eine Beobachtungsstudie durchzuführen. Ein Experiment bietet sich jedoch an. Bei einem Experiment entscheiden die Forscher\*innen (oder der Zufall) über die unabhängige Variable (KI-Nutzung).
+
+Wir teilen Teilnehmer\*innen in eine KI-Gruppe und eine Kontrollgruppe ein und lassen beide jeweils ein Thema mit oder ohne KI lernen. Nach einer Lernphase überprüft man ihre Leistung in einem Test.
+
+<!--# Anmerkungen für später: Häufig würde man vor und nach der Lernphase einen Test durchführen, um Verbesserungen festzustellen. -->
+
+<!--# Da für Hypothese H2 jede Person nur eine Situation (mit oder ohne KI) durchläuft, wird dies als **Parallelgruppen-design** bezeichnet. Im Unterschied dazu durchläuft jede Person bei einem **Crossover-design** beide Situationen in Serie. -->
+
+## Studie 1 – Beobachtungsstudie
+
+Wir entscheiden uns dazu, H1 zu prüfen, indem wir eine Beobachtungsstudie durchführen. Wir rekrutieren 200 Studierende und fragen sie täglich via Smartphone, wie viele Minuten sie heute zum Lernen auf KI zurückgegriffen haben. Am Ende der Studienzeit bewerten wir ihren Lernerfolg anhand erreichter Punkte in einer großen Prüfung.
+
+Lade dir den Datensatz zu unserer fiktiven Studie herunter:
+[*ki_lernen_studie1.xlsx*](daten/ki_lernen_studie1.xlsx){download="ki_lernen_studie1.xlsx"}
+
+
+Die Daten bestehen aus einer Identifikationsnummer `id`, dem Geschlecht jeder Person (`sex`; f = female, m = male), den mittleren Minuten, die jede Person täglich KI zum Lernen nutzt (`ki_min`) und den Punkten, die sie im Abschlusstest erreicht hat (`points`). Das Geschlecht verwenden wir in dieser Lektion nicht.
+
+::: {.callout-note title="Aufgabe in JASP" icon=false}
+Öffne die Datei in JASP. Erstelle unter *Analyse > Deskriptive Statistiken > Deskritpive Statistiken* ein Histogramm für die Variablen `points` und `ki_min` für das gesamte Sample. Bestimme außerdem ein sinnvolles Maß der zentralen Tendenz und Streuung.
+:::
+
+```{r}
+#| label: studie-1-beobachtungsstudie-1
+#| echo: false
+question(
+  "Wie lauten deine Werte für points und ki_min? Welche Maße hast du gewählt und warum?",
+  type = "reflection"
+)
+```
+
+## Studie 1 – Deskriptive Statistik
+
+Die Histogramme zeigen annähernd normalverteilte Werte für ki_min und points. Wir nehmen außerdem an, dass beide Variablen ein metrisches Skalenniveau (Rationalskala) besitzen. Aus diesem Grund sind der arithmetische Mittelwert und die dazugehörige Standardabweichung passende Zusammenfassungen der Daten. Die Proband\*innen erreichen 85,1 ± 0,6 Punkte und verwenden KI für 17,8 ± 5,6 Minuten pro Tag.
+
+::: {layout-ncol=2}
+![Verteilung von ki_min](images/histogramm-ki-min.png){fig-alt="Histogramm von ki_min, Werte von 0 bis 30 Minuten, die meisten zwischen 15 und 25."}
+
+![Verteilung von points](images/histogramm-points.png){fig-alt="Histogramm von points, Werte von 83,5 bis 87 Punkten, die meisten zwischen 84,5 und 85,5."}
+:::
+
+|                           | ki_min | points |
+|:--------------------------|-------:|-------:|
+| Gültig                    |    200 |    200 |
+| Fehlend                   |      0 |      0 |
+| Mittelwert (arithmetisch) |  17.77 |  85.07 |
+| Standardabweichung        |  5.586 | 0.6135 |
+| Minimum                   |  4.280 |  83.58 |
+| Maximum                   |  29.71 |  86.92 |
+
+: Deskriptive Statistik {tbl-colwidths="[50,25,25]"}
+
+## Zusammenhang testen
+
+Bisher haben wir nur beschreibende Statistik durchgeführt. Die gelieferten Werte beziehen sich auf die 200 Personen, die wir geprüft haben. Im nächsten Schritt wenden wir **Inferenzstatistik** an.
+
+```{r}
+#| label: zusammenhang-testen-1
+#| echo: false
+question(
+  "Was bedeutet das?",
+  answer(
+    "Mit Inferenzstatistik prüfen wir, ob sich Eigenschaften der Stichprobe auch auf die Grundgesamtheit übertragen lassen.",
+    correct = TRUE,
+    message = "Wir wollen eine spezielle Eigenschaft prüfen, jene, die wir mit der Hypothese definiert haben. Dies tun wir mithilfe von Wahrscheinlichkeitsrechnungen."
+  ),
+  answer(
+    "Mit Inferenzstatistik überprüft man, wie eine Eigenschaft (ki_min) des Samples mit einer anderen Eigenschaft des Samples (points) gemeinsam interagiert.",
+    message = "Das Wort klingt zwar ähnlich wie inTERferenz, hat aber einen anderen Wortstamm (infer → auf etwas schließen/ableiten; interfer → ineinandergreifen).\n\nDas Sample ist in diesem Fall außerdem nur unsere Brücke zur Realität. Wir wollen etwas über die Population wissen."
+  ),
+  answer(
+    "Mit Inferenzstatistik beweisen wir, dass unsere Hypothese stimmt.",
+    message = "Beweisen können wir eine Hypothese damit nicht. Wir schließen von einer Stichprobe auf die Grundgesamtheit, und dabei bleibt immer eine Unsicherheit."
+  ),
+  allow_retry = TRUE
+)
+```
+
+## H1 zu H0 prüfen
+
+Mithilfe der Inferenzstatistik wollen wir prüfen, ob wir die Eigenschaften der Stichprobe auf die Population übertragen können. Da es sich dabei um eine Wahrscheinlichkeitsrechnung handelt, können wir davon ausgehen, dass jede Inferenzrechnung eine Wahrscheinlichkeit hat, falsch zu sein. Zwei Fehler sind möglich: Wir verwerfen die Nullhypothese, obwohl sie stimmt (*false positive*, Alpha-Fehler), oder wir verwerfen sie nicht, obwohl sie falsch ist (*false negative*, Beta-Fehler). Was die Nullhypothese ist, sehen wir uns gleich an.
+
+Bei der **frequentistischen Hypothesenprüfung** legen wir eine Hypothese und ihre Nullhypothese fest. Dann prüfen wir, ob die Daten, die uns vorliegen, unter der Annahme der **Nullhypothese** unwahrscheinlicher sind als ein vorher festgelegtes Fehlerniveau. Dies ist allgemein unter **Null Hypothesis Significance Testing (NHST)** bekannt.
+
+Die Definition ist zugegebenermaßen verwirrend und führt auch bei geübten Forscher\*innen zu einigen Fehlinterpretationen. Gehen wir es also nochmal schrittweise durch:
+
+Die **Alternativhypothese** haben wir bereits festgelegt. Sie entspricht jener theoriegeleiteten Annahme, die wir weiter oben getroffen haben. Typischerweise wird sie als Unterschied oder Zusammenhang definiert. Die Nullhypothese (H0) entspricht dem Gegenteil. Die einfachste H0 ist dabei die ***Nil Null*** – also die Annahme, dass es keinen Effekt gibt oder der Zusammenhang null ist.
+
+Die Wahrscheinlichkeit, unter Annahme der H0 solche oder noch extremere Daten zu erhalten, nennen wir p-Wert (*p-value*):
+
+$$p = P(\text{Daten oder extremer} \mid H_0)$$
+
+Wenn dieser p-Wert kleiner ist als unser vorab festgelegtes Fehlerniveau α, können wir die H0 verwerfen. Wir gehen damit bis auf Weiteres davon aus, dass die Alternativhypothese stimmt.
+
+
+```{r}
+#| label: h1-zu-h0-pruefen-1
+#| echo: false
+question(
+  "Im Folgenden findest du Umformulierungen dieser Beschreibung anhand unseres Beispiels. Welche der Beschreibungen passt am besten?",
+  answer(
+    "H1: Es gibt einen Zusammenhang zwischen der Lernzeit mit KI und dem Lernerfolg.\nH0: Es gibt keinen Zusammenhang zwischen der Lernzeit mit KI und dem Lernerfolg.\n - Wir prüfen, ob die Daten, die wir mithilfe unserer Stichprobe generiert haben, unwahrscheinlich sind, wenn es keinen Zusammenhang zwischen KI-Nutzung und Lernerfolg gibt.",
+    correct = TRUE,
+    message = "Stell dir vor, du testest, ob eine Münze „gezinkt“ ist, ob sie also häufiger als erwartet auf Kopf landet. Bei einer fairen Münze gehen wir von einer Wahrscheinlichkeit von 50:50 aus. Wenn du die Münze zweimal wirfst und sie auf Kopf landet, würdest du noch nicht annehmen, dass dies unwahrscheinlich ist. Machst du das Ganze aber 1000-mal und sie landet in 700 Fällen auf Kopf, wäre das ein überraschendes Ergebnis. Du würdest in diesem Fall wahrscheinlich die Hypothese verwerfen, dass es keinen Unterschied zwischen den Seiten gibt. Dies haben wir so ähnlich in unserer Annahme gemacht."
+  ),
+  answer(
+    "H1: Es gibt einen Zusammenhang zwischen der Lernzeit mit KI und dem Lernerfolg.\nH0: Es gibt keinen Zusammenhang zwischen der Lernzeit mit KI und dem Lernerfolg.\n - Wir prüfen anhand der Stichprobe, ob die H0 unwahrscheinlich ist.",
+    message = "Das ist leider genau die falsche Interpretation der Hypothesenprüfung. Wir können KEINE Aussage über die Wahrscheinlichkeit der Hypothese machen, nur über die Wahrscheinlichkeit solcher oder noch extremerer Daten, wenn die H0 stimmt. Das ist wichtig, weil wir sonst den p-Wert missverstehen."
+  ),
+  answer(
+    "H1: Es gibt einen Zusammenhang zwischen der Lernzeit mit KI und dem Lernerfolg.\nH0: Je mehr Zeit eine Person mit KI lernt, desto besser lernt sie.\n - Wir prüfen, ob die Daten, die wir mithilfe unserer Stichprobe generiert haben, unwahrscheinlich sind, wenn der Zusammenhang positiv ist.",
+    message = "Es gibt theoretisch unendlich viele mögliche Zusammenhänge zwischen KI-Nutzung und Lernerfolg. Die H0 ist hier nicht irgendeiner davon, sondern KEIN Zusammenhang. Nur gegen diese eine Annahme testen wir."
+  ),
+  allow_retry = TRUE
+)
+```
+
+## Alpha
+
+Wir testen also die Auftrittswahrscheinlichkeit der Daten unter der Annahme der Nullhypothese. In unserem Fall bedeutet das: Wenn es keinen Zusammenhang zwischen der Nutzung von KI und dem Lernerfolg gibt, wäre es unwahrscheinlich, in der Studie einen starken Zusammenhang zu finden.
+
+Hier siehst du ein paar beispielhafte Zusammenhänge. Überlege dir, welche davon du unter der Annahme der H0 für unwahrscheinlich hältst und welche Bedingungen du allgemein dafür aufstellen würdest.
+
+
+::: {layout-ncol=3}
+![A](images/beispiel-a.png){fig-alt="Streudiagramm A: 9 Punkte, breit gestreut, leicht fallende Linie."}
+
+![B](images/beispiel-b.png){fig-alt="Streudiagramm B: sehr viele Punkte, breit gestreut, fast waagrechte Linie."}
+
+![C](images/beispiel-c.png){fig-alt="Streudiagramm C: 6 Punkte, steigende Linie."}
+
+![D](images/beispiel-d.png){fig-alt="Streudiagramm D: 5 Punkte, eng um eine fallende Linie."}
+
+![E](images/beispiel-e.png){fig-alt="Streudiagramm E: rund 20 Punkte, eng um eine fallende Linie."}
+
+![F](images/beispiel-f.png){fig-alt="Streudiagramm F: rund 50 Punkte, eng um eine fallende Linie."}
+:::
+
+```{r}
+#| label: alpha-1
+#| echo: false
+question(
+  "Welche Aussage trifft am besten zu?",
+  answer(
+    "Je größer die Anzahl der Datenpunkte, desto unwahrscheinlicher sind die Daten unter der H0. Die Steigung der Regressionslinie hat damit nichts zu tun.",
+    message = "Ein Teil stimmt. Die Samplesize ist ein sehr wichtiger Faktor. Wenn die Regressionslinie jedoch annähernd horizontal ist und die Streuung um die Linie groß ist, spricht das nicht für das Verwerfen der H0."
+  ),
+  answer(
+    "Je größer die Anzahl der Datenpunkte, desto unwahrscheinlicher sind die Daten unter der H0. Je deutlicher die Regressionslinie im Verhältnis zur Streuung der Punkte ansteigt oder abfällt, desto stärker ist der Zusammenhang. Auch das spricht mehr für das Verwerfen der H0.",
+    correct = TRUE,
+    message = "N und die Effektgröße sind zwei wichtige Variablen zum Verwerfen der H0. Der zusätzliche Faktor, den du in dieser Übung wahrscheinlich nur unbewusst mit einbezogen hast, ist, wie sicher du dir sein möchtest."
+  ),
+  answer(
+    "Je steiler die Regressionslinie und je enger die Punkte um diese Linie, desto mehr variiert eine Variable mit der anderen. Das ist das eindeutige Indiz für Signifikanz.",
+    message = "Die Steigung der Linie ist ein Faktor, aber nicht der einzige. Es kommt darauf an, wie groß die Steigung im Verhältnis zur Streuung der Punkte ist und wie viele Punkte eingeschlossen sind."
+  ),
+  allow_retry = TRUE
+)
+```
+
+## Signifikanzniveau
+
+Je mehr Daten wir sammeln und je stärker ein Zusammenhang ist, desto überraschender wäre das unter der Annahme der H0.
+
+Der dritte Faktor zur Verwerfung der H0 ist die Unsicherheit, die du bereit bist einzugehen. Du kannst „risikoreicher“ die H0 verwerfen, wenn die Daten ungewöhnlich unter der H0 aussehen, oder auf Nummer sicher gehen und die H0 erst verwerfen, wenn die Daten sehr überraschend unter der H0 wären. Dieses „Risikoverhalten“ entspricht dem **Signifikanzniveau** α. Es gibt an, wie oft du einen Alpha-Fehler in Kauf nimmst, wenn die H0 stimmt. Dieses Niveau wird **a priori** (im Vorhinein) festgelegt, typischerweise mit α = 5%. Das bedeutet, dass jeder p-Wert, der kleiner als dieses α ist, zu einer Verwerfung der H0 führt.
+
+<!--# Diese 5% sind eine Konvention. Sie sollten eigentlich nicht stur übernommen, sondern begründet werden (Lakens et al., 2018). Für diese Übung halten wir trotzdem an der Konvention fest und klären später, was es damit auf sich hat. -->
+
+<!--# (Fischer vs Neyman Pearson interpretation p-value?) -->
+
+<!--# Zusatzinformation Arten der Inferenzstatistik
+
+**Zusatzinformation**: Neben der frequentistischen Inferenzstatistik wird häufig auch bayesianische Inferenzstatistik angewendet. Sie dreht die Herangehensweise um. Anstelle einer Wahrscheinlichkeit der Daten unter Annahme der H0 fragt die bayesianische Statistik nach der Wahrscheinlichkeit der Hypothese unter den gegebenen Daten. In der Sportwissenschaft hat sich außerdem noch die Magnitude-based Statistics (MBS; Batterham & Hopkins, 2006) verbreitet, erntete aber in den letzten 15 Jahren verstärkt Kritik und kann nicht empfohlen werden. Weniger häufig findet man die Anwendung von Likelihood-Statistik. Aktuell am häufigsten wird jedenfalls die frequentistische Statistik verwendet. Das ist der Grund dafür, dass wir uns in der Lehrveranstaltung besonders dieser Methode widmen. -->
+
+## Voraussetzungen Korrelation
+
+Eine Methode, um den Zusammenhang in unserer Studie zu prüfen, ist die Bestimmung der Korrelation anhand eines einfachen linearen Modells. Wir wissen aber bereits, dass jedes statistische Modell Voraussetzungen hat, um robuste und gültige Ergebnisse zu liefern.
+
+```{r}
+#| label: voraussetzungen-korrelation-1
+#| echo: false
+question(
+  "Welche Voraussetzungen sollte unsere Grundgesamtheit erfüllen und wie können wir sie anhand der Daten unseres Samples prüfen?",
+  type = "reflection"
+)
+```
+
+## Voraussetzungen im Detail
+
+Vergleiche deine Liste mit den folgenden Punkten.
+
+**Linearer Zusammenhang:** Wenn wir einen nichtlinearen Zusammenhang erwarten, ist das Prüfen eines linearen Zusammenhangs natürlich unsinnig.
+
+![Lineares Modell für einen Datensatz, der einer quadratischen Funktion folgt](images/quadratischer-zusammenhang.png){width=60% fig-alt="Streudiagramm mit gekrümmter Punktwolke. Die gerade Regressionslinie passt an beiden Enden nicht zu den Punkten."}
+
+**Unabhängigkeit der Residuen:** Von jeder Person sollte nur ein Wertepaar vorliegen und die Personen sollten im besten Fall nicht voneinander beeinflusst werden. Diese Voraussetzung prüfen wir nicht mathematisch (was möglich wäre; z. B. Durbin-Watson-Test), sondern anhand dessen, was wir über die Studierenden wissen. Kannst du dir vorstellen, welche Bedingungen in der realen Welt diese Voraussetzung beeinflussen könnten? Ein Beispiel: Einige der 200 Studierenden lernen gemeinsam in einer Gruppe und nutzen KI ähnlich. Ihre Werte sind dann nicht mehr unabhängig.
+<!--# -> Abzweigung, Abhängigkeit und Nesting. -->
+
+**Metrische Skalenniveaus:** Die Outcome-Variable muss metrisch/kontinuierlich sein. Ist sie ordinal, passt die Pearson-Korrelation nicht. Dann bieten sich Rangkorrelationen an (Spearman, Kendall). Die unabhängige Variable kann theoretisch sogar dichotom sein. Sinnvoll ist eine klassische Korrelation jedoch nur, wenn auch die unabhängige Variable metrisch ist. Dies ist in unserem Fall erfüllt.
+
+**Normalverteilung der Residuen:** Mittels Q-Q-Plots können wir die Normalverteilung der Fehler prüfen. Die Punkte sollten hier einigermaßen auf einer Linie liegen.
+
+![Q-Q-Plot der standardisierten Residuen](images/qq-plot.png){width=50% fig-alt="Q-Q-Plot, die Punkte liegen nahe an der Diagonale."}
+
+**Homogenität der Residuen = Homoskedastizität:** Der Fehler nimmt über den Wertebereich nicht ab oder zu. In einem Residualplot sehen wir einen gleichmäßig breiten „Tunnel“.
+
+![Residualplot](images/residualplot.png){width=65% fig-alt="Residuen gegen vorhergesagte Werte, gleichmäßig um null gestreut."}
+
+**Starke Ausreißer oder Extremwerte:** Ein paar Datenpunkte könnten weit außerhalb des restlichen Samples liegen. Aufgrund der Berechnung der Varianzen gehen solche Werte in übliche statistische Methoden stärker ein. Prüfe zuerst, ob ein Mess- oder Eingabefehler vorliegt. Lässt sich ein Wert nicht als Fehler begründen, bleibt er im Datensatz. Berichte dann das Ergebnis mit und ohne diesen Wert.
+
+Bei großen Stichproben sind nicht normalverteilte Residuen meist unproblematisch. Für die anderen Voraussetzungen gilt das nicht: Abhängige Daten, ein nichtlinearer Zusammenhang oder ungleiche Streuung verschwinden nicht, nur weil du mehr Personen misst.
+
+## Durchführung Korrelation
+
+Unabhängigkeit und Skalenniveau beurteilen wir anhand des Studiendesigns. Linearität, Ausreißer, Normalverteilung und Homoskedastizität der Residuen prüfen wir anhand der Daten. Beginne immer mit dem Streudiagramm. Klar sollte aber sein, dass sich die Wahrscheinlichkeit günstiger Verhältnisse durch gut gesampelte Stichproben und richtig gemessene Variablen deutlich verbessern lässt.
+
+JASP bietet leider nicht alle Voraussetzungstests unter dem Reiter Korrelation. Wir wissen aber, dass sie auf einem simplen linearen Modell aufbaut (*Regression > Lineare Regression*). Hier findest du Prüfmöglichkeiten.
+
+![Lineare Regression in JASP: Variablen zuweisen](images/jasp-regression-variablen.png){width=75% fig-alt="JASP-Eingabefenster Lineare Regression mit points als abhängiger Variable und ki_min als Kovariate."}
+
+![Lineare Regression in JASP: Diagramme auswählen](images/jasp-regression-diagramme.png){width=75% fig-alt="JASP-Abschnitt Diagramme, angehakt sind Residuen vs. vorhergesagt und Q-Q-Diagramm standardisierter Residuen."}
+
+Die multivariate Normalverteilung wird in JASP als zusätzlicher Voraussetzungs-Check innerhalb des Baukastens der klassischen Korrelation angezeigt.
+
+```{r}
+#| label: durchfuehrung-korrelation-1
+#| echo: false
+question(
+  "Prüfe die Voraussetzungen in JASP. Welche ist in unseren Daten am ehesten verletzt? Woran erkennst du das?",
+  type = "reflection",
+  answer(
+    "Keine Voraussetzung ist deutlich verletzt. Das Streudiagramm zeigt keine Krümmung und keine extremen Ausreißer. Im Q-Q-Plot liegen die Punkte nahe an der Linie und im Residualplot streuen sie überall ähnlich breit.\n\nDie Unabhängigkeit kannst du an den Diagrammen nicht ablesen. Dafür müssten wir wissen, ob einige der Studierenden gemeinsam lernen.",
+    correct = TRUE
+  )
+)
+```
+
+::: {.callout-note title="Aufgabe in JASP" icon=false}
+Wähle in JASP die klassische Korrelation aus, bestimme den Pearson-Korrelationskoeffizienten (r) samt 95%-Konfidenzintervall.
+:::
+
+```{r}
+#| label: durchfuehrung-korrelation-2
+#| echo: false
+question(
+  "Notiere r, das 95%-Konfidenzintervall und den p-Wert. Vergleiche sie danach auf der nächsten Seite.",
+  type = "reflection"
+)
+```
+
+## Ergebnisse Korrelation
+
+
+|        |     |        | Pearsons r | p            | Untergrenze 95%-KI | Obergrenze 95%-KI |
+|:-------|:---:|:-------|-----------:|-------------:|-------------------:|------------------:|
+| ki_min |  -  | points |    -0.3810 | 2.601×10^-8^ |            -0.4937 |           -0.2558 |
+
+: Pearsons Korrelationen (n = 200, zweiseitig)
+
+![Streudiagramm mit Regressionslinie und Verteilungen](images/streudiagramm.png){width=80% fig-alt="Streudiagramm von ki_min und points mit fallender Regressionslinie, r = -0,381."}
+
+```{r}
+#| label: ergebnisse-korrelation-1
+#| echo: false
+question(
+  "Was bedeuten die Ergebnisse?",
+  type = "reflection",
+  answer(
+    "Der Korrelationskoeffizient beträgt r = -0,38 (95% CI [-0,49; -0,26]). Wie wir auch im Streudiagramm sehen, korreliert ki_min negativ mit points.\n\nDer p-Wert liegt bei p = 2,601×10⁻⁸. Dies wird typischerweise mit p < 0,001 angeschrieben und ist damit kleiner als unser α-Niveau von 5%.\n\nWir schließen daraus, dass der Zusammenhang, den wir gefunden haben (r = -0,38; 95% CI [-0,49; -0,26], p < 0,001), unwahrscheinlich wäre, wenn es „in der Realität“ (in der Population) keinen Zusammenhang gäbe. Wir verwerfen dementsprechend die H0. Wäre die H0 richtig, sollten nur in < 0,1% der Fälle solche überraschenden Zusammenhänge gefunden werden. Ob unsere Studie zu diesen 0,1% gehört, wissen wir natürlich nicht.",
+    correct = TRUE
+  )
+)
+```
+
+## Direktionalität und Sample Size
+
+Wie in der Einleitung bereits angeschnitten, gehen einige Forscher\*innen im Bereich des menschlichen Lernens davon aus, dass klare Erklärungen und einfache Step-by-Step-Anleitungen sowie Vorträge, denen einfach zu folgen ist, zu weniger guten Lernergebnissen führen als aktive Aufgaben, die viel eigenständiges Denken benötigen [@bjork2020; @roediger2006]. Lernende bewerten außerdem einfache und gut zu verstehende Erklärungen als effektiver, obwohl sie dabei weniger lernen [@carpenter2022].
+
+Unsere Hypothese ist jedoch blind gegenüber dieser Direktionalität (H1: Es gibt einen Zusammenhang zwischen der Zeit, die eine Person mithilfe von KI lernt, und dem Lernerfolg).
+
+Würden wir den dargelegten Argumenten folgen und annehmen, dass Studierende KI vor allem dazu nutzen, um sich komplexe Zusammenhänge einfacher erklären zu lassen oder sich „Denkarbeit“ abnehmen zu lassen, könnte man der Hypothese eine Richtung geben.
+
+
+```{r}
+#| label: direktionalitaet-und-sample-size-1
+#| echo: false
+question(
+  "Wie könnte unsere gerichtete Hypothese aussehen?",
+  answer(
+    "H1: Es gibt einen negativen Zusammenhang zwischen KI-Nutzung und Lernerfolg.\nH0: Es gibt keinen negativen Zusammenhang zwischen KI-Nutzung und Lernerfolg.",
+    correct = TRUE,
+    message = "Beachte die H0: Sie umfasst jetzt nicht nur keinen, sondern auch einen positiven Zusammenhang."
+  ),
+  answer(
+    "H1: Es gibt einen negativen Effekt von KI-Nutzung auf den Lernerfolg.\nH0: Es gibt keinen negativen Effekt von KI-Nutzung auf den Lernerfolg.",
+    message = "Diese Hypothese stimmt zwar mit der Erklärung überein, aber sie lässt sich nicht mit unserer Korrelationsuntersuchung beschreiben."
+  ),
+  answer(
+    "H1: Es gibt einen linearen Zusammenhang zwischen KI-Nutzung und Lernerfolg.\nH0: Es gibt keinen linearen Zusammenhang zwischen KI-Nutzung und Lernerfolg.",
+    message = "Das ist weiterhin keine gerichtete Hypothese. Sie ist jedoch spezifischer als unsere ursprüngliche Hypothese, weil sie auch die Art des Zusammenhangs beschreibt."
+  ),
+  allow_retry = TRUE
+)
+```
+
+## Rechnen Direktionalität
+
+Wir erwarten einen negativen Zusammenhang zwischen KI-Nutzung und Lernerfolg. Lass uns ausprobieren, welche Auswirkungen das auf unser Ergebnis hat.
+
+::: {.callout-note title="Aufgabe in JASP" icon=false}
+Nehmen wir dafür an, dass unsere Studie etwas kleiner ausfällt. Klicke im Fenster *Daten bearbeiten* oben links auf das Trichtersymbol. Lege den Filter an indem du `id` in das rechenfeld legst und `id ≤ 45` anwendest. Achte darauf, dass dazu `id` eine ordinale oder metrische Variable sein muss. Das ist sie streng genommen nicht. Aber der Filter in JASP lässt sich sonst nicht anwenden. Die Korrelation wird jetzt nur noch mit 45 Proband\*innen gerechnet. Rechne sie nochmal, falls JASP nicht automatisch updatet.
+:::
+
+```{r}
+#| label: rechnen-direktionalitaet-1
+#| echo: false
+question(
+  "Vergleiche das Ergebnis des Zusammenhangstests mit dem Ergebnis aus n = 200. Was fällt dir bezüglich des r, des 95%-CI und des p-Werts auf?",
+  type = "reflection"
+)
+```
+
+## Ergebnis Direktionalität und p-Werte
+
+|        |     |        | Pearsons r | p            | Untergrenze 95%-KI | Obergrenze 95%-KI |
+|:-------|:---:|:-------|-----------:|-------------:|-------------------:|------------------:|
+| ki_min |  -  | points |    -0.2836 | 5.908×10^-2^ |            -0.5327 |           0.01088 |
+
+: Pearsons Korrelationen (n = 45, zweiseitig)
+
+
+Wie erwartet hat sich der p-Wert vergrößert. Auch der Schätzer hat sich verändert. Das ist normal: Je kleiner die Stichprobe, desto stärker schwankt er zufällig. Mit p = 0,0591 ist das Ergebnis nicht statistisch signifikant und die H0 wird nicht verworfen. Außerdem könnte dir aufgefallen sein, dass das Konfidenzintervall wesentlich breiter ist und Null miteinschließt (95% CI [-0,533; 0,011]).
+
+::: {.callout-note title="Aufgabe in JASP" icon=false}
+Nun beachten wir aber zusätzlich die Richtung der Korrelation. Klicke im Bearbeitungsfenster der Korrelation unter Alternativhypothese auf den entsprechenden Button, der unserer neuen Hypothese entspricht.
+:::
+
+
+```{r}
+#| label: ergebnis-direktionalitaet-und-p-werte-1
+#| echo: false
+question(
+  "Wie verändern sich der p-Wert und der Korrelationskoeffizient?",
+  answer(
+    "Der p-Wert wird etwas kleiner, bleibt aber größer als Alpha.",
+    message = "Irgendetwas ist schiefgelaufen. Prüfe, welche Alternativhypothese du ausgewählt hast und ob dein Filter 45 Personen übrig lässt."
+  ),
+  answer(
+    "Der p-Wert wird größer (p = 0,971) und die obere Grenze des 95%-CI nähert sich 1.",
+    message = "In diesem Fall hast du einen positiven Zusammenhang geprüft. Wir gingen jedoch von einem negativen aus."
+  ),
+  answer(
+    "Der p-Wert halbiert sich (p = 0,0295) und die untere Grenze des 95%-CI nähert sich -1.",
+    correct = TRUE,
+    message = "Der Test kann nun nur noch in eine Richtung überprüfen. Dadurch öffnet sich das Konfidenzintervall in diese Richtung. Die obere Grenze verschiebt (von 0,011 auf -0,038) und das 95%-CI schließt Null nicht mehr ein. Passend dazu ist der p-Wert nun kleiner als α. Damit können wir die H0 verwerfen.\n\n Der Schätzer von r bleibt gleich. Die Daten sind dieselben, nur die Frage an sie hat sich geändert."
+  ),
+  allow_retry = TRUE
+)
+```
+
+## Einseitig testen
+
+Hier noch einmal das Ergebnis der einseitigen Testung.
+
+|        |     |        | Pearsons r | p            | Untergrenze 95%-KI | Obergrenze 95%-KI |
+|:-------|:---:|:-------|-----------:|-------------:|-------------------:|------------------:|
+| ki_min |  -  | points |    -0.2836 | 2.954×10^-2^ |             -1.000 |          -0.03772 |
+
+: Pearsons Korrelationen (n = 45, einseitig, für negative Korrelation)
+
+Du siehst, dass einseitige Tests mächtiger sind, wenn die richtige Richtung vorhergesagt wurde. Trotzdem werden sie nicht immer gern gesehen und unsere Aufgabe macht das deutlich. Wir haben n = 45 Proband\*innen und einen zweiseitigen Test durchgeführt. Dieser zeigte p > α. Dann haben wir einseitig getestet und das Ergebnis wurde statistisch signifikant.
+
+```{r}
+#| label: einseitig-testen-1
+#| echo: false
+question(
+  "Kannst du dir vorstellen, warum manche Forscher*innen skeptisch gegenüber einseitig getesteten Ergebnissen sind?",
+  answer(
+    "Sie sind neidisch, wenn andere ein signifikantes Ergebnis publizieren.",
+    message = "Vielleicht manchmal. Aber das ist nicht der Grund."
+  ),
+  answer(
+    "Die einseitigen Tests könnten in die falsche Richtung getestet werden.",
+    message = "Das kann zwar passieren. Falls du das noch nicht ausprobiert hast, mach es gleich. Du siehst, dass p größer wird und damit die Chance auf ein signifikantes Ergebnis eher sinkt. Das ist aber nicht der Grund, warum einseitiges Testen von manchen abgelehnt wird. Publizierte Nullergebnisse sind ohnehin (leider) selten."
+  ),
+  answer(
+    "Die Autor*innen könnten im Nachhinein auf die einseitige Testung zurückgreifen, nachdem sie gesehen haben, dass das Ergebnis knapp nicht signifikant war.",
+    correct = TRUE,
+    message = "Das ist ein großes Problem. Es ist eine Möglichkeit, die Ergebnisse einer Studie zu „verbessern“."
+  ),
+  allow_retry = TRUE
+)
+```
+
+## Interpretation
+
+Aus didaktischen Gründen haben wir mit einer zweiseitigen Hypothese und einer zweiseitigen Testung begonnen. Wir hätten aber genauso von Anfang an der späteren Argumentation folgen und einen negativen Zusammenhang vorhersehen können. Hätten wir vor der Durchführung der Studie genug Grund zur Annahme, dass es einen negativen Zusammenhang gibt, wäre das auch die richtige Anwendung der einseitigen Testung. Erst wenn es als „Trick“ verwendet wird, um den p-Wert gezielt zu halbieren, ist es eine verwerfliche Praxis. Halte also Ausschau nach der klar hergeleiteten Hypothese in wissenschaftlichen Abhandlungen sowie nach möglichen Präregistrierungen.
+
+::: {.callout-note title="Aufgabe in JASP" icon=false}
+Betrachten wir noch einmal unsere ersten Ergebnisse mit n = 200 und der zweiseitigen Testung. Öffne dazu JASP und entferne den Filter. Du solltest wieder deine n = 200 Personen sehen. Stelle die Alternativhypothese auf zweiseitig zurück. Betrachte nun sowohl die Ergebnistabelle als auch das Streudiagramm. Achte auf die realen Werte auf der x- und y-Achse im Diagramm.
+:::
+
+
+
+```{r}
+#| label: interpretation-1
+#| echo: false
+question(
+  "Wie würdest du abschließend die Ergebnisse der Studie interpretieren?",
+  type = "reflection",
+  answer(
+    "Es gibt einen statistisch signifikanten negativen Zusammenhang zwischen der Lernzeit mit KI und dem Prüfungsergebnis. Mit einem Korrelationskoeffizienten von r = -0,38 (95% CI [-0,49; -0,26]) wäre der Schätzer nach Cohens Standards ein mittlerer Effekt. Wir sehen jedoch, dass die Testwerte zwischen 83 und 87 Punkten variieren und die Regressionslinie von 0 bis 30 Minuten KI-Nutzung nur etwa 1,3 Punkte Unterschied aufzeigt. Wenn wir annehmen, dass im Test 0–100 Punkte möglich wären, ist dieser Unterschied viel zu klein, um relevant zu sein.\n\nWarum ist r dann nicht winzig? r ist standardisiert: Es vergleicht den Unterschied mit der Streuung der Punkte, und die ist hier sehr klein (SD = 0,6). Deshalb kann ein mittleres r für einen winzigen Unterschied stehen.\n\nLass dich also in Zukunft nicht alleine von statistischer Signifikanz oder allgemeinen Cut-offs für die Interpretation von standardisierten Effektgrößen täuschen. Frage dich auch, ob die Unterschiede Relevanz haben.",
+    correct = TRUE
+  )
+)
+```
+
+## Deine Studie geht viral
+
+Du hast deine erste Studie durchgeführt und publiziert. Eine Woche später taucht ein YouTube-Video auf, in dem eine Influencerin deine Studie aufgreift und sagt: „Die Studie zeigt, dass durch die Verwendung von KI die Lernleistung abnimmt.“
+
+```{r}
+#| label: deine-studie-geht-viral-1
+#| echo: false
+question(
+  "Was sollte an dieser Aussage korrigiert werden?",
+  type = "reflection",
+  answer(
+    "Wir haben uns nur den Zusammenhang zwischen KI-Nutzung und dem Testergebnis angesehen. Wir wissen aber nicht, ob das Lernen mit KI direkt einen Einfluss auf das Testergebnis hatte. Korrelation ist nicht Kausalität. Vielleicht nutzen Studierende, die sich ohnehin schwertun, mehr KI. Oder wer wenig Zeit hat, lernt insgesamt weniger und greift öfter zu KI.\n\nUm das zu prüfen, brauchen wir eine andere Studie. Diese haben wir in dieser Lektion sogar schon angeschnitten: das Experiment zu H2. Dort entscheidet der Zufall, wer mit KI lernt.",
+    correct = TRUE
+  )
+)
+```
+
+## Deine Rückmeldung
+
+Zum Schluss interessiert uns deine Einschätzung. Es gibt hier keine richtigen oder falschen Antworten.
+
+::: {.fragebogen}
+```{r}
+#| label: fragebogen
+#| echo: false
+skala("Wie sicher bist du, dass du eine Korrelation in JASP selbstständig durchführen kannst?\n(1 = gar nicht sicher, 5 = sehr sicher)", id = "fragebogen-sicherheit-jasp")
+skala("Wie sicher bist du, dass du das Ergebnis einer Korrelation richtig interpretieren kannst?\n(1 = gar nicht sicher, 5 = sehr sicher)", id = "fragebogen-sicherheit-interpretation")
+skala("Wie schwierig waren die Aufgaben für dich?\n(1 = sehr leicht, 5 = sehr schwierig)", id = "fragebogen-schwierigkeit")
+question(
+  "Was war unklar, was hat dir geholfen, was sollen wir ändern?\n(Freiwillig, du kannst das Feld auch leer abgeben.)",
+  type = "reflection",
+  id = "fragebogen-feedback",
+  submit_button = "Abgeben"
+)
+```
+:::
+
+## Antworten herunterladen
+
+Lade hier deine Antworten als Datei herunter. Wenn du die Lektion im Rahmen einer Lehrveranstaltung bearbeitest, gib diese Datei in Moodle ab. Die Datei enthält deinen Username, deine Antworten, alle Versuche, eine zufällige Gerätekennung und technische Angaben zu deinem Browser (z. B. Sprache und Bildschirmgröße).
+
+```{r}
+#| label: antworten-herunterladen
+#| echo: false
+download_answers_button(filename_prefix = "ki-und-lernen")
+```
+
+## Literatur
+
+::: {#refs}
+:::

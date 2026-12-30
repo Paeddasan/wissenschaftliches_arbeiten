@@ -94,113 +94,128 @@ div.csl-indent {
   }
 }</script>
 <style>
-
 /* Zeilenumbrüche (\n) in Fragen, Antworten und Feedback anzeigen */
-
 .learnr2-question-text, .learnr2-answer span, .learnr2-feedback, .learnr2-model-answer p { white-space: pre-line; }
-
 /* Mehrzeilige Antworten klar voneinander trennen */
-
 .learnr2-question .learnr2-answers { gap: 0.9rem; }
-
 .learnr2-question .learnr2-answer { align-items: flex-start; }
-
 .learnr2-question .learnr2-answer input { margin-top: 0.4rem; flex-shrink: 0; }
-
 /* Fragebogen: Skala waagrecht, Rückmeldung neutral statt grün/rot */
-
 .fragebogen .learnr2-question .learnr2-answers:has(input[type="radio"]) { flex-direction: row; flex-wrap: wrap; gap: 1.75rem; }
-
 .fragebogen .learnr2-question .learnr2-answer { align-items: center; }
-
 .fragebogen .learnr2-question .learnr2-answer input { margin-top: 0; }
-
 .fragebogen .learnr2-feedback { background: #f1f3f5; color: #343a40; border-color: #ced4da; }
-
 .versuchsprotokoll { display: none; }
-
 </style>
-
 <script>
-
 /* Schreibt jeden Versuch bei Multiple-Choice-Fragen mit, auch die falschen.
-
    Das Protokoll liegt als unsichtbare Antwort "versuchsprotokoll" im Browser
-
    und landet dadurch automatisch in der Datei, die Studierende herunterladen. */
-
 (function () {
-
   var key = "learnr2-" + window.location.href.split("#")[0] + "#versuchsprotokoll";
-
   function lesen() {
-
     try { return JSON.parse(JSON.parse(localStorage.getItem(key)).value) || []; } catch (e) { return []; }
-
   }
-
   function schreiben(liste) {
-
     try { localStorage.setItem(key, JSON.stringify({ value: JSON.stringify(liste), submitted: true })); } catch (e) {}
-
   }
-
   schreiben(lesen());
-
   function daten(knoten) {
-
     var roh = atob(knoten.getAttribute("data-learnr2-question"));
-
     return JSON.parse(new TextDecoder().decode(Uint8Array.from(roh, function (c) { return c.charCodeAt(0); })));
+  }
+  document.addEventListener("click", function (ereignis) {
+    var knopf = ereignis.target.closest && ereignis.target.closest(".learnr2-submit");
+    var frage = knopf && knopf.closest("[data-learnr2-question]");
+    if (!frage || frage.closest(".fragebogen")) return;
+    var gewaehlt = Array.prototype.map.call(frage.querySelectorAll("input:checked"), function (i) {
+      return i.closest("label").textContent;
+    });
+    if (!gewaehlt.length) return;
+    try {
+      var d = daten(frage);
+      var richtige = d.answers.filter(function (a) { return a.correct; }).map(function (a) { return a.text; });
+      var liste = lesen();
+      liste.push({
+        frage: d.id,
+        antwort: gewaehlt,
+        richtig: gewaehlt.length === richtige.length &&
+          gewaehlt.every(function (t) { return richtige.indexOf(t) >= 0; })
+      });
+      schreiben(liste);
+    } catch (e) {}
+  }, true);
+})();
+</script>
+<script>
+/* 1. „Weiter“ öffnet sich bei Multiple-Choice-Fragen erst nach der richtigen Antwort.
+      (learnr2 selbst verlangt nur, dass geantwortet wurde.)
+   2. Im Inhaltsverzeichnis ist der Abschnitt markiert, in dem man gerade ist.
+      (Quarto rechnet mit den noch verborgenen Abschnitten falsch und markiert den letzten.)
+   3. Links im Inhaltsverzeichnis springen auf der Seite, statt einen neuen Tab zu öffnen.
+      (Quarto macht daraus auf Websites volle Adressen, die learnr2 für fremde Seiten hält.)
+   Dieses Skript muss nach quarto-nav.js und vor quiz.js laufen. Über include-in-header ist das so. */
+document.addEventListener("DOMContentLoaded", function () {
+  /* 3. Sprunglinks wieder kurz machen */
+  var dieseSeite = window.location.href.split("#")[0];
+  document.querySelectorAll("a[href]").forEach(function (link) {
+    var teile = link.href.split("#");
+    if (teile[0] === dieseSeite && teile[1]) link.setAttribute("href", "#" + teile[1]);
+  });
 
+  var HINWEIS = "Beantworte die Frage oben richtig, um weiterzukommen.";
+  var inhalt = document.querySelector("main");
+  if (!inhalt) return;
+
+  /* 1. Weiter-Knopf: „Nochmal versuchen“ ist nur nach einer falschen Antwort sichtbar. */
+  function falschBeantwortet() {
+    return Array.prototype.some.call(
+      inhalt.querySelectorAll(".learnr2-question .learnr2-try-again:not(.d-none)"),
+      function (knopf) { return !knopf.closest(".fragebogen"); }
+    );
+  }
+  function weiterPruefen() {
+    var knopf = inhalt.querySelector(".learnr2-continue");
+    if (!knopf || knopf.disabled || !falschBeantwortet()) return;
+    var hinweis = knopf.parentNode.querySelector(".learnr2-continue-note");
+    knopf.disabled = true;
+    knopf.parentNode.classList.add("learnr2-continue-locked");
+    if (hinweis) {
+      hinweis.textContent = HINWEIS;
+      hinweis.classList.remove("d-none");
+    }
   }
 
-  document.addEventListener("click", function (ereignis) {
-
-    var knopf = ereignis.target.closest && ereignis.target.closest(".learnr2-submit");
-
-    var frage = knopf && knopf.closest("[data-learnr2-question]");
-
-    if (!frage || frage.closest(".fragebogen")) return;
-
-    var gewaehlt = Array.prototype.map.call(frage.querySelectorAll("input:checked"), function (i) {
-
-      return i.closest("label").textContent;
-
+  /* 2. Markierung im Inhaltsverzeichnis */
+  var links = Array.prototype.slice.call(document.querySelectorAll("#TOC a[data-scroll-target]"));
+  function abschnitt(link) {
+    return document.getElementById(decodeURIComponent(link.getAttribute("data-scroll-target").slice(1)));
+  }
+  function markieren() {
+    var sichtbar = links.filter(function (l) {
+      var a = abschnitt(l);
+      return a && a.getClientRects().length > 0;
     });
+    if (!sichtbar.length) return;
+    var aktiv = sichtbar[0];
+    var ganzUnten = window.innerHeight + window.pageYOffset >= document.documentElement.scrollHeight - 2;
+    sichtbar.forEach(function (l) {
+      if (ganzUnten || abschnitt(l).getBoundingClientRect().top <= 200) aktiv = l;
+    });
+    links.forEach(function (l) {
+      if (l.classList.contains("active") !== (l === aktiv)) l.classList.toggle("active", l === aktiv);
+    });
+  }
 
-    if (!gewaehlt.length) return;
-
-    try {
-
-      var d = daten(frage);
-
-      var richtige = d.answers.filter(function (a) { return a.correct; }).map(function (a) { return a.text; });
-
-      var liste = lesen();
-
-      liste.push({
-
-        frage: d.id,
-
-        antwort: gewaehlt,
-
-        richtig: gewaehlt.length === richtige.length &&
-
-          gewaehlt.every(function (t) { return richtige.indexOf(t) >= 0; })
-
-      });
-
-      schreiben(liste);
-
-    } catch (e) {}
-
-  }, true);
-
-})();
-
+  function aktualisieren() { weiterPruefen(); markieren(); }
+  var beobachter = new MutationObserver(aktualisieren);
+  beobachter.observe(inhalt, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "disabled"] });
+  links.forEach(function (l) { beobachter.observe(l, { attributes: true, attributeFilter: ["class"] }); });
+  window.addEventListener("scroll", markieren, { passive: true });
+  window.addEventListener("resize", markieren);
+  aktualisieren();
+});
 </script>
-
 <link href="../../site_libs/learnr2-quiz-0.2.0/quiz.css" rel="stylesheet">
 
 <script src="../../site_libs/learnr2-quiz-0.2.0/quiz.js"></script>
@@ -421,7 +436,7 @@ dmFsaWRhdGUiOiJub25lIn0=">
 </section>
 <section id="zur-forschungsfrage" class="level2">
 <h2 class="anchored" data-anchor-id="zur-forschungsfrage">Zur Forschungsfrage</h2>
-<p>Wir befinden uns im November 2022. OpenAI präsentiert ein erstes transformerbasiertes Large Language Model für die breite Öffentlichkeit. <em>ChatGPT</em> erreicht in nur 5 Tagen 1.000.000 registrierte Nutzer*innen <span class="citation" data-cites="wikipedia_chatgpt">(<a href="#ref-wikipedia_chatgpt" role="doc-biblioref"><strong>wikipedia_chatgpt?</strong></a>)</span>.</p>
+<p>Wir befinden uns im November 2022. OpenAI präsentiert ein erstes transformerbasiertes Large Language Model für die breite Öffentlichkeit. <em>ChatGPT</em> erreicht in nur 5 Tagen 1.000.000 registrierte Nutzer*innen <span class="citation" data-cites="wikipediaChatGPT2026">(<a href="#ref-wikipediaChatGPT2026" role="doc-biblioref">Wikipedia 2026</a>)</span>.</p>
 <p>Bisher hatte die Bevölkerung noch nie Zugang zu etwas Ähnlichem. Aber schon seit Jahrzehnten machen sich Forscher*innen und Künstler*innen Gedanken darüber, wie das unser Wissen und unsere Kompetenzen verändert. Was müssen wir überhaupt in Zukunft lernen? Wie können wir lernen? Kann uns KI dabei unterstützen oder hindert sie uns daran?</p>
 </section>
 <section id="hypothese-aus-dem-nichts" class="level2">
@@ -474,7 +489,7 @@ VGV4dCI6dHJ1ZSwidmFsaWRhdGUiOiJub25lIn0=">
 </section>
 <section id="theorie-zu-hypothese" class="level2">
 <h2 class="anchored" data-anchor-id="theorie-zu-hypothese">Theorie zu Hypothese</h2>
-<p>Die Lernforschung hat bereits früh hervorgebracht, dass es neben Motivation und genügend Vorwissen ein subjektiv oft unangenehm hohes Level an Schwierigkeit braucht, um effektiv lernen zu können <span class="citation" data-cites="lodge2018">(<a href="#ref-lodge2018" role="doc-biblioref"><strong>lodge2018?</strong></a>)</span>. Außerdem fällt es Menschen schwer einzuschätzen, ob sie lernen oder lediglich verstehen was sie aufnehmen oder im Moment wiederholen können. Ein Grund dafür ist, dass aktuelle Performance und längerfristiges Lernen nicht unbedingt gemeinsam verlaufen. Studierende präferieren daher häufig klar nachvollziehbare Vorträge, obwohl sie durch aktive Aufgaben, eigenständiges Denken und schnelles Feedback meist bessere Lernerfolge erzielen <span class="citation" data-cites="carpenter2022 deslauriers2019">(<a href="#ref-carpenter2022" role="doc-biblioref"><strong>carpenter2022?</strong></a>; <a href="#ref-deslauriers2019" role="doc-biblioref"><strong>deslauriers2019?</strong></a>)</span>.</p>
+<p>Die Lernforschung hat bereits früh hervorgebracht, dass es neben Motivation und genügend Vorwissen ein subjektiv oft unangenehm hohes Level an Schwierigkeit braucht, um effektiv lernen zu können <span class="citation" data-cites="lodgeUnderstandingDifficultiesResulting2018">(<a href="#ref-lodgeUnderstandingDifficultiesResulting2018" role="doc-biblioref">Lodge u.&nbsp;a. 2018</a>)</span>. Außerdem fällt es Menschen schwer einzuschätzen, ob sie lernen oder lediglich verstehen was sie aufnehmen oder im Moment wiederholen können. Ein Grund dafür ist, dass aktuelle Performance und längerfristiges Lernen nicht unbedingt gemeinsam verlaufen. Studierende präferieren daher häufig klar nachvollziehbare Vorträge, obwohl sie durch aktive Aufgaben, eigenständiges Denken und schnelles Feedback meist bessere Lernerfolge erzielen <span class="citation" data-cites="carpenterScienceEffectiveLearning2022 deslauriersMeasuringActualLearning2019">(<a href="#ref-carpenterScienceEffectiveLearning2022" role="doc-biblioref">Carpenter u.&nbsp;a. 2022</a>; <a href="#ref-deslauriersMeasuringActualLearning2019" role="doc-biblioref">Deslauriers u.&nbsp;a. 2019</a>)</span>.</p>
 <p>Hier ein unterhaltsamer <a href="https://www.youtube.com/watch?v=RQaW2bFieo8">TED Talk dazu vom <em>Veritasium</em>-Gründer Derek Muller</a>.</p>
 </section>
 <section id="lernherausforderungen-und-ki" class="level2">
@@ -587,7 +602,7 @@ Ijoibm9uZSJ9">
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Öffne die Datei in JASP. Erstelle unter <em>Analyse &gt; Deskriptive Statistiken &gt; Deskritpive Statistiken</em> ein Histogramm für die Variablen <code>points</code> und <code>ki_min</code> für das gesamte Sample. Bestimme außerdem ein sinnvolles Maß der zentralen Tendenz und Streuung.</p>
+<p>Öffne die Datei in JASP. Erstelle unter <em>Analyse &gt; Deskriptive Statistiken &gt; Deskriptive Statistiken</em> ein Histogramm für die Variablen <code>points</code> und <code>ki_min</code> für das gesamte Sample. Bestimme außerdem ein sinnvolles Maß der zentralen Tendenz und Streuung.</p>
 </div>
 </div>
 <div class="cell">
@@ -1062,7 +1077,7 @@ bCwiYWxsb3dUZXh0Ijp0cnVlLCJzaG93VGV4dCI6dHJ1ZSwidmFsaWRhdGUiOiJub25lIn0=">
 </section>
 <section id="direktionalität-und-sample-size" class="level2">
 <h2 class="anchored" data-anchor-id="direktionalität-und-sample-size">Direktionalität und Sample Size</h2>
-<p>Wie in der Einleitung bereits angeschnitten, gehen einige Forscher*innen im Bereich des menschlichen Lernens davon aus, dass klare Erklärungen und einfache Step-by-Step-Anleitungen sowie Vorträge, denen einfach zu folgen ist, zu weniger guten Lernergebnissen führen als aktive Aufgaben, die viel eigenständiges Denken benötigen <span class="citation" data-cites="bjork2020 roediger2006">(<a href="#ref-bjork2020" role="doc-biblioref"><strong>bjork2020?</strong></a>; <a href="#ref-roediger2006" role="doc-biblioref"><strong>roediger2006?</strong></a>)</span>. Lernende bewerten außerdem einfache und gut zu verstehende Erklärungen als effektiver, obwohl sie dabei weniger lernen <span class="citation" data-cites="carpenter2022">(<a href="#ref-carpenter2022" role="doc-biblioref"><strong>carpenter2022?</strong></a>)</span>.</p>
+<p>Wie in der Einleitung bereits angeschnitten, gehen einige Forscher*innen im Bereich des menschlichen Lernens davon aus, dass klare Erklärungen und einfache Step-by-Step-Anleitungen sowie Vorträge, denen einfach zu folgen ist, zu weniger guten Lernergebnissen führen als aktive Aufgaben, die viel eigenständiges Denken benötigen <span class="citation" data-cites="bjorkDesirableDifficultiesTheory2020 roedigerPowerTestingMemory2006">(<a href="#ref-bjorkDesirableDifficultiesTheory2020" role="doc-biblioref">Bjork und Bjork 2020</a>; <a href="#ref-roedigerPowerTestingMemory2006" role="doc-biblioref">Roediger und Karpicke 2006</a>)</span>. Lernende bewerten außerdem einfache und gut zu verstehende Erklärungen als effektiver, obwohl sie dabei weniger lernen <span class="citation" data-cites="carpenterScienceEffectiveLearning2022">(<a href="#ref-carpenterScienceEffectiveLearning2022" role="doc-biblioref">Carpenter u.&nbsp;a. 2022</a>)</span>.</p>
 <p>Unsere Hypothese ist jedoch blind gegenüber dieser Direktionalität (H1: Es gibt einen Zusammenhang zwischen der Zeit, die eine Person mithilfe von KI lernt, und dem Lernerfolg).</p>
 <p>Würden wir den dargelegten Argumenten folgen und annehmen, dass Studierende KI vor allem dazu nutzen, um sich komplexe Zusammenhänge einfacher erklären zu lassen oder sich „Denkarbeit“ abnehmen zu lassen, könnte man der Hypothese eine Richtung geben.</p>
 <div class="cell">
@@ -1110,7 +1125,7 @@ bG93VGV4dCI6dHJ1ZSwic2hvd1RleHQiOnRydWUsInZhbGlkYXRlIjoibm9uZSJ9">
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Nehmen wir dafür an, dass unsere Studie etwas kleiner ausfällt. Klicke im Fenster <em>Daten bearbeiten</em> oben links auf das Trichtersymbol. Lege den Filter an indem du <code>id</code> in das rechenfeld legst und <code>id ≤ 45</code> anwendest. Achte darauf, dass dazu <code>id</code> eine ordinale oder metrische Variable sein muss. Das ist sie streng genommen nicht. Aber der Filter in JASP lässt sich sonst nicht anwenden. Die Korrelation wird jetzt nur noch mit 45 Proband*innen gerechnet. Rechne sie nochmal, falls JASP nicht automatisch updatet.</p>
+<p>Nehmen wir dafür an, dass unsere Studie etwas kleiner ausfällt. Klicke im Fenster <em>Daten bearbeiten</em> oben links auf das Trichtersymbol. Lege den Filter an indem du <code>id</code> in das Rechenfeld legst und <code>id ≤ 45</code> anwendest. Achte darauf, dass dazu <code>id</code> eine ordinale oder metrische Variable sein muss. Das ist sie streng genommen nicht. Aber der Filter in JASP lässt sich sonst nicht anwenden. Die Korrelation wird jetzt nur noch mit 45 Proband*innen gerechnet. Rechne sie nochmal, falls JASP nicht automatisch updatet.</p>
 </div>
 </div>
 <div class="cell">
@@ -1197,16 +1212,17 @@ ID0gMCwwMjk1KSB1bmQgZGllIHVudGVyZSBHcmVuemUgZGVzIDk1JS1DSSBuw6RoZXJ0IHNp
 Y2ggLTEuIiwiY29ycmVjdCI6dHJ1ZSwibWVzc2FnZSI6IkRlciBUZXN0IGthbm4gbnVuIG51
 ciBub2NoIGluIGVpbmUgUmljaHR1bmcgw7xiZXJwcsO8ZmVuLiBEYWR1cmNoIMO2ZmZuZXQg
 c2ljaCBkYXMgS29uZmlkZW56aW50ZXJ2YWxsIGluIGRpZXNlIFJpY2h0dW5nLiBEaWUgb2Jl
-cmUgR3JlbnplIHZlcnNjaGllYnQgKHZvbiAwLDAxMSBhdWYgLTAsMDM4KSB1bmQgZGFzIDk1
-JS1DSSBzY2hsaWXDn3QgTnVsbCBuaWNodCBtZWhyIGVpbi4gUGFzc2VuZCBkYXp1IGlzdCBk
-ZXIgcC1XZXJ0IG51biBrbGVpbmVyIGFscyDOsS4gRGFtaXQga8O2bm5lbiB3aXIgZGllIEgw
-IHZlcndlcmZlbi5cblxuIERlciBTY2jDpHR6ZXIgdm9uIHIgYmxlaWJ0IGdsZWljaC4gRGll
-IERhdGVuIHNpbmQgZGllc2VsYmVuLCBudXIgZGllIEZyYWdlIGFuIHNpZSBoYXQgc2ljaCBn
-ZcOkbmRlcnQuIn1dLCJjb3JyZWN0TWVzc2FnZSI6bnVsbCwiaW5jb3JyZWN0TWVzc2FnZSI6
-bnVsbCwiYWxsb3dSZXRyeSI6dHJ1ZSwicmFuZG9tQW5zd2VyT3JkZXIiOmZhbHNlLCJzdWJt
-aXRMYWJlbCI6bnVsbCwidHJ5QWdhaW5MYWJlbCI6bnVsbCwiZWRpdExhYmVsIjpudWxsLCJh
-bGxvd0ltYWdlIjpmYWxzZSwiYWxsb3dBdWRpbyI6ZmFsc2UsIm1heFNlY29uZHMiOm51bGws
-ImFsbG93VGV4dCI6dHJ1ZSwic2hvd1RleHQiOnRydWUsInZhbGlkYXRlIjoibm9uZSJ9">
+cmUgR3JlbnplIHZlcnNjaGllYnQgc2ljaCAodm9uIDAsMDExIGF1ZiAtMCwwMzgpIHVuZCBk
+YXMgOTUlLUNJIHNjaGxpZcOfdCBOdWxsIG5pY2h0IG1laHIgZWluLiBQYXNzZW5kIGRhenUg
+aXN0IGRlciBwLVdlcnQgbnVuIGtsZWluZXIgYWxzIM6xLiBEYW1pdCBrw7ZubmVuIHdpciBk
+aWUgSDAgdmVyd2VyZmVuLlxuXG4gRGVyIFNjaMOkdHplciB2b24gciBibGVpYnQgZ2xlaWNo
+LiBEaWUgRGF0ZW4gc2luZCBkaWVzZWxiZW4sIG51ciBkaWUgRnJhZ2UgYW4gc2llIGhhdCBz
+aWNoIGdlw6RuZGVydC4ifV0sImNvcnJlY3RNZXNzYWdlIjpudWxsLCJpbmNvcnJlY3RNZXNz
+YWdlIjpudWxsLCJhbGxvd1JldHJ5Ijp0cnVlLCJyYW5kb21BbnN3ZXJPcmRlciI6ZmFsc2Us
+InN1Ym1pdExhYmVsIjpudWxsLCJ0cnlBZ2FpbkxhYmVsIjpudWxsLCJlZGl0TGFiZWwiOm51
+bGwsImFsbG93SW1hZ2UiOmZhbHNlLCJhbGxvd0F1ZGlvIjpmYWxzZSwibWF4U2Vjb25kcyI6
+bnVsbCwiYWxsb3dUZXh0Ijp0cnVlLCJzaG93VGV4dCI6dHJ1ZSwidmFsaWRhdGUiOiJub25l
+In0=">
 <noscript>This quiz question requires JavaScript.</noscript>
 </div>
 </div>
@@ -1446,14 +1462,31 @@ bGUiOiJGYWxsIDE6IEtJIHVuZCBMZXJuZW4iLCJsZWFybnIyVmVyc2lvbiI6IjAuMi4wIn0=">
 </section>
 <section id="literatur" class="level2">
 <h2 class="anchored" data-anchor-id="literatur">Literatur</h2>
-<div id="refs" role="list">
-
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-bjorkDesirableDifficultiesTheory2020" class="csl-entry" role="listitem">
+Bjork, Robert A., und Elizabeth L. Bjork. 2020. <span>„Desirable Difficulties in Theory and Practice“</span>. <em>Journal of Applied Research in Memory and Cognition</em> (Netherlands) 9 (4): 475–79. <a href="https://doi.org/10.1016/j.jarmac.2020.09.003">https://doi.org/10.1016/j.jarmac.2020.09.003</a>.
+</div>
+<div id="ref-carpenterScienceEffectiveLearning2022" class="csl-entry" role="listitem">
+Carpenter, Shana K., Steven C. Pan, und Andrew C. Butler. 2022. <span>„The Science of Effective Learning with Spacing and Retrieval Practice“</span>. <em>Nature Reviews Psychology</em> 1 (9): 496–511. <a href="https://doi.org/10.1038/s44159-022-00089-1">https://doi.org/10.1038/s44159-022-00089-1</a>.
+</div>
+<div id="ref-deslauriersMeasuringActualLearning2019" class="csl-entry" role="listitem">
+Deslauriers, Louis, Logan S. McCarty, Kelly Miller, Kristina Callaghan, und Greg Kestin. 2019. <span>„Measuring Actual Learning Versus Feeling of Learning in Response to Being Actively Engaged in the Classroom“</span>. <em>Proceedings of the National Academy of Sciences of the United States of America</em> 116 (39): 19251–57. <a href="https://doi.org/10.1073/pnas.1821936116">https://doi.org/10.1073/pnas.1821936116</a>.
+</div>
+<div id="ref-lodgeUnderstandingDifficultiesResulting2018" class="csl-entry" role="listitem">
+Lodge, Jason M., Gregor Kennedy, Lori Lockyer, Amael Arguel, und Mariya Pachman. 2018. <span>„Understanding <span>Difficulties</span> and <span>Resulting Confusion</span> in <span>Learning</span>: <span>An Integrative Review</span>“</span>. <em>Frontiers in Education</em> 3 (Juni). <a href="https://doi.org/10.3389/feduc.2018.00049">https://doi.org/10.3389/feduc.2018.00049</a>.
+</div>
+<div id="ref-roedigerPowerTestingMemory2006" class="csl-entry" role="listitem">
+Roediger, Henry L., und Jeffrey D. Karpicke. 2006. <span>„The <span>Power</span> of <span>Testing Memory</span>: <span>Basic Research</span> and <span>Implications</span> for <span>Educational Practice</span>“</span>. <em>Perspectives on Psychological Science</em> 1 (3): 181–210. <a href="https://doi.org/10.1111/j.1745-6916.2006.00012.x">https://doi.org/10.1111/j.1745-6916.2006.00012.x</a>.
+</div>
+<div id="ref-wikipediaChatGPT2026" class="csl-entry" role="listitem">
+Wikipedia. 2026. <span>„ChatGPT“</span>. In <em>Wikipedia</em>. Dezember 22. <a href="https://de.wikipedia.org/w/index.php?title=ChatGPT&amp;oldid=273274693">https://de.wikipedia.org/w/index.php?title=ChatGPT&amp;oldid=273274693</a>.
+</div>
 </div>
 
 
 </section>
 
-</main> <!-- /main -->
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" id="quarto-reuse"><h2 class="anchored quarto-appendix-heading">Wiederverwendung</h2><div class="quarto-appendix-contents"><div><a rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.de">CC BY 4.0</a></div></div></section></div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";

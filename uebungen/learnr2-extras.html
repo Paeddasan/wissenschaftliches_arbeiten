@@ -1,0 +1,123 @@
+<style>
+/* Zeilenumbrüche (\n) in Fragen, Antworten und Feedback anzeigen */
+.learnr2-question-text, .learnr2-answer span, .learnr2-feedback, .learnr2-model-answer p { white-space: pre-line; }
+/* Mehrzeilige Antworten klar voneinander trennen */
+.learnr2-question .learnr2-answers { gap: 0.9rem; }
+.learnr2-question .learnr2-answer { align-items: flex-start; }
+.learnr2-question .learnr2-answer input { margin-top: 0.4rem; flex-shrink: 0; }
+/* Fragebogen: Skala waagrecht, Rückmeldung neutral statt grün/rot */
+.fragebogen .learnr2-question .learnr2-answers:has(input[type="radio"]) { flex-direction: row; flex-wrap: wrap; gap: 1.75rem; }
+.fragebogen .learnr2-question .learnr2-answer { align-items: center; }
+.fragebogen .learnr2-question .learnr2-answer input { margin-top: 0; }
+.fragebogen .learnr2-feedback { background: #f1f3f5; color: #343a40; border-color: #ced4da; }
+.versuchsprotokoll { display: none; }
+</style>
+<script>
+/* Schreibt jeden Versuch bei Multiple-Choice-Fragen mit, auch die falschen.
+   Das Protokoll liegt als unsichtbare Antwort "versuchsprotokoll" im Browser
+   und landet dadurch automatisch in der Datei, die Studierende herunterladen. */
+(function () {
+  var key = "learnr2-" + window.location.href.split("#")[0] + "#versuchsprotokoll";
+  function lesen() {
+    try { return JSON.parse(JSON.parse(localStorage.getItem(key)).value) || []; } catch (e) { return []; }
+  }
+  function schreiben(liste) {
+    try { localStorage.setItem(key, JSON.stringify({ value: JSON.stringify(liste), submitted: true })); } catch (e) {}
+  }
+  schreiben(lesen());
+  function daten(knoten) {
+    var roh = atob(knoten.getAttribute("data-learnr2-question"));
+    return JSON.parse(new TextDecoder().decode(Uint8Array.from(roh, function (c) { return c.charCodeAt(0); })));
+  }
+  document.addEventListener("click", function (ereignis) {
+    var knopf = ereignis.target.closest && ereignis.target.closest(".learnr2-submit");
+    var frage = knopf && knopf.closest("[data-learnr2-question]");
+    if (!frage || frage.closest(".fragebogen")) return;
+    var gewaehlt = Array.prototype.map.call(frage.querySelectorAll("input:checked"), function (i) {
+      return i.closest("label").textContent;
+    });
+    if (!gewaehlt.length) return;
+    try {
+      var d = daten(frage);
+      var richtige = d.answers.filter(function (a) { return a.correct; }).map(function (a) { return a.text; });
+      var liste = lesen();
+      liste.push({
+        frage: d.id,
+        antwort: gewaehlt,
+        richtig: gewaehlt.length === richtige.length &&
+          gewaehlt.every(function (t) { return richtige.indexOf(t) >= 0; })
+      });
+      schreiben(liste);
+    } catch (e) {}
+  }, true);
+})();
+</script>
+<script>
+/* 1. „Weiter“ öffnet sich bei Multiple-Choice-Fragen erst nach der richtigen Antwort.
+      (learnr2 selbst verlangt nur, dass geantwortet wurde.)
+   2. Im Inhaltsverzeichnis ist der Abschnitt markiert, in dem man gerade ist.
+      (Quarto rechnet mit den noch verborgenen Abschnitten falsch und markiert den letzten.)
+   3. Links im Inhaltsverzeichnis springen auf der Seite, statt einen neuen Tab zu öffnen.
+      (Quarto macht daraus auf Websites volle Adressen, die learnr2 für fremde Seiten hält.)
+   Dieses Skript muss nach quarto-nav.js und vor quiz.js laufen. Über include-in-header ist das so. */
+document.addEventListener("DOMContentLoaded", function () {
+  /* 3. Sprunglinks wieder kurz machen */
+  var dieseSeite = window.location.href.split("#")[0];
+  document.querySelectorAll("a[href]").forEach(function (link) {
+    var teile = link.href.split("#");
+    if (teile[0] === dieseSeite && teile[1]) link.setAttribute("href", "#" + teile[1]);
+  });
+
+  var HINWEIS = "Beantworte die Frage oben richtig, um weiterzukommen.";
+  var inhalt = document.querySelector("main");
+  if (!inhalt) return;
+
+  /* 1. Weiter-Knopf: „Nochmal versuchen“ ist nur nach einer falschen Antwort sichtbar. */
+  function falschBeantwortet() {
+    return Array.prototype.some.call(
+      inhalt.querySelectorAll(".learnr2-question .learnr2-try-again:not(.d-none)"),
+      function (knopf) { return !knopf.closest(".fragebogen"); }
+    );
+  }
+  function weiterPruefen() {
+    var knopf = inhalt.querySelector(".learnr2-continue");
+    if (!knopf || knopf.disabled || !falschBeantwortet()) return;
+    var hinweis = knopf.parentNode.querySelector(".learnr2-continue-note");
+    knopf.disabled = true;
+    knopf.parentNode.classList.add("learnr2-continue-locked");
+    if (hinweis) {
+      hinweis.textContent = HINWEIS;
+      hinweis.classList.remove("d-none");
+    }
+  }
+
+  /* 2. Markierung im Inhaltsverzeichnis */
+  var links = Array.prototype.slice.call(document.querySelectorAll("#TOC a[data-scroll-target]"));
+  function abschnitt(link) {
+    return document.getElementById(decodeURIComponent(link.getAttribute("data-scroll-target").slice(1)));
+  }
+  function markieren() {
+    var sichtbar = links.filter(function (l) {
+      var a = abschnitt(l);
+      return a && a.getClientRects().length > 0;
+    });
+    if (!sichtbar.length) return;
+    var aktiv = sichtbar[0];
+    var ganzUnten = window.innerHeight + window.pageYOffset >= document.documentElement.scrollHeight - 2;
+    sichtbar.forEach(function (l) {
+      if (ganzUnten || abschnitt(l).getBoundingClientRect().top <= 200) aktiv = l;
+    });
+    links.forEach(function (l) {
+      if (l.classList.contains("active") !== (l === aktiv)) l.classList.toggle("active", l === aktiv);
+    });
+  }
+
+  function aktualisieren() { weiterPruefen(); markieren(); }
+  var beobachter = new MutationObserver(aktualisieren);
+  beobachter.observe(inhalt, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "disabled"] });
+  links.forEach(function (l) { beobachter.observe(l, { attributes: true, attributeFilter: ["class"] }); });
+  window.addEventListener("scroll", markieren, { passive: true });
+  window.addEventListener("resize", markieren);
+  aktualisieren();
+});
+</script>

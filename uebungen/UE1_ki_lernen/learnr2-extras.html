@@ -52,3 +52,72 @@
   }, true);
 })();
 </script>
+<script>
+/* 1. „Weiter“ öffnet sich bei Multiple-Choice-Fragen erst nach der richtigen Antwort.
+      (learnr2 selbst verlangt nur, dass geantwortet wurde.)
+   2. Im Inhaltsverzeichnis ist der Abschnitt markiert, in dem man gerade ist.
+      (Quarto rechnet mit den noch verborgenen Abschnitten falsch und markiert den letzten.)
+   3. Links im Inhaltsverzeichnis springen auf der Seite, statt einen neuen Tab zu öffnen.
+      (Quarto macht daraus auf Websites volle Adressen, die learnr2 für fremde Seiten hält.)
+   Dieses Skript muss nach quarto-nav.js und vor quiz.js laufen. Über include-in-header ist das so. */
+document.addEventListener("DOMContentLoaded", function () {
+  /* 3. Sprunglinks wieder kurz machen */
+  var dieseSeite = window.location.href.split("#")[0];
+  document.querySelectorAll("a[href]").forEach(function (link) {
+    var teile = link.href.split("#");
+    if (teile[0] === dieseSeite && teile[1]) link.setAttribute("href", "#" + teile[1]);
+  });
+
+  var HINWEIS = "Beantworte die Frage oben richtig, um weiterzukommen.";
+  var inhalt = document.querySelector("main");
+  if (!inhalt) return;
+
+  /* 1. Weiter-Knopf: „Nochmal versuchen“ ist nur nach einer falschen Antwort sichtbar. */
+  function falschBeantwortet() {
+    return Array.prototype.some.call(
+      inhalt.querySelectorAll(".learnr2-question .learnr2-try-again:not(.d-none)"),
+      function (knopf) { return !knopf.closest(".fragebogen"); }
+    );
+  }
+  function weiterPruefen() {
+    var knopf = inhalt.querySelector(".learnr2-continue");
+    if (!knopf || knopf.disabled || !falschBeantwortet()) return;
+    var hinweis = knopf.parentNode.querySelector(".learnr2-continue-note");
+    knopf.disabled = true;
+    knopf.parentNode.classList.add("learnr2-continue-locked");
+    if (hinweis) {
+      hinweis.textContent = HINWEIS;
+      hinweis.classList.remove("d-none");
+    }
+  }
+
+  /* 2. Markierung im Inhaltsverzeichnis */
+  var links = Array.prototype.slice.call(document.querySelectorAll("#TOC a[data-scroll-target]"));
+  function abschnitt(link) {
+    return document.getElementById(decodeURIComponent(link.getAttribute("data-scroll-target").slice(1)));
+  }
+  function markieren() {
+    var sichtbar = links.filter(function (l) {
+      var a = abschnitt(l);
+      return a && a.getClientRects().length > 0;
+    });
+    if (!sichtbar.length) return;
+    var aktiv = sichtbar[0];
+    var ganzUnten = window.innerHeight + window.pageYOffset >= document.documentElement.scrollHeight - 2;
+    sichtbar.forEach(function (l) {
+      if (ganzUnten || abschnitt(l).getBoundingClientRect().top <= 200) aktiv = l;
+    });
+    links.forEach(function (l) {
+      if (l.classList.contains("active") !== (l === aktiv)) l.classList.toggle("active", l === aktiv);
+    });
+  }
+
+  function aktualisieren() { weiterPruefen(); markieren(); }
+  var beobachter = new MutationObserver(aktualisieren);
+  beobachter.observe(inhalt, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "disabled"] });
+  links.forEach(function (l) { beobachter.observe(l, { attributes: true, attributeFilter: ["class"] }); });
+  window.addEventListener("scroll", markieren, { passive: true });
+  window.addEventListener("resize", markieren);
+  aktualisieren();
+});
+</script>

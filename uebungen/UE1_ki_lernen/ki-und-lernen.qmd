@@ -9,7 +9,7 @@ bibliography: references.bib
 link-citations: true
 # Quellen, die nur im Antwort-Feedback vorkommen (dort werden @Schlüssel nicht aufgelöst):
 nocite: |
-  @gigerenzer2011
+  <!-- @gigerenzerHeuristicDecisionMaking2011 -->
 format:
   html:
     # Entfernt alle Kommentare aus der fertigen Seite, damit Studierende sie nicht im Quelltext finden:
@@ -17,7 +17,7 @@ format:
     # Formel ohne externes Skript anzeigen:
     html-math-method: mathml
     # Aussehen der Fragen und Mitschreiben der Versuche:
-    include-in-header: learnr2-extras.html
+    include-in-header: ../learnr2-extras.html
 ---
 
 ```{r}
@@ -114,7 +114,7 @@ question("Versuchsprotokoll", type = "reflection")
 
 ## Zur Forschungsfrage
 
-Wir befinden uns im November 2022. OpenAI präsentiert ein erstes transformerbasiertes Large Language Model für die breite Öffentlichkeit. *ChatGPT* erreicht in nur 5 Tagen 1.000.000 registrierte Nutzer\*innen [@wikipedia_chatgpt].
+Wir befinden uns im November 2022. OpenAI präsentiert ein erstes transformerbasiertes Large Language Model für die breite Öffentlichkeit. *ChatGPT* erreicht in nur 5 Tagen 1.000.000 registrierte Nutzer\*innen [@wikipediaChatGPT2026].
 
 Bisher hatte die Bevölkerung noch nie Zugang zu etwas Ähnlichem. Aber schon seit Jahrzehnten machen sich Forscher\*innen und Künstler\*innen Gedanken darüber, wie das unser Wissen und unsere Kompetenzen verändert. Was müssen wir überhaupt in Zukunft lernen? Wie können wir lernen? Kann uns KI dabei unterstützen oder hindert sie uns daran?
 
@@ -150,7 +150,7 @@ question(
 
 ## Theorie zu Hypothese
 
-Die Lernforschung hat bereits früh hervorgebracht, dass es neben Motivation und genügend Vorwissen ein subjektiv oft unangenehm hohes Level an Schwierigkeit braucht, um effektiv lernen zu können [@lodge2018]. Außerdem fällt es Menschen schwer einzuschätzen, ob sie lernen oder lediglich verstehen was sie aufnehmen oder im Moment wiederholen können. Ein Grund dafür ist, dass aktuelle Performance und längerfristiges Lernen nicht unbedingt gemeinsam verlaufen. Studierende präferieren daher häufig klar nachvollziehbare Vorträge, obwohl sie durch aktive Aufgaben, eigenständiges Denken und schnelles Feedback meist bessere Lernerfolge erzielen [@carpenter2022; @deslauriers2019].
+Die Lernforschung hat bereits früh hervorgebracht, dass es neben Motivation und genügend Vorwissen ein subjektiv oft unangenehm hohes Level an Schwierigkeit braucht, um effektiv lernen zu können [@lodgeUnderstandingDifficultiesResulting2018]. Außerdem fällt es Menschen schwer einzuschätzen, ob sie lernen oder lediglich verstehen was sie aufnehmen oder im Moment wiederholen können. Ein Grund dafür ist, dass aktuelle Performance und längerfristiges Lernen nicht unbedingt gemeinsam verlaufen. Studierende präferieren daher häufig klar nachvollziehbare Vorträge, obwohl sie durch aktive Aufgaben, eigenständiges Denken und schnelles Feedback meist bessere Lernerfolge erzielen [@carpenterScienceEffectiveLearning2022; @deslauriersMeasuringActualLearning2019].
 
 Hier ein unterhaltsamer [TED Talk dazu vom *Veritasium*-Gründer Derek Muller](https://www.youtube.com/watch?v=RQaW2bFieo8).
 
@@ -249,7 +249,7 @@ Lade dir den Datensatz zu unserer fiktiven Studie herunter: [*ki_lernen_studie1.
 Die Daten bestehen aus einer Identifikationsnummer `id`, dem Geschlecht jeder Person (`sex`; f = female, m = male), den mittleren Minuten, die jede Person täglich KI zum Lernen nutzt (`ki_min`) und den Punkten, die sie im Abschlusstest erreicht hat (`points`). Das Geschlecht verwenden wir in dieser Lektion nicht.
 
 ::: {.callout-note title="Aufgabe in JASP" icon="false"}
-Öffne die Datei in JASP. Erstelle unter *Analyse \> Deskriptive Statistiken \> Deskritpive Statistiken* ein Histogramm für die Variablen `points` und `ki_min` für das gesamte Sample. Bestimme außerdem ein sinnvolles Maß der zentralen Tendenz und Streuung.
+Öffne die Datei in JASP. Erstelle unter *Analyse \> Deskriptive Statistiken \> Deskriptive Statistiken* ein Histogramm für die Variablen `points` und `ki_min` für das gesamte Sample. Bestimme außerdem ein sinnvolles Maß der zentralen Tendenz und Streuung.
 :::
 
 ```{r}
@@ -394,7 +394,7 @@ Je mehr Daten wir sammeln und je stärker ein Zusammenhang ist, desto überrasch
 
 Der dritte Faktor zur Verwerfung der H0 ist die Unsicherheit, die du bereit bist einzugehen. Du kannst „risikoreicher“ die H0 verwerfen, wenn die Daten ungewöhnlich unter der H0 aussehen, oder auf Nummer sicher gehen und die H0 erst verwerfen, wenn die Daten sehr überraschend unter der H0 wären. Dieses „Risikoverhalten“ entspricht dem **Signifikanzniveau** α. Es gibt an, wie oft du einen Alpha-Fehler in Kauf nimmst, wenn die H0 stimmt. Dieses Niveau wird **a priori** (im Vorhinein) festgelegt, typischerweise mit α = 5%. Das bedeutet, dass jeder p-Wert, der kleiner als dieses α ist, zu einer Verwerfung der H0 führt.
 
-<!--# Diese 5% sind eine Konvention. Sie sollten eigentlich nicht stur übernommen, sondern begründet werden (Lakens et al., 2018). Für diese Übung halten wir trotzdem an der Konvention fest und klären später, was es damit auf sich hat. -->
+<!--# Diese 5% sind eine Konvention. Sie sollten eigentlich nicht stur übernommen, sondern begründet werden [@lakensJustifyYourAlpha2018a]. Für diese Übung halten wir trotzdem an der Konvention fest und klären später, was es damit auf sich hat. -->
 
 <!--# (Fischer vs Neyman Pearson interpretation p-value?) -->
 
@@ -504,7 +504,7 @@ question(
 
 ## Direktionalität und Sample Size
 
-Wie in der Einleitung bereits angeschnitten, gehen einige Forscher\*innen im Bereich des menschlichen Lernens davon aus, dass klare Erklärungen und einfache Step-by-Step-Anleitungen sowie Vorträge, denen einfach zu folgen ist, zu weniger guten Lernergebnissen führen als aktive Aufgaben, die viel eigenständiges Denken benötigen [@bjork2020; @roediger2006]. Lernende bewerten außerdem einfache und gut zu verstehende Erklärungen als effektiver, obwohl sie dabei weniger lernen [@carpenter2022].
+Wie in der Einleitung bereits angeschnitten, gehen einige Forscher\*innen im Bereich des menschlichen Lernens davon aus, dass klare Erklärungen und einfache Step-by-Step-Anleitungen sowie Vorträge, denen einfach zu folgen ist, zu weniger guten Lernergebnissen führen als aktive Aufgaben, die viel eigenständiges Denken benötigen [@bjorkDesirableDifficultiesTheory2020; @roedigerPowerTestingMemory2006]. Lernende bewerten außerdem einfache und gut zu verstehende Erklärungen als effektiver, obwohl sie dabei weniger lernen [@carpenterScienceEffectiveLearning2022].
 
 Unsere Hypothese ist jedoch blind gegenüber dieser Direktionalität (H1: Es gibt einen Zusammenhang zwischen der Zeit, die eine Person mithilfe von KI lernt, und dem Lernerfolg).
 
@@ -537,7 +537,7 @@ question(
 Wir erwarten einen negativen Zusammenhang zwischen KI-Nutzung und Lernerfolg. Lass uns ausprobieren, welche Auswirkungen das auf unser Ergebnis hat.
 
 ::: {.callout-note title="Aufgabe in JASP" icon="false"}
-Nehmen wir dafür an, dass unsere Studie etwas kleiner ausfällt. Klicke im Fenster *Daten bearbeiten* oben links auf das Trichtersymbol. Lege den Filter an indem du `id` in das rechenfeld legst und `id ≤ 45` anwendest. Achte darauf, dass dazu `id` eine ordinale oder metrische Variable sein muss. Das ist sie streng genommen nicht. Aber der Filter in JASP lässt sich sonst nicht anwenden. Die Korrelation wird jetzt nur noch mit 45 Proband\*innen gerechnet. Rechne sie nochmal, falls JASP nicht automatisch updatet.
+Nehmen wir dafür an, dass unsere Studie etwas kleiner ausfällt. Klicke im Fenster *Daten bearbeiten* oben links auf das Trichtersymbol. Lege den Filter an indem du `id` in das Rechenfeld legst und `id ≤ 45` anwendest. Achte darauf, dass dazu `id` eine ordinale oder metrische Variable sein muss. Das ist sie streng genommen nicht. Aber der Filter in JASP lässt sich sonst nicht anwenden. Die Korrelation wird jetzt nur noch mit 45 Proband\*innen gerechnet. Rechne sie nochmal, falls JASP nicht automatisch updatet.
 :::
 
 ```{r}
@@ -579,7 +579,7 @@ question(
   answer(
     "Der p-Wert halbiert sich (p = 0,0295) und die untere Grenze des 95%-CI nähert sich -1.",
     correct = TRUE,
-    message = "Der Test kann nun nur noch in eine Richtung überprüfen. Dadurch öffnet sich das Konfidenzintervall in diese Richtung. Die obere Grenze verschiebt (von 0,011 auf -0,038) und das 95%-CI schließt Null nicht mehr ein. Passend dazu ist der p-Wert nun kleiner als α. Damit können wir die H0 verwerfen.\n\n Der Schätzer von r bleibt gleich. Die Daten sind dieselben, nur die Frage an sie hat sich geändert."
+    message = "Der Test kann nun nur noch in eine Richtung überprüfen. Dadurch öffnet sich das Konfidenzintervall in diese Richtung. Die obere Grenze verschiebt sich (von 0,011 auf -0,038) und das 95%-CI schließt Null nicht mehr ein. Passend dazu ist der p-Wert nun kleiner als α. Damit können wir die H0 verwerfen.\n\n Der Schätzer von r bleibt gleich. Die Daten sind dieselben, nur die Frage an sie hat sich geändert."
   ),
   allow_retry = TRUE
 )

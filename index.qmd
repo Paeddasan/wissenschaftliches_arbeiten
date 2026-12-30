@@ -11,7 +11,7 @@ Die Übungen richten sich an Studierende der Sport- und Bewegungswissenschaft.
 ## Übungen
 
 | Übung | Was du danach kannst | Du brauchst |
-|:----------------|:----------------------------------|:--------------------|
+|:-----------------|:---------------------------------|:--------------------|
 | [**Fall 1: KI und Lernen**](uebungen/UE1_ki_lernen/ki-und-lernen.qmd) | Hypothesen aufstellen, eine Korrelation in JASP rechnen und richtig interpretieren | [JASP](https://jasp-stats.org/) (kostenlos) |
 
 Alle Übungen findest du auch links in der Seitenleiste. Am Handy öffnest du sie über das Menü oben.
